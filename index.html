@@ -166,44 +166,6 @@
       color: var(--kk-muted);
     }
 
-    /* Hero Side Arch & Bottom Arch Curve */
-    .hero-side-arch {
-      position: relative;
-      border-radius: 36px;
-      background: radial-gradient(circle at 80% 20%, rgba(18, 138, 96, 0.24), rgba(4, 29, 20, 0.75) 72%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 40px 88px -32px rgba(2, 18, 12, 0.85);
-    }
-    .hero-side-arch::after {
-      content: "";
-      position: absolute;
-      inset: -14px -18px -18px -14px;
-      border-radius: 46px;
-      border-right: 2px solid rgba(230, 221, 59, 0.3);
-      border-bottom: 3px solid rgba(29, 168, 98, 0.5);
-      pointer-events: none;
-    }
-
-    .section-arch-bottom {
-      position: relative;
-    }
-    .section-arch-bottom::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -1px;
-      transform: translateX(-50%);
-      width: 140%;
-      height: 54px;
-      border-top-left-radius: 100% 100%;
-      border-top-right-radius: 100% 100%;
-      background: #ffffff;
-      pointer-events: none;
-    }
-    .section-arch-bottom--cream::after {
-      background: var(--kk-soft);
-    }
-
     @keyframes kksBob {
       0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
       50% { transform: translateY(-7px) rotate(var(--r, 0deg)); }
@@ -346,8 +308,8 @@
 
   <main id="main">
 
-    <!-- 1. HERO SECTION WITH ARCH ACCENTS & EFAZONE RIGHT SHOWCASE -->
-    <section aria-labelledby="hero-title" class="section-arch-bottom relative overflow-hidden bg-kkGround pb-20 text-white lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center lg:pb-24">
+    <!-- 1. HERO SECTION (SAME SPLIT STRUCTURE AS REFERENCE, TAILORED FOR EFAZONE) -->
+    <section aria-labelledby="hero-title" class="relative overflow-hidden bg-kkGround text-white lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0">
         <span class="absolute -right-48 -top-56 h-[720px] w-[720px] rounded-full border-[90px] border-white/[0.05]"></span>
         <span class="kks-spin-slow absolute -left-40 bottom-[-340px] h-[620px] w-[620px] rounded-full border-2 border-dashed border-white/15"></span>
@@ -355,6 +317,7 @@
         <span class="kks-twinkle absolute left-[46%] top-[9%] h-1 w-1 rounded-full bg-kkSun" style="animation-delay:-1.2s"></span>
         <span class="kks-twinkle absolute left-[39%] top-[86%] h-2 w-2 rounded-full bg-kkSun" style="animation-delay:-2.1s"></span>
         <span class="kks-twinkle absolute left-[93%] top-[40%] h-1.5 w-1.5 rounded-full bg-kkSun" style="animation-delay:-0.6s"></span>
+        <span class="kks-twinkle absolute left-[60%] top-[94%] h-1 w-1 rounded-full bg-kkSun" style="animation-delay:-1.7s"></span>
         <span class="kks-twinkle absolute left-[3%] top-[72%] h-1.5 w-1.5 rounded-full bg-kkSun" style="animation-delay:-2.6s"></span>
       </div>
 
@@ -407,7 +370,7 @@
           </ul>
         </div>
 
-        <!-- Right Side Arch Showcase -->
+        <!-- Right Side Showcase Card + Floating Badges -->
         <div class="relative mx-auto w-full max-w-[540px] px-2 pt-6 sm:px-8 sm:pt-6">
           <span aria-hidden="true" class="kks-bob absolute -left-1 top-0 z-20 rounded-2xl bg-white px-3.5 py-2 text-kkInk shadow-xl" style="--r:-7deg;animation-delay:0s">
             <span class="block text-[10px] font-extrabold uppercase tracking-wider text-kkAction">Core Model</span>
@@ -419,7 +382,7 @@
             <span class="text-[13px] font-extrabold">10 Sectors · UAE</span>
           </span>
 
-          <div class="hero-side-arch relative z-10 overflow-hidden bg-white text-kkInk">
+          <div class="relative z-10 overflow-hidden rounded-[28px] bg-white text-kkInk shadow-[0_44px_90px_-34px_rgba(4,29,20,0.72)]">
             <div class="flex items-center justify-between gap-3 border-b border-kkLine px-5 py-3.5">
               <div class="flex items-center gap-3">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-kkBrand text-white font-display font-extrabold text-sm">
@@ -567,8 +530,8 @@
       </ul>
     </section>
 
-    <!-- 4. HOW LOCAL ECONOMY CIRCULATION WORKS (WITH BOTTOM ARCH) -->
-    <section id="vision" class="section-arch-bottom section-arch-bottom--cream bg-white pb-20 pt-16 sm:pt-20 lg:pb-24 lg:pt-24">
+    <!-- 4. HOW LOCAL ECONOMY CIRCULATION WORKS (4-STEP HORIZONTAL FLOW) -->
+    <section id="vision" class="bg-white py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.7fr)] lg:gap-14">
           <div>
@@ -611,7 +574,7 @@
           </ol>
         </div>
 
-        <div class="kks-soft mt-12 flex flex-col items-start justify-between gap-4 bg-white p-5 sm:flex-row sm:items-center sm:p-6">
+        <div class="kks-soft mt-12 flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
           <p class="max-w-[64ch] text-[15px] font-medium leading-relaxed text-kkInk">
             Low-capital business opportunities for local people and women entrepreneurs, local hiring, and a 5-year commitment to tackling unemployment, poverty, and youth substance abuse while uplifting social, cultural, economic, and educational standards.
           </p>
@@ -695,8 +658,8 @@
       </div>
     </section>
 
-    <!-- 6. DARK VENTURES & BUSINESS MODEL SECTION (WITH BOTTOM ARCH) -->
-    <section id="ventures" class="section-arch-bottom relative overflow-hidden bg-kkDeep pb-24 pt-20 text-white sm:pt-24 lg:pb-28">
+    <!-- 6. DARK VENTURES & BUSINESS MODEL SECTION -->
+    <section id="ventures" class="relative overflow-hidden bg-kkDeep py-20 text-white sm:py-24">
       <span aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#1da862]/30 blur-3xl"></span>
 
       <div class="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8">
