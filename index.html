@@ -30,43 +30,17 @@
       },
     };
   </script>
-  <style>
-    @keyframes efazoneFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-    .efazone-float {
-      animation: efazoneFloat 5.5s ease-in-out infinite;
-    }
-    details.efazone-faq[open] .faq-icon {
-      transform: rotate(45deg);
-      background-color: #0e7450;
-      color: #ffffff;
-    }
-    .faq-icon {
-      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .efazone-float { animation: none; }
-    }
-  </style>
 </head>
 <body class="bg-efaSoft text-slate-900 antialiased selection:bg-efaGreen selection:text-white">
 
-  <!-- TOP HIGHLIGHT BAR -->
-  <div class="bg-efaDeep px-4 py-2 text-center text-xs font-semibold text-emerald-100">
-    Free home delivery on daily goods · Empowering local business &amp; employment · Call / WhatsApp:
-    <a href="https://wa.me/919856668822?text=Hello%20EFAZONE%20India%20Pvt%20Ltd" target="_blank" rel="noopener noreferrer" class="underline decoration-emerald-300 underline-offset-2 hover:text-white">+91 9856 668 822</a>
-  </div>
-
-  <!-- CLEAN HEADER (4 MENU ITEMS ONLY) -->
+  <!-- CLEAN TOP HEADER (ONLY ESSENTIAL MENU ITEMS) -->
   <header class="sticky top-0 z-50 border-b border-emerald-950/10 bg-white/95 backdrop-blur-md">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
       <a href="#top" class="flex items-center gap-3 focus:outline-none">
         <img
           src="assets/efazone-logo.png"
           alt="EFAZONE India Pvt Ltd Logo"
-          class="h-10 w-10 rounded-xl border border-emerald-900/15 bg-white object-contain p-1 shadow-xs"
+          class="h-10 w-10 rounded-xl border border-emerald-900/15 bg-white object-contain p-1 shadow-2xs"
           onerror="this.style.display='none'"
         />
         <div class="leading-tight">
@@ -78,11 +52,12 @@
       <nav aria-label="Primary navigation" class="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex">
         <a href="#vision" class="transition hover:text-efaAction">Vision</a>
         <a href="#services" class="transition hover:text-efaAction">Services</a>
+        <a href="#ventures" class="transition hover:text-efaAction">Ventures</a>
         <a href="#founder" class="transition hover:text-efaAction">Founder</a>
         <a href="#contact" class="transition hover:text-efaAction">Contact</a>
       </nav>
 
-      <a href="https://wa.me/919856668822?text=Hello%20EFAZONE%2C%20I%20would%20like%20to%20order%20/%20enquire" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-efaAction px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-efaGreen">
+      <a href="https://wa.me/919856668822?text=Hello%20EFAZONE%20India%20Pvt%20Ltd" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-efaAction px-4 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-efaGreen">
         WhatsApp
       </a>
     </div>
@@ -106,11 +81,11 @@
           </h1>
 
           <p class="mt-4 max-w-xl text-base leading-relaxed text-emerald-50/85 sm:text-lg">
-            Free home delivery on daily essentials, bill &amp; loan payment support, electronics service, travel bookings, and event management — built to keep local wealth circulating within our own communities.
+            <strong>EFAZONE India Pvt Ltd</strong> offers free home delivery on daily goods, bill &amp; loan payment assistance, electronics service, travel bookings, and event management — while building rural enterprises, local jobs, and community prosperity.
           </p>
 
           <p lang="ml" class="mt-3 max-w-xl rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm leading-relaxed text-emerald-50">
-            നമ്മുടെ നാട്ടിലെ കച്ചവടവും തൊഴിലും വളരുമ്പോഴാണ് നമ്മുടെ നാടും സമ്പത്തും വളരുന്നത്. ചെറിയ മുതൽമുടക്കിൽ നാട്ടുകാരെ കൂടെ നിർത്തി 5 വർഷത്തിനുള്ളിൽ വലിയ മാറ്റം കൊണ്ടുവരുകയാണ് ലക്ഷ്യം.
+            നമ്മുടെ നാട്ടിലെ കച്ചവടവും തൊഴിലും വളരുമ്പോഴാണ് നമ്മുടെ നാടും സമ്പത്തും വളരുന്നത്. ചെറിയ മുതൽമുടക്കിൽ നാട്ടുകാരെ കൂടെ നിർത്തി 5 വർഷത്തിനുള്ളിൽ തൊഴിലില്ലായ്മയും ദാരിദ്ര്യവും പരിഹരിച്ച് ആരോഗ്യപരവും സാമ്പത്തികപരവും വിദ്യാഭ്യാസപരവുമായ വലിയ മുന്നേറ്റം കൈവരിക്കുകയാണ് ലക്ഷ്യം.
           </p>
 
           <div class="mt-7 flex flex-wrap gap-3">
@@ -125,25 +100,25 @@
 
         <!-- Quick Request Card -->
         <div class="lg:col-span-5">
-          <div class="efazone-float rounded-3xl border border-emerald-900/15 bg-white p-6 text-slate-900 shadow-2xl">
+          <div class="rounded-3xl border border-emerald-900/15 bg-white p-6 text-slate-900 shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
               <div>
                 <p class="text-[11px] font-extrabold uppercase tracking-wider text-efaAction">Instant Desk</p>
                 <h2 class="text-lg font-extrabold text-efaDark">Tell us what you need</h2>
               </div>
               <span class="rounded-full bg-efaMint px-3 py-1 text-[11px] font-bold text-efaAction">
-                Free Delivery
+                Free Home Delivery
               </span>
             </div>
 
             <div class="mt-4 flex flex-wrap gap-1.5">
-              <button type="button" data-quick="Free home delivery: stationery, electronics, meat, fish, vegetables, fruits & hotel food" class="quick-btn rounded-full bg-efaMint px-3 py-1 text-xs font-bold text-efaAction transition hover:bg-emerald-200/70">
+              <button type="button" data-quick="Free home delivery: stationery, electronics, meat, fish, vegetables, fruits & hotel/cafeteria food" class="quick-btn rounded-full bg-efaMint px-3 py-1 text-xs font-bold text-efaAction transition hover:bg-emerald-200/70">
                 Goods &amp; Food
               </button>
               <button type="button" data-quick="Bill & loan payment help: phone, electricity, insurance, vehicle/home loan" class="quick-btn rounded-full bg-efaSoft px-3 py-1 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-efaGreen">
                 Bills &amp; Loans
               </button>
-              <button type="button" data-quick="Mobile & electronics service or second-hand device inquiry" class="quick-btn rounded-full bg-efaSoft px-3 py-1 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-efaGreen">
+              <button type="button" data-quick="Mobile & electronics service or second-hand device sales" class="quick-btn rounded-full bg-efaSoft px-3 py-1 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-efaGreen">
                 Tech Service
               </button>
               <button type="button" data-quick="Bus, train, flight tickets or tourist vehicle booking" class="quick-btn rounded-full bg-efaSoft px-3 py-1 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-efaGreen">
@@ -170,162 +145,222 @@
       </div>
     </section>
 
-    <!-- VISION & LOCAL ECONOMY -->
+    <!-- VISION, LOCAL ECONOMY & CORE VALUES -->
     <section id="vision" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div class="max-w-3xl">
-        <p class="text-xs font-extrabold uppercase tracking-widest text-efaAction">Local Vision</p>
+        <p class="text-xs font-extrabold uppercase tracking-widest text-efaAction">Local Vision &amp; Economic Circulation</p>
         <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-efaDark sm:text-4xl">
-          Why local circulation builds stronger towns
+          Keeping local wealth circulating in our communities
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-          When everyday shopping and services support local shops, staff, farmers, and small entrepreneurs, money circulates within the community — creating jobs, supporting families, and raising local property and economic value.
+          When a shop opens in a quiet area with land around ₹10,000 per cent, growing footfall brings grocery, fish, meat, vegetable, and transport activity — creating jobs and lifting land value toward ₹3,00,000 per cent as money circulates locally. Conversely, shifting all spending to outside monopolies or distant online platforms drains local money, hurts neighborhood shops, and weakens community growth.
         </p>
         <p lang="ml" class="mt-4 rounded-2xl border border-emerald-900/10 bg-white p-4 text-sm leading-relaxed text-efaDark shadow-2xs">
-          നമ്മുടെ നാട്ടിലെ കച്ചവടവും തൊഴിലും വളരുമ്പോഴാണ് നമ്മുടെ നാടും സമ്പത്തും വളരുന്നത്. ചെറിയ മുതൽമുടക്കിൽ നാട്ടുകാരെ കൂടെ നിർത്തി 5 വർഷത്തിനുള്ളിൽ തൊഴിലില്ലായ്മയും ദാരിദ്ര്യവും പരിഹരിച്ച് വലിയ മുന്നേറ്റം കൈവരിക്കുകയാണ് ലക്ഷ്യം.
+          നമ്മുടെ നാട്ടിലെ കടകളിൽ നിന്നും സാധനങ്ങൾ വാങ്ങുകയും നാട്ടിലെ സംരംഭങ്ങളെ പിന്തുണയ്ക്കുകയും ചെയ്യുമ്പോൾ ആ പണം നാട്ടിൽ തന്നെ സർക്കുലേഷൻ നടക്കുന്നു — കച്ചവടക്കാർക്കും ജീവനക്കാർക്കും കർഷകർക്കും തൊഴിലാളികൾക്കും വരുമാനവും നാടിനും സ്വത്തിനും ഉയർച്ചയും ഉണ്ടാകുന്നു. ചെറിയ മുതൽമുടക്കിൽ നാട്ടുകാരെയും പ്രത്യേകിച്ച് സ്ത്രീകളെയും കൂടെ നിർത്തി, പരമാവധി ജോലികൾ പ്രദേശവാസികൾക്ക് നൽകി, ലഹരി ഉപയോഗവും തൊഴിലില്ലായ്മയും ദാരിദ്ര്യവും ഇല്ലാതാക്കുക എന്നതാണ് ലക്ഷ്യം.
         </p>
       </div>
 
       <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div class="rounded-2xl border border-emerald-900/15 bg-white p-6">
           <span class="inline-block rounded-full bg-efaMint px-3 py-1 text-xs font-extrabold text-efaAction">Local Circulation</span>
-          <h3 class="mt-3 text-lg font-extrabold text-efaDark">Wealth stays &amp; grows in our area</h3>
+          <h3 class="mt-3 text-lg font-extrabold text-efaDark">Wealth stays &amp; multiplies at home</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600">
-            Traders, employees, and families buy from neighboring shops and local producers, generating jobs, transport demand, and community prosperity.
+            Shopkeepers, staff, and families buy from neighboring shops and local producers, generating local jobs, transport activity, and sustainable community growth.
           </p>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-white p-6">
-          <span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-700">Community Empowerment</span>
-          <h3 class="mt-3 text-lg font-extrabold text-efaDark">Supporting women &amp; local entrepreneurs</h3>
+          <span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-700">Empowerment &amp; SMEs</span>
+          <h3 class="mt-3 text-lg font-extrabold text-efaDark">Supporting rural &amp; women entrepreneurs</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600">
-            Low-capital business pathways, local hiring, and multi-sector ventures across Kerala and the UAE help small businesses scale sustainably.
+            Helping small and medium enterprises and women-led initiatives with marketing, consulting, skill development, technology, and access to wider domestic and global markets.
           </p>
+        </div>
+      </div>
+
+      <!-- E-F-A-Z-O-N-E Values -->
+      <div class="mt-8 rounded-2xl border border-emerald-900/10 bg-white p-6">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-efaAction">Core Values · EFAZONE</p>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs text-slate-700">
+          <div><strong class="text-efaDark">Empower:</strong> Encouraging young talents to reach full potential.</div>
+          <div><strong class="text-efaDark">Focused:</strong> Directing resources and efforts toward shared goals.</div>
+          <div><strong class="text-efaDark">Ambitious:</strong> Leveraging opportunities with innovation for lasting impact.</div>
+          <div><strong class="text-efaDark">Zeal:</strong> Delivering high-quality results with strong commitment.</div>
+          <div><strong class="text-efaDark">Optimistic:</strong> Proactive problem-solving with a can-do attitude.</div>
+          <div><strong class="text-efaDark">Nurture:</strong> Building trust and credibility with customers &amp; clients.</div>
+          <div class="sm:col-span-2"><strong class="text-efaDark">Enthusiastic:</strong> Actively listening to client needs and going the extra mile.</div>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES & VENTURES -->
+    <!-- 5 EVERYDAY SERVICES -->
     <section id="services" class="border-y border-emerald-950/10 bg-white py-16 sm:px-6 lg:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-0">
-        <p class="text-xs font-extrabold uppercase tracking-widest text-efaAction">Services &amp; Ventures</p>
+        <p class="text-xs font-extrabold uppercase tracking-widest text-efaAction">Everyday Services</p>
         <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-efaDark sm:text-4xl">
-          Everyday services &amp; business sectors
+          Five essential services for daily life
         </h2>
 
         <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6 transition hover:-translate-y-0.5 hover:border-efaGreen/50">
+          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6">
             <span class="text-xs font-extrabold text-efaAction">01 · FREE HOME DELIVERY</span>
-            <h3 class="mt-1.5 text-lg font-extrabold text-efaDark">Goods &amp; Hotel Food</h3>
+            <h3 class="mt-1.5 text-lg font-extrabold text-efaDark">Goods &amp; Hotel Food Delivery</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Stationery, electronics, meat, fish, vegetables, fruits, and food from hotels &amp; cafeterias delivered free to your home.
+              Stationery, electronic items, meat, fish, vegetables, fruits, and food from hotels and cafeterias — all with free home delivery.
             </p>
           </article>
 
-          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6 transition hover:-translate-y-0.5 hover:border-efaGreen/50">
+          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6">
             <span class="text-xs font-extrabold text-efaAction">02 · BILLS &amp; LOANS</span>
             <h3 class="mt-1.5 text-lg font-extrabold text-efaDark">Bill &amp; Loan Payment Help</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Support for phone, electricity, insurance, and vehicle or home loan bill payments.
+              Assistance paying phone, electricity, and insurance bills, as well as vehicle and home loan payments.
             </p>
           </article>
 
-          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6 transition hover:-translate-y-0.5 hover:border-efaGreen/50">
+          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6">
             <span class="text-xs font-extrabold text-efaAction">03 · ELECTRONICS</span>
-            <h3 class="mt-1.5 text-lg font-extrabold text-efaDark">Device Service &amp; Sales</h3>
+            <h3 class="mt-1.5 text-lg font-extrabold text-efaDark">Device Service &amp; Second-Hand</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Mobile &amp; electronic device servicing and second-hand equipment sales.
+              Servicing for mobile phones and electronic devices, plus sales of second-hand electronics.
             </p>
           </article>
 
-          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6 transition hover:-translate-y-0.5 hover:border-efaGreen/50">
+          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6">
             <span class="text-xs font-extrabold text-efaAction">04 · TRAVEL &amp; VEHICLES</span>
             <h3 class="mt-1.5 text-lg font-extrabold text-efaDark">Tickets &amp; Tourist Vehicles</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Bus, train, and flight ticket bookings along with tourist &amp; travel vehicles.
+              Booking bus, train, and flight tickets as well as vehicles for tourist and travel needs.
             </p>
           </article>
 
-          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6 transition hover:-translate-y-0.5 hover:border-efaGreen/50">
+          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6">
             <span class="text-xs font-extrabold text-efaAction">05 · EVENTS &amp; VENUES</span>
             <h3 class="mt-1.5 text-lg font-extrabold text-efaDark">Weddings, Food &amp; Halls</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Wedding &amp; engagement food, event management, party halls, and auditorium booking.
+              Food, event management, and booking party halls or auditoriums for weddings, engagements, and celebrations.
             </p>
           </article>
 
-          <article class="rounded-2xl border border-emerald-900/10 bg-efaSoft p-6 transition hover:-translate-y-0.5 hover:border-efaGreen/50">
-            <span class="text-xs font-extrabold text-efaAction">06 · MULTI-SECTOR VENTURES</span>
-            <h3 class="mt-1.5 text-lg font-extrabold text-efaDark">Enterprise &amp; Portfolio</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Marketing, consulting &amp; outsourcing, tourism, agriculture, education &amp; skills, retail, incubator, tech, construction &amp; recycling.
-            </p>
+          <article class="flex flex-col justify-between rounded-2xl bg-efaDark p-6 text-white">
+            <div>
+              <span class="text-xs font-extrabold text-emerald-300">DIRECT SUPPORT</span>
+              <h3 class="mt-1.5 text-lg font-extrabold">Need assistance right now?</h3>
+              <p class="mt-2 text-sm leading-relaxed text-emerald-50/80">
+                Call or message EFAZONE India Pvt Ltd for free home delivery, bill support, travel bookings, or event plans.
+              </p>
+            </div>
+            <div class="mt-5 flex gap-2.5">
+              <a href="tel:+919856668822" class="rounded-xl bg-efaGreen px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500">Call +91 9856 668 822</a>
+            </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Compact Roadmap & Benefits Strip -->
-        <div class="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-emerald-900/10 bg-efaMint/50 p-5 sm:grid-cols-3">
-          <div>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-efaAction">Journey (2017–2022+)</p>
-            <p class="mt-1 text-xs leading-relaxed text-slate-700">Idea &amp; Upturn (2017) · R&amp;D (2019) · Sampling (2021) · EFAZONE Pvt Ltd &amp; UAE expansion (2022+).</p>
-          </div>
-          <div>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-efaAction">Assets &amp; Subsidiaries</p>
-            <p class="mt-1 text-xs leading-relaxed text-slate-700">Supermarket (Cheriyaparappur), commercial buildings, securities &amp; India/UAE ventures (LK Marketing, LK Travels, Billion X, Assetors, Orgogenix, Avenir Motors, Prospire).</p>
-          </div>
-          <div>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-efaAction">Investor &amp; Care Features</p>
-            <p class="mt-1 text-xs leading-relaxed text-slate-700">Monthly support care income for nominee, accidental death &amp; family health cover, and Blue Purchase Card.</p>
-          </div>
+    <!-- 10 BUSINESS VENTURES, SUBSIDIARIES, ROADMAP, ASSETS & BENEFITS -->
+    <section id="ventures" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-efaAction">Business Ventures &amp; Portfolio</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-efaDark sm:text-4xl">
+        Ten business sectors, subsidiaries, roadmap &amp; assets
+      </h2>
+
+      <!-- 10 Ventures -->
+      <div class="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">1. Marketing</h3>
+          <p class="mt-1 text-xs text-slate-600">Promoting rural products &amp; services locally and globally.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">2. Consulting &amp; BPO</h3>
+          <p class="mt-1 text-xs text-slate-600">Business advice and operational outsourcing for rural entrepreneurs.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">3. Tourism</h3>
+          <p class="mt-1 text-xs text-slate-600">Leveraging cultural and natural rural assets for tourism.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">4. Agriculture</h3>
+          <p class="mt-1 text-xs text-slate-600">Modernizing farming, productivity &amp; produce markets.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">5. Education &amp; Skills</h3>
+          <p class="mt-1 text-xs text-slate-600">Entrepreneurship training programs and workshops.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">6. Merchandise Trade</h3>
+          <p class="mt-1 text-xs text-slate-600">Retail outlets showcasing and selling rural products.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">7. Startup Incubator</h3>
+          <p class="mt-1 text-xs text-slate-600">Mentorship, funding support, and resource networks.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">8. Tech Outsourcing</h3>
+          <p class="mt-1 text-xs text-slate-600">Software development, IT support &amp; digital marketing.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">9. Construction</h3>
+          <p class="mt-1 text-xs text-slate-600">Infrastructure and commercial building projects.</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-4">
+          <h3 class="text-sm font-extrabold text-efaDark">10. Scrap Recycling</h3>
+          <p class="mt-1 text-xs text-slate-600">Recycling metals, plastics, paper, and glass sustainably.</p>
+        </div>
+      </div>
+
+      <!-- Subsidiaries, Roadmap, Assets & Benefits -->
+      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-6">
+          <h3 class="text-base font-extrabold text-efaDark">Subsidiaries &amp; Strategic Stakes</h3>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-700">
+            <li class="flex justify-between"><span>LK Marketing &amp; LK Travels &amp; Tourism (Dubai)</span><strong class="text-efaAction">100%</strong></li>
+            <li class="flex justify-between"><span>Billion X</span><strong class="text-efaAction">60%</strong></li>
+            <li class="flex justify-between"><span>Assetors Consultancy · Orgogenix · Avenir Motors LLC (Dubai)</span><strong class="text-efaAction">50%</strong></li>
+            <li class="flex justify-between"><span>Prospire Education</span><strong class="text-efaAction">10%</strong></li>
+          </ul>
+          <p class="mt-4 text-xs text-slate-600">
+            <strong>Roadmap:</strong> 2017 (Idea &amp; Upturn) → 2019 (Research &amp; Development) → 2021 (Proposed &amp; Sampling) → 2022+ (EFAZONE Pvt Ltd &amp; UAE B2B/Subsidiary rollout).
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-6">
+          <h3 class="text-base font-extrabold text-efaDark">Asset Portfolio &amp; Investor Benefits</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <strong>Assets:</strong> Supermarket (Cheriyaparappur), commercial buildings, market securities, and UAE subsidiaries.
+          </p>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-700">
+            <li>• <strong>Monthly Support Care Income</strong> for the Blue Purchase Card nominee</li>
+            <li>• <strong>Accidental Death Coverage &amp; Family Health Insurance</strong> for investors</li>
+            <li>• <strong>Blue Purchase Card</strong> benefits</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- FOUNDER SECTION -->
-    <section id="founder" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-      <div class="grid grid-cols-1 items-center gap-8 rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-xs sm:p-8 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <div class="mx-auto aspect-[4/5] max-w-[250px] overflow-hidden rounded-2xl border border-emerald-900/15 bg-efaSoft">
-            <img
-              src="assets/founder.jpg"
-              alt="Founder — EFAZONE India Pvt Ltd"
-              class="h-full w-full object-cover object-top"
-            />
+    <section id="founder" class="border-t border-emerald-950/10 bg-white py-16 sm:px-6 lg:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-0">
+        <div class="grid grid-cols-1 items-center gap-8 rounded-3xl border border-emerald-900/10 bg-efaSoft p-6 sm:p-8 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <div class="mx-auto aspect-[4/5] max-w-[250px] overflow-hidden rounded-2xl border border-emerald-900/15 bg-white">
+              <img
+                src="assets/founder.jpg"
+                alt="Founder — EFAZONE India Pvt Ltd"
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-efaAction">Founder</p>
+            <h2 class="mt-1.5 text-2xl font-extrabold text-efaDark sm:text-3xl">EFAZONE India Pvt Ltd</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Focused on empowering local communities and entrepreneurs, creating jobs locally, and building sustainable social, cultural, economic, and educational progress across Malappuram and the UAE.
+            </p>
+            <p lang="ml" class="mt-3 text-sm leading-relaxed text-efaDark">
+              ചെറിയ മുതൽമുടക്കിൽ നാട്ടുകാരെയും വനിതാ സംരംഭകരെയും കൂടെ നിർത്തി, നാടിന്റെ സമ്പത്തും തൊഴിലവസരങ്ങളും വർദ്ധിപ്പിക്കുക എന്ന ലക്ഷ്യത്തോടെ മുന്നോട്ട്.
+            </p>
           </div>
         </div>
-        <div class="lg:col-span-8">
-          <p class="text-xs font-extrabold uppercase tracking-widest text-efaAction">Leadership</p>
-          <h2 class="mt-1.5 text-2xl font-extrabold text-efaDark sm:text-3xl">Founder — EFAZONE India Pvt Ltd</h2>
-          <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Leading EFAZONE India Pvt Ltd with a focus on local employment, low-capital entrepreneurship for rural communities and women, and long-term economic growth across Malappuram and the UAE.
-          </p>
-          <p lang="ml" class="mt-3 text-sm leading-relaxed text-efaDark">
-            ചെറിയ മുതൽമുടക്കിൽ നാട്ടുകാരെയും വനിതാ സംരംഭകരെയും കൂടെ നിർത്തി, നാടിന്റെ സമ്പത്തും തൊഴിലവസരങ്ങളും വർദ്ധിപ്പിക്കുക എന്ന ലക്ഷ്യത്തോടെ മുന്നോട്ട്.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPACT FAQ -->
-    <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-20">
-      <h2 class="text-2xl font-extrabold text-efaDark">Common questions</h2>
-      <div class="mt-5 space-y-2.5">
-        <details class="efazone-faq rounded-2xl border border-emerald-900/10 bg-white px-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-sm font-bold text-efaDark">
-            <span>How do I place an order or request a service?</span>
-            <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-efaMint text-base font-bold text-efaAction">+</span>
-          </summary>
-          <p class="pb-4 text-sm leading-relaxed text-slate-600">
-            Use the quick service box above or message/call <a href="tel:+919856668822" class="font-semibold text-efaAction hover:underline">+91 9856 668 822</a> on WhatsApp for free home delivery of goods, bill &amp; loan help, travel tickets, device service, or event bookings.
-          </p>
-        </details>
-        <details class="efazone-faq rounded-2xl border border-emerald-900/10 bg-white px-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-sm font-bold text-efaDark">
-            <span>Where is EFAZONE India Pvt Ltd located?</span>
-            <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-efaMint text-base font-bold text-efaAction">+</span>
-          </summary>
-          <p class="pb-4 text-sm leading-relaxed text-slate-600">
-            Ward No 6, Building No 586, Triprangode Village, Cheriyaparappur, Malappuram, Kerala 676108 (with ventures and operations spanning Kerala and the UAE).
-          </p>
-        </details>
       </div>
     </section>
 
