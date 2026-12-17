@@ -491,15 +491,15 @@
         </div>
       </div>
 
-      <!-- Continuous Bottom Wave: curved on left (no straight line), dips softly at center, crosses pill right-edge center, rises upward on right -->
+      <!-- Symmetrical Bottom Curve: sweeps upward on both left & right edges, crosses bar-end centers, sits dead-center across middle -->
       <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[170px] w-full overflow-hidden leading-none">
         <div class="relative mx-auto h-full w-full max-w-[1240px] px-5 sm:px-8">
           <div class="relative h-full w-full">
-            <!-- Ultra-wide left continuation matching (0, 84 -> height 86px) -->
-            <div class="absolute bottom-0 left-[-100vw] right-[calc(100%+239px)] h-[86px] bg-[#eef8f2]"></div>
-            <!-- Full continuous smooth wave anchored 240px past both ends of the Marquee container -->
+            <!-- Ultra-wide left continuation matching (0, 26 -> height 144px) -->
+            <div class="absolute bottom-0 left-[-100vw] right-[calc(100%+239px)] h-[144px] bg-[#eef8f2]"></div>
+            <!-- Full continuous symmetrical wave anchored 240px past both ends of the Marquee container -->
             <svg viewBox="0 0 1600 170" preserveAspectRatio="none" class="absolute bottom-0 -left-[240px] block h-[170px] w-[calc(100%+480px)]">
-              <path d="M 0,84 C 85,84 155,102 232,116 C 386,144 590,154 800,154 C 1020,154 1268,150 1368,120 C 1438,99 1500,26 1600,26 L 1600,170 L 0,170 Z" fill="#eef8f2" />
+              <path d="M 0,26 C 100,26 162,99 232,120 C 292,138 350,122 460,122 L 1140,122 C 1250,122 1308,138 1368,120 C 1438,99 1500,26 1600,26 L 1600,170 L 0,170 Z" fill="#eef8f2" />
             </svg>
             <!-- Ultra-wide right continuation matching (1600, 26 -> height 144px) -->
             <div class="absolute bottom-0 left-[calc(100%+239px)] right-[-100vw] h-[144px] bg-[#eef8f2]"></div>
