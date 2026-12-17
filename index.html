@@ -426,8 +426,8 @@
           </div>
 
           <!-- Keyword H1 (Compact & Balanced) -->
-          <h1 class="efa-hero-stagger-2 mt-4 max-w-[28ch] font-bold tracking-tight text-white/95 text-[clamp(1.35rem,2.2vw,1.85rem)] leading-[1.28]">
-            Together we grow — <span class="text-efa-sun">rural business</span> &amp; everyday care
+          <h1 class="efa-hero-stagger-2 mt-4 max-w-[30ch] font-bold tracking-tight text-white/95 text-[clamp(1.35rem,2.2vw,1.85rem)] leading-[1.28]">
+            The best <span class="text-efa-sun">multi-sector company</span> in Tirur, Malappuram
           </h1>
 
           <!-- Description -->
@@ -491,18 +491,18 @@
         </div>
       </div>
 
-      <!-- Anchored Bottom S-Curve: runs through Marquee center, crosses pill right-edge center, rises cleanly upward on right -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[160px] w-full overflow-hidden leading-none">
+      <!-- Continuous Bottom Wave: curved on left (no straight line), dips softly at center, crosses pill right-edge center, rises upward on right -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[170px] w-full overflow-hidden leading-none">
         <div class="relative mx-auto h-full w-full max-w-[1240px] px-5 sm:px-8">
           <div class="relative h-full w-full">
-            <!-- Left & middle flat shelf aligned to exact vertical midpoint (48px) of Marquee -->
-            <div class="absolute bottom-0 left-[-100vw] right-[159px] h-[48px] bg-[#eef8f2]"></div>
-            <!-- Anchored right-edge S-curve crossing through (x=160, y=112 -> 48px) and sweeping upward -->
-            <svg viewBox="0 0 360 160" preserveAspectRatio="none" class="absolute bottom-0 -right-[200px] block h-[160px] w-[360px]">
-              <path d="M 0,112 C 46,112 72,126 112,124 C 132,123 145,119 160,112 C 198,94 242,16 360,16 L 360,160 L 0,160 Z" fill="#eef8f2" />
+            <!-- Ultra-wide left continuation matching (0, 84 -> height 86px) -->
+            <div class="absolute bottom-0 left-[-100vw] right-[calc(100%+239px)] h-[86px] bg-[#eef8f2]"></div>
+            <!-- Full continuous smooth wave anchored 240px past both ends of the Marquee container -->
+            <svg viewBox="0 0 1600 170" preserveAspectRatio="none" class="absolute bottom-0 -left-[240px] block h-[170px] w-[calc(100%+480px)]">
+              <path d="M 0,84 C 85,84 155,102 232,116 C 386,144 590,154 800,154 C 1020,154 1268,150 1368,120 C 1438,99 1500,26 1600,26 L 1600,170 L 0,170 Z" fill="#eef8f2" />
             </svg>
-            <!-- Ultra-wide right continuation -->
-            <div class="absolute bottom-0 left-[calc(100%+199px)] right-[-100vw] h-[144px] bg-[#eef8f2]"></div>
+            <!-- Ultra-wide right continuation matching (1600, 26 -> height 144px) -->
+            <div class="absolute bottom-0 left-[calc(100%+239px)] right-[-100vw] h-[144px] bg-[#eef8f2]"></div>
           </div>
         </div>
       </div>
