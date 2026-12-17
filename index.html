@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="ml" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EFAZONE India Pvt Ltd — Building Rural Economies &amp; Everyday Services</title>
   <meta name="description" content="EFAZONE India Pvt Ltd — Free home delivery, bill payments, travel booking, electronics service, event management, local business empowerment &amp; multi-sector ventures in Malappuram and UAE." />
 
-  <!-- Fonts: Plus Jakarta Sans -->
+  <!-- Fonts: Plus Jakarta Sans + Noto Sans Malayalam -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,7 +19,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Malayalam"', 'system-ui', 'sans-serif'],
+            ml: ['"Noto Sans Malayalam"', '"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
             efa: {
@@ -217,6 +218,13 @@
       box-shadow: 0 22px 42px -22px rgba(15, 26, 20, 0.2);
     }
 
+    .efa-zoom {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .efa-zoom {
+      transform: scale(1.06);
+    }
+
     @keyframes efaWave {
       0%, 100% { transform: scaleY(0.45); }
       50% { transform: scaleY(1); }
@@ -267,19 +275,21 @@
     <div class="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-5 px-5 sm:h-[72px] sm:px-8">
       <!-- Brand Mark -->
       <a href="#top" class="flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-efa-sun">
-        <img
-          src="assets/efazone-logo.png"
-          alt="EFAZONE India Pvt Ltd"
-          class="h-9 w-9 rounded-xl border border-white/15 bg-white object-contain p-1 shadow-sm"
-          onerror="this.style.display='none'"
-        />
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-efa-brand text-white shadow-sm">
+          <svg viewBox="0 0 36 36" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 10h4l3 13h15l3-9H11" />
+            <circle cx="14" cy="27" r="2" fill="#e6dd3b" stroke="none" />
+            <circle cx="25" cy="27" r="2" fill="#e6dd3b" stroke="none" />
+            <path d="M18 6v8m-3-3 3 3 3-3" stroke="#e6dd3b" />
+          </svg>
+        </span>
         <span class="leading-none">
           <span class="block text-[18px] font-extrabold tracking-tight">EFAZONE</span>
           <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-efa-sun">India Pvt Ltd</span>
         </span>
       </a>
 
-      <!-- Desktop Nav (No Founder link in menu) -->
+      <!-- Desktop Nav -->
       <nav aria-label="Primary" class="hidden flex-1 items-center justify-center gap-1 lg:flex">
         <a href="#philosophy" class="rounded-full px-3.5 py-2 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white">Local Vision</a>
         <a href="#services" class="rounded-full px-3.5 py-2 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white">Services</a>
@@ -305,7 +315,7 @@
       </div>
     </div>
 
-    <!-- Mobile Menu (No Founder link in menu) -->
+    <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-efa-night px-5 py-4 lg:hidden">
       <div class="flex flex-col space-y-1">
         <a href="#philosophy" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Local Vision</a>
@@ -353,6 +363,10 @@
 
           <p class="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-white/85 sm:text-[18px]">
             Free home delivery of groceries, meat, fish, vegetables, electronics &amp; food — plus bill &amp; loan assistance, travel booking, event management, and local entrepreneurship.
+          </p>
+
+          <p lang="ml" class="mt-2.5 max-w-[54ch] text-[14.5px] font-medium leading-[1.6] text-efa-sunSoft">
+            നമ്മുടെ നാടിന്റെ സമ്പത്ത് നമ്മുടെ നാട്ടിൽ തന്നെ — തൊഴിലും വരുമാനവും വളരുന്ന ഗ്രാമീണ ബിസിനസ് ശൃംഖല.
           </p>
 
           <!-- CTA Buttons -->
@@ -479,7 +493,7 @@
       </div>
     </section>
 
-    <!-- 2. MARQUEE STRIP (RIGHT AFTER HERO, AS IN SCREENSHOT) -->
+    <!-- 2. MARQUEE STRIP -->
     <section aria-label="EFAZONE highlights and services" class="relative z-10 mx-auto -mt-7 w-full max-w-[1240px] px-5 sm:px-8">
       <div class="efa-soft-card overflow-hidden py-3 shadow-sm">
         <div class="efa-marquee">
@@ -541,8 +555,8 @@
       </div>
     </section>
 
-    <!-- 3. FOUR PILLARS STRIP (AS IN SCREENSHOT) -->
-    <section aria-label="Core pillars" class="mx-auto w-full max-w-[1240px] px-5 pt-10 sm:px-8 sm:pt-12">
+    <!-- 3. FOUR PILLARS STRIP -->
+    <section aria-label="Core pillars" class="mx-auto w-full max-w-[1240px] px-5 pt-10 sm:px-8 sm:pt-14">
       <ul class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         <li class="flex items-center gap-4 rounded-[20px] bg-efa-sunSoft/80 p-4 sm:p-5 border border-efa-sun/40">
           <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-efa-sun text-efa-ink shadow-sm font-extrabold text-lg">₹0</span>
@@ -575,39 +589,7 @@
       </ul>
     </section>
 
-    <!-- 4. FOUNDER SECTION (AFTER THE HERO & STRIP SECTION) -->
-    <section id="founder" aria-labelledby="founder-title" class="bg-white py-16 sm:py-20 lg:py-24">
-      <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <div class="efa-soft-card grid grid-cols-1 items-center gap-8 bg-efa-soft p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
-          <div class="lg:col-span-4">
-            <div class="mx-auto aspect-[4/5] max-w-[260px] overflow-hidden rounded-2xl border border-efa-lineStrong bg-white shadow-sm">
-              <img
-                src="assets/founder.jpg"
-                alt="Founder — EFAZONE India Pvt Ltd"
-                class="h-full w-full object-cover object-top"
-              />
-            </div>
-          </div>
-          <div class="lg:col-span-8">
-            <span class="efa-eyebrow">Founder &amp; Visionary Leadership</span>
-            <h2 id="founder-title" class="efa-h2 mt-2 text-efa-ink">Founder — EFAZONE India Pvt Ltd</h2>
-            <p class="mt-4 max-w-[62ch] text-[15.5px] leading-[1.65] text-efa-muted">
-              Leading EFAZONE India Pvt Ltd with a commitment to low-capital business opportunities for rural communities and women entrepreneurs, local employment, and keeping economic wealth circulating within Kerala and across our UAE operations.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a href="https://wa.me/919856668822?text=Hello%20EFAZONE%20Leadership" target="_blank" rel="noopener noreferrer" class="efa-btn-primary">
-                WhatsApp · +91 9856 668 822
-              </a>
-              <a href="tel:+919856668822" class="efa-btn-quiet">
-                Call Direct Helpline
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. LOCAL ECONOMY PHILOSOPHY (4-STEP FLOW) -->
+    <!-- 4. LOCAL ECONOMY PHILOSOPHY (4-STEP FLOW) -->
     <section id="philosophy" class="bg-white py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:gap-14">
@@ -617,8 +599,8 @@
             <p class="mt-4 text-[15.5px] leading-[1.65] text-efa-muted">
               When spending stays within our local economy — from a single shop to markets, transport, and local jobs — land value from ₹10,000/cent can grow to ₹3,00,000/cent. Shifting everything to outside monopolies drains wealth and weakens local livelihoods.
             </p>
-            <p class="mt-3 rounded-2xl bg-efa-soft p-4 text-[13.5px] font-medium leading-[1.65] text-efa-ink border border-efa-line">
-              Building sustainable enterprises with low capital, empowering local families and women entrepreneurs, and creating lasting jobs across the community within five years.
+            <p lang="ml" class="mt-3 rounded-2xl bg-efa-soft p-4 text-[13.5px] leading-[1.65] text-efa-ink border border-efa-line">
+              "ചെറിയ മുതൽമുടക്കിൽ നാട്ടുകാരെ കൂടെ നിർത്തി, നാട്ടിലെ ലാഭം നാട്ടിൽ തന്നെ നിലനിർത്തി, 5 വർഷം കൊണ്ട് തൊഴിലില്ലായ്മയും ദാരിദ്ര്യവും ഇല്ലാതാക്കുക എന്നതാണ് EFAZONE-ന്റെ ലക്ഷ്യം."
             </p>
           </div>
 
@@ -667,7 +649,7 @@
       </div>
     </section>
 
-    <!-- 6. FIVE EVERYDAY SERVICES -->
+    <!-- 5. FIVE EVERYDAY SERVICES -->
     <section id="services" class="bg-efa-soft py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -688,6 +670,7 @@
             <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">
               Stationery, electronic accessories, meat, fish, vegetables, fruits, and fresh food from hotels &amp; cafeterias — delivered free to your home.
             </p>
+            <p lang="ml" class="mt-2.5 text-[12.5px] font-medium text-efa-deep">സ്റ്റേഷനറി, ഇലക്ട്രോണിക്സ്, മാംസം, മത്സ്യം, പച്ചക്കറി, പഴങ്ങൾ, ഭക്ഷണം — ഫ്രീ ഹോം ഡെലിവറി.</p>
           </div>
 
           <!-- Service 2 -->
@@ -697,6 +680,7 @@
             <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">
               Convenient assistance for paying phone, electricity, and insurance bills, as well as vehicle and home loan payments.
             </p>
+            <p lang="ml" class="mt-2.5 text-[12.5px] font-medium text-efa-deep">ഫോൺ, ഇലക്ട്രിസിറ്റി, ഇൻഷുറൻസ്, വാഹന-ഭവന ലോൺ ബില്ലുകൾ അടയ്ക്കാൻ സഹായം.</p>
           </div>
 
           <!-- Service 3 -->
@@ -706,6 +690,7 @@
             <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">
               Reliable repair and servicing for mobile phones and electronic gadgets, plus pre-owned (second-hand) electronics sales.
             </p>
+            <p lang="ml" class="mt-2.5 text-[12.5px] font-medium text-efa-deep">മൊബൈൽ ഫോൺ, ഇലക്ട്രോണിക് ഉപകരണ സർവീസ് &amp; സെക്കൻഡ് ഹാൻഡ് വില്പന.</p>
           </div>
 
           <!-- Service 4 -->
@@ -715,6 +700,7 @@
             <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">
               Booking support for bus, train, and flight tickets along with vehicles for tourist and family travel needs.
             </p>
+            <p lang="ml" class="mt-2.5 text-[12.5px] font-medium text-efa-deep">ബസ്, ട്രെയിൻ, വിമാന ടിക്കറ്റുകൾ &amp; ടൂറിസ്റ്റ് വാഹന ബുക്കിംഗ്.</p>
           </div>
 
           <!-- Service 5 -->
@@ -724,6 +710,7 @@
             <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">
               Complete support for weddings, engagements, and celebrations — including food, event management, party halls, and auditorium booking.
             </p>
+            <p lang="ml" class="mt-2.5 text-[12.5px] font-medium text-efa-deep">വിവാഹം, എൻഗേജ്മെന്റ്, ആഘോഷങ്ങൾക്കുള്ള ഭക്ഷണം, ഇവന്റ് മാനേജ്‌മെന്റ്, ഹാൾ/ഓഡിറ്റോറിയം ബുക്കിംഗ്.</p>
           </div>
 
           <!-- Direct Call Card -->
@@ -744,7 +731,7 @@
       </div>
     </section>
 
-    <!-- 7. E-F-A-Z-O-N-E CORE VALUES -->
+    <!-- 6. E-F-A-Z-O-N-E CORE VALUES -->
     <section class="bg-white py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="max-w-[680px]">
@@ -790,7 +777,7 @@
       </div>
     </section>
 
-    <!-- 8. DARK VENTURES & SUBSIDIARIES SECTION -->
+    <!-- 7. DARK VENTURES & SUBSIDIARIES SECTION -->
     <section id="ventures" class="relative overflow-hidden bg-efa-deep py-20 text-white sm:py-24">
       <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-efa-brand/30 blur-3xl"></div>
 
@@ -908,7 +895,7 @@
       </div>
     </section>
 
-    <!-- 9. ROADMAP & ASSET PORTFOLIO -->
+    <!-- 8. ROADMAP & ASSET PORTFOLIO -->
     <section id="portfolio" class="bg-white py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="max-w-[700px]">
@@ -965,7 +952,7 @@
       </div>
     </section>
 
-    <!-- 10. INVESTOR BENEFITS -->
+    <!-- 9. INVESTOR BENEFITS -->
     <section id="benefits" class="bg-efa-soft py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="max-w-[700px]">
@@ -983,6 +970,7 @@
             <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">
               Structured monthly support care income provisions for the Blue Purchase Card nominee.
             </p>
+            <p lang="ml" class="mt-2 text-[12.5px] font-medium text-efa-deep">ബ്ലൂ കാർഡ് നോമിനിക്ക് പ്രതിമാസ സഹായ സംരക്ഷണ വരുമാനം.</p>
           </div>
 
           <div class="efa-soft-card efa-rise bg-white p-6">
@@ -991,6 +979,7 @@
             <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">
               Accidental death coverage and health insurance support for investors and their families.
             </p>
+            <p lang="ml" class="mt-2 text-[12.5px] font-medium text-efa-deep">നിക്ഷേപകരുടെ കുടുംബത്തിന് ആരോഗ്യ ഇൻഷുറൻസും ആക്സിഡന്റൽ ഡെത്ത് കവറേജും.</p>
           </div>
 
           <div class="efa-soft-card efa-rise bg-white p-6">
@@ -999,12 +988,13 @@
             <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">
               Special purchase card benefit connecting everyday shopping with community care benefits.
             </p>
+            <p lang="ml" class="mt-2 text-[12.5px] font-medium text-efa-deep">ബ്ലൂ പർച്ചേസ് കാർഡ് ആനുകൂല്യങ്ങൾ.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 11. FAQ SECTION -->
+    <!-- 10. FAQ SECTION -->
     <section id="faq" class="bg-white py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -1066,7 +1056,7 @@
       </div>
     </section>
 
-    <!-- 12. FINAL CALL TO ACTION BANNER -->
+    <!-- 11. FINAL CALL TO ACTION BANNER -->
     <section class="bg-white pb-20 pt-4 sm:pb-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-efa-mint via-[#eef8ee] to-efa-sunSoft px-6 py-12 sm:px-12 lg:px-14 lg:py-16 border border-efa-brand/15">
@@ -1094,12 +1084,7 @@
     <div class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-16">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-2.5">
-          <img
-            src="assets/efazone-logo.png"
-            alt="EFAZONE India Pvt Ltd"
-            class="h-9 w-9 rounded-xl border border-efa-line bg-white object-contain p-0.5"
-            onerror="this.style.display='none'"
-          />
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-efa-brand text-white font-extrabold text-sm">EZ</span>
           <span class="text-[19px] font-extrabold tracking-tight text-efa-ink">EFAZONE India Pvt Ltd</span>
         </div>
         <p class="mt-3.5 max-w-[44ch] text-[13.5px] leading-[1.65] text-efa-muted">
