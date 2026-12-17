@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth scroll-pt-20">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -255,10 +255,94 @@
       transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .efa-bob, .efa-twinkle, .efa-spin-slow, .efa-marquee, .efa-wave i, .efa-cycle {
-        animation: none !important;
+    /* Hero Intro Choreography */
+    @keyframes efaTrolleyIntroMobile {
+      0% { opacity: 0; transform: translateY(18px) scale(1.35) rotate(-5deg); }
+      30% { opacity: 1; transform: translateY(10px) scale(1.25) rotate(0deg); }
+      60% { opacity: 1; transform: translateY(10px) scale(1.25) rotate(0deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+    @keyframes efaTrolleyIntroDesktop {
+      0% { opacity: 0; transform: translate(min(26vw, 320px), 120px) scale(2.05) rotate(-6deg); }
+      28% { opacity: 1; transform: translate(min(26vw, 320px), 120px) scale(1.95) rotate(0deg); }
+      52% { opacity: 1; transform: translate(min(26vw, 320px), 120px) scale(1.95) rotate(0deg); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    }
+    .efa-hero-trolley {
+      animation: efaTrolleyIntroMobile 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: left center;
+      will-change: transform, opacity;
+    }
+    @media (min-width: 1024px) {
+      .efa-hero-trolley {
+        animation: efaTrolleyIntroDesktop 1.75s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
+    }
+
+    @keyframes efaHeroFadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .efa-hero-stagger-1 { animation: efaHeroFadeUp 0.6s ease-out 0.95s both; }
+    .efa-hero-stagger-2 { animation: efaHeroFadeUp 0.6s ease-out 1.15s both; }
+    .efa-hero-stagger-3 { animation: efaHeroFadeUp 0.6s ease-out 1.3s both; }
+    .efa-hero-stagger-4 { animation: efaHeroFadeUp 0.6s ease-out 1.42s both; }
+
+    /* Right-side center line: grows right -> center, then glides leftward to settle on Logo/Name */
+    @keyframes efaRightLineIn {
+      0% { opacity: 0; transform: scaleX(0); }
+      35% { opacity: 1; transform: scaleX(1); }
+      70% { opacity: 1; transform: scaleX(1); }
+      100% { opacity: 0.4; transform: scaleX(1); }
+    }
+    .efa-right-line {
+      transform-origin: right center;
+      animation: efaRightLineIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+    }
+
+    @keyframes efaLineShootLeft {
+      0% { opacity: 0; transform: translateX(0) scaleX(0.2); }
+      25% { opacity: 1; transform: translateX(-25%) scaleX(1); }
+      75% { opacity: 0.95; transform: translateX(-115%) scaleX(0.85); }
+      100% { opacity: 0; transform: translateX(-145%) scaleX(0.35); }
+    }
+    .efa-beam-left {
+      transform-origin: right center;
+      animation: efaLineShootLeft 0.95s cubic-bezier(0.22, 1, 0.36, 1) 2.15s both;
+    }
+
+    @keyframes efaNameLineSettle {
+      0% { opacity: 0; transform: scaleX(0); }
+      100% { opacity: 1; transform: scaleX(1); }
+    }
+    .efa-name-rail {
+      transform-origin: right center;
+      animation: efaNameLineSettle 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.6s both;
+    }
+
+    @keyframes efaSplitTop {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes efaSplitBottom {
+      0% { opacity: 0; transform: translateY(-20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .efa-card-top-1 { animation: efaSplitTop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both; }
+    .efa-card-top-2 { animation: efaSplitTop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.62s both; }
+    .efa-card-bottom-1 { animation: efaSplitBottom 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.55s both; }
+    .efa-card-bottom-2 { animation: efaSplitBottom 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.68s both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .efa-bob, .efa-twinkle, .efa-spin-slow, .efa-marquee, .efa-wave i, .efa-cycle,
+      .efa-hero-trolley, .efa-hero-stagger-1, .efa-hero-stagger-2, .efa-hero-stagger-3, .efa-hero-stagger-4,
+      .efa-right-line, .efa-beam-left, .efa-name-rail,
+      .efa-card-top-1, .efa-card-top-2, .efa-card-bottom-1, .efa-card-bottom-2 {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .efa-beam-left { display: none !important; }
     }
   </style>
 </head>
@@ -290,12 +374,11 @@
 
       <!-- Desktop Nav -->
       <nav aria-label="Primary" class="hidden flex-1 items-center justify-end gap-1 lg:flex">
-        <a href="#philosophy" class="rounded-full px-3.5 py-2 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white">Local Vision</a>
-        <a href="#services" class="rounded-full px-3.5 py-2 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white">Services</a>
-        <a href="#ventures" class="rounded-full px-3.5 py-2 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white">Ventures</a>
-        <a href="#portfolio" class="rounded-full px-3.5 py-2 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white">Portfolio &amp; Roadmap</a>
-        <a href="#benefits" class="rounded-full px-3.5 py-2 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white">Investor Benefits</a>
-        <a href="#faq" class="rounded-full px-3.5 py-2 text-[14px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white">FAQ</a>
+        <a href="#top" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Home</a>
+        <a href="#founder" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">About</a>
+        <a href="#services" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Service</a>
+        <a href="#benefits" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Investment</a>
+        <a href="contact.html" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Contact</a>
       </nav>
 
       <!-- Mobile Menu Toggle -->
@@ -309,13 +392,11 @@
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-efa-night px-5 py-4 lg:hidden">
       <div class="flex flex-col space-y-1">
-        <a href="#philosophy" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Local Vision</a>
-        <a href="#services" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Everyday Services</a>
-        <a href="#ventures" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Business Ventures</a>
-        <a href="#portfolio" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Portfolio &amp; Roadmap</a>
-        <a href="#benefits" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Investor Benefits</a>
-        <a href="#faq" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">FAQ</a>
-        <a href="#contact" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Contact &amp; Location</a>
+        <a href="#top" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Home</a>
+        <a href="#founder" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">About</a>
+        <a href="#services" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Service</a>
+        <a href="#benefits" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Investment</a>
+        <a href="contact.html" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Contact</a>
       </div>
     </div>
   </header>
@@ -337,27 +418,63 @@
 
       <div class="relative mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-10 px-5 pb-14 pt-8 sm:px-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_540px] lg:gap-10 lg:py-10">
         <!-- Hero Left Column -->
-        <div>
-          <p class="inline-flex w-fit items-center gap-2 rounded-full bg-efa-deep py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-white border border-white/10">
-            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-efa-sun text-efa-ink">
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </span>
-            Cheriyaparappur · Triprangode · Malappuram · UAE
-          </p>
+        <div class="relative z-10">
+          <!-- Animated Trolley + Buildings Logo Icon -->
+          <div class="efa-hero-trolley inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white p-2.5 shadow-card">
+            <svg viewBox="0 0 64 64" class="h-14 w-14 sm:h-16 sm:w-16" fill="none" aria-label="EFAZONE Trolley and Buildings Logo">
+              <!-- Three Towers Inside Trolley -->
+              <path d="M21 25V13l6-2.5V25H21Z" fill="#0e7450" />
+              <path d="M28.5 25V7.5L36 4l4 2.2V25H28.5Z" fill="#128a60" />
+              <path d="M41.5 25V13l5 2.2L49 16v9h-7.5Z" fill="#0b442f" />
+              <!-- Tower Window Accents -->
+              <path d="M31 10h3M31 13h3M31 16h3M31 19h3M31 22h3M43.5 16v7M46 17v6M23 14.5v8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+              <!-- Shopping Trolley -->
+              <path d="M6 17h6.5l5.5 22h28l5-15.5H15.5" stroke="#062c1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M18 30h30M22 23.5l2.5 15.5M29 23.5v15.5M36 23.5l-1.5 15.5M43 23.5l-2.5 15.5" stroke="#128a60" stroke-width="1.7" stroke-linecap="round" />
+              <path d="M18 39l-2.5 6.5H46" stroke="#062c1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="21" cy="50.5" r="3" fill="#0e7450" />
+              <circle cx="43.5" cy="50.5" r="3" fill="#0e7450" />
+              <circle cx="9" cy="17" r="2.2" fill="#e6dd3b" />
+            </svg>
+          </div>
 
-          <h1 class="mt-5 font-extrabold tracking-tight text-white text-[clamp(2.25rem,4.5vw,4.35rem)] leading-[1.08]">
+          <!-- Company Name Lockup (right below logo icon) -->
+          <div class="efa-hero-stagger-1 mt-4">
+            <div class="flex flex-wrap items-baseline gap-2.5">
+              <p class="text-[1.7rem] font-extrabold tracking-[0.06em] text-white sm:text-[2.1rem]">
+                <span class="text-efa-sun">E</span>FA <span class="text-emerald-300">Z</span>ONE
+              </p>
+              <span class="text-xs font-bold uppercase tracking-[0.18em] text-efa-sunSoft/90">
+                India Pvt Ltd · ISO 9001:2015
+              </span>
+            </div>
+            <!-- Settled Connector Underline Rail (where the right-side beam lands) -->
+            <div class="mt-2 h-[2px] w-full max-w-[340px] overflow-hidden rounded-full bg-white/10">
+              <div class="efa-name-rail h-full w-full bg-gradient-to-l from-efa-sun via-emerald-400 to-transparent"></div>
+            </div>
+            <p class="mt-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-efa-deep py-1 pl-1.5 pr-3.5 text-[12px] font-semibold text-white/90">
+              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-efa-sun text-efa-ink">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              Cheriyaparappur · Triprangode · Malappuram · UAE
+            </p>
+          </div>
+
+          <!-- Keyword H1 -->
+          <h1 class="efa-hero-stagger-2 mt-4 font-extrabold tracking-tight text-white text-[clamp(2rem,4vw,3.6rem)] leading-[1.1]">
             Together we grow — <span class="text-efa-sun">rural business</span> &amp; everyday care
           </h1>
 
-          <p class="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-white/85 sm:text-[18px]">
+          <!-- Description -->
+          <p class="efa-hero-stagger-3 mt-3.5 max-w-[52ch] text-[15.5px] leading-[1.6] text-white/85 sm:text-[17px]">
             Free home delivery of groceries, meat, fish, vegetables, electronics &amp; food — plus bill &amp; loan assistance, travel booking, event management, and local entrepreneurship.
           </p>
 
           <!-- WhatsApp Action Icon -->
-          <div class="mt-6">
+          <div class="efa-hero-stagger-4 mt-5">
             <a href="https://wa.me/919856668822?text=Hi%20EFAZONE%2C%20I%20would%20like%20to%20place%20an%20order%20/%20enquire" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp: +91 9856 668 822" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#20bd5a]">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.9 11.9 0 0 0 5.73 1.46h.01c6.57 0 11.92-5.34 11.92-11.91a11.84 11.84 0 0 0-3.47-8.41ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.37a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
@@ -366,31 +483,42 @@
           </div>
         </div>
 
-        <!-- Hero Right Column: 4 Core Pillars (2x2 Grid) -->
+        <!-- Hero Right Column: Split Central Line -> 2 Top + 2 Bottom Cards -> Beam Left to Logo/Name -->
         <div class="relative mx-auto w-full max-w-[540px]">
+          <!-- Top Row (2 Cards blooming upward from center line) -->
           <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <li class="efa-rise flex items-start gap-3.5 rounded-[22px] border border-efa-sun/50 bg-efa-sunSoft p-5 text-efa-ink shadow-card">
+            <li class="efa-card-top-1 efa-rise flex items-start gap-3.5 rounded-[22px] border border-efa-sun/50 bg-efa-sunSoft p-5 text-efa-ink shadow-card">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-efa-sun text-lg font-extrabold text-efa-ink shadow-sm">₹0</span>
               <div>
                 <p class="text-[15.5px] font-extrabold leading-snug">Free Home Delivery</p>
                 <p class="mt-1 text-[13px] leading-relaxed text-efa-muted">Groceries, food, meat, fish &amp; more.</p>
               </div>
             </li>
-            <li class="efa-rise flex items-start gap-3.5 rounded-[22px] border border-efa-brand/20 bg-efa-mint p-5 text-efa-ink shadow-card">
+            <li class="efa-card-top-2 efa-rise flex items-start gap-3.5 rounded-[22px] border border-efa-brand/20 bg-efa-mint p-5 text-efa-ink shadow-card">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-efa-brand text-sm font-extrabold text-white shadow-sm">5 Yrs</span>
               <div>
                 <p class="text-[15.5px] font-extrabold leading-snug">Rural Growth Vision</p>
                 <p class="mt-1 text-[13px] leading-relaxed text-efa-muted">Local jobs &amp; community prosperity.</p>
               </div>
             </li>
-            <li class="efa-rise flex items-start gap-3.5 rounded-[22px] border border-[#e8735a]/25 bg-efa-peach p-5 text-efa-ink shadow-card">
+          </ul>
+
+          <!-- Central Horizontal Line (grows from right, splits cards top/bottom, shoots left toward logo/name) -->
+          <div aria-hidden="true" class="relative my-3.5 h-[2px] w-full">
+            <div class="efa-right-line h-full w-full rounded-full bg-gradient-to-l from-efa-sun via-emerald-400 to-emerald-400/20"></div>
+            <div class="efa-beam-left pointer-events-none absolute right-0 top-0 hidden h-[2px] w-2/3 rounded-full bg-gradient-to-l from-transparent via-efa-sun to-emerald-300 shadow-[0_0_12px_rgba(230,221,59,0.75)] lg:block"></div>
+          </div>
+
+          <!-- Bottom Row (2 Cards blooming downward from center line) -->
+          <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <li class="efa-card-bottom-1 efa-rise flex items-start gap-3.5 rounded-[22px] border border-[#e8735a]/25 bg-efa-peach p-5 text-efa-ink shadow-card">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#e8735a] text-sm font-extrabold text-white shadow-sm">B2B</span>
               <div>
                 <p class="text-[15.5px] font-extrabold leading-snug">India &amp; UAE Network</p>
                 <p class="mt-1 text-[13px] leading-relaxed text-efa-muted">Empowering local &amp; women entrepreneurs.</p>
               </div>
             </li>
-            <li class="efa-rise flex items-start gap-3.5 rounded-[22px] border border-[#3f7fbf]/25 bg-efa-sky p-5 text-efa-ink shadow-card">
+            <li class="efa-card-bottom-2 efa-rise flex items-start gap-3.5 rounded-[22px] border border-[#3f7fbf]/25 bg-efa-sky p-5 text-efa-ink shadow-card">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#3f7fbf] text-sm font-extrabold text-white shadow-sm">CARE</span>
               <div>
                 <p class="text-[15.5px] font-extrabold leading-snug">Investor Protection</p>
@@ -460,6 +588,38 @@
               <span class="h-2.5 w-2.5 rounded-full bg-[#3f7fbf]"></span>Startup Incubator &amp; Recycling
             </li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. FOUNDER SECTION -->
+    <section id="founder" aria-labelledby="founder-title" class="bg-white pb-6 pt-14 sm:pb-8 sm:pt-16 lg:pt-20">
+      <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+        <div class="efa-soft-card grid grid-cols-1 items-center gap-8 bg-efa-soft p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+          <div class="lg:col-span-4">
+            <div class="mx-auto aspect-[4/5] max-w-[260px] overflow-hidden rounded-2xl border border-efa-lineStrong bg-white shadow-sm">
+              <img
+                src="assets/founder.jpg"
+                alt="Shemeer — Founder, EFAZONE India Pvt Ltd"
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <h2 id="founder-title" class="text-[1.6rem] font-extrabold leading-tight tracking-tight text-efa-ink sm:text-[1.95rem]">Shemeer</h2>
+            <p class="mt-1 text-[14.5px] font-bold text-efa-action">Founder — EFAZONE India Pvt Ltd</p>
+            <p class="mt-4 max-w-[62ch] text-[15.5px] leading-[1.65] text-efa-muted">
+              Leading EFAZONE India Pvt Ltd with a commitment to low-capital business opportunities for rural communities and women entrepreneurs, local employment, and keeping economic wealth circulating within Kerala and across our UAE operations.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="https://wa.me/919856668822?text=Hello%20EFAZONE%20Leadership" target="_blank" rel="noopener noreferrer" class="efa-btn-primary">
+                WhatsApp
+              </a>
+              <a href="tel:+919856668822" class="efa-btn-quiet">
+                Call Direct Helpline
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -920,22 +1080,88 @@
       </div>
     </section>
 
-    <!-- 11. FINAL CALL TO ACTION BANNER -->
-    <section class="bg-white pb-20 pt-4 sm:pb-24">
+    <!-- 11. LOCATION, FULL DETAILS & GOOGLE MAP SECTION -->
+    <section id="location" class="bg-white pb-20 pt-4 sm:pb-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <div class="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-efa-mint via-[#eef8ee] to-efa-sunSoft px-6 py-12 sm:px-12 lg:px-14 lg:py-16 border border-efa-brand/15">
-          <div class="max-w-[620px]">
-            <h2 class="efa-h2 text-efa-night">Together we are stronger.</h2>
-            <p class="mt-3.5 text-[16px] leading-[1.6] text-efa-muted">
-              Connect with <strong class="text-efa-ink">EFAZONE India Pvt Ltd</strong> for free home delivery, everyday services, or business &amp; community partnerships.
-            </p>
-            <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-              <a href="https://wa.me/919856668822?text=Hello%20EFAZONE%20India%20Pvt%20Ltd" target="_blank" rel="noopener noreferrer" class="efa-btn-primary px-6">
-                Chat on WhatsApp · +91 9856 668 822
-              </a>
-              <a href="tel:+919856668822" class="efa-btn-quiet px-5">
-                Call Direct Helpline
-              </a>
+        <div class="relative overflow-hidden rounded-[32px] border border-efa-brand/15 bg-gradient-to-br from-efa-mint via-[#eef8ee] to-efa-sunSoft px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
+          <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <!-- Left Side: Location & Full Company Details -->
+            <div class="lg:col-span-6">
+              <p class="efa-eyebrow">Location &amp; Contact Details</p>
+              <h2 class="efa-h2 mt-2 text-efa-night">Together we are stronger.</h2>
+              <p class="mt-3 text-[15.5px] leading-[1.6] text-efa-muted">
+                Connect with <strong class="text-efa-ink">EFAZONE India Pvt Ltd</strong> for free home delivery, everyday services, or business &amp; community partnerships.
+              </p>
+
+              <!-- Typed Details Card -->
+              <div class="mt-6 space-y-3 rounded-[22px] border border-efa-brand/15 bg-white/85 p-5 text-[13.5px] leading-relaxed text-efa-ink shadow-sm backdrop-blur-sm">
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <span class="min-w-[144px] font-extrabold text-efa-action">Company:</span>
+                  <span>EFAZONE India Pvt Ltd (ISO 9001:2015 Certified)</span>
+                </div>
+                <div class="flex flex-col gap-0.5 border-t border-efa-line pt-2.5 sm:flex-row sm:gap-2">
+                  <span class="min-w-[144px] font-extrabold text-efa-action">Malappuram Branch:</span>
+                  <span>Ward No 6, Building No 586, Triprangode Village, Cheriyaparappur, Malappuram, Kerala 676108</span>
+                </div>
+                <div class="flex flex-col gap-0.5 border-t border-efa-line pt-2.5 sm:flex-row sm:gap-2">
+                  <span class="min-w-[144px] font-extrabold text-efa-action">Other Branches:</span>
+                  <span>UAE (Dubai — LK Marketing, LK Travels &amp; Tourism, Avenir Motors LLC)</span>
+                </div>
+                <div class="flex flex-col gap-0.5 border-t border-efa-line pt-2.5 sm:flex-row sm:gap-2">
+                  <span class="min-w-[144px] font-extrabold text-efa-action">Phone / WhatsApp:</span>
+                  <a href="tel:+919856668822" class="font-bold text-efa-ink hover:text-efa-action">+91 9856 668 822</a>
+                </div>
+                <div class="flex flex-col gap-0.5 border-t border-efa-line pt-2.5 sm:flex-row sm:gap-2">
+                  <span class="min-w-[144px] font-extrabold text-efa-action">Website &amp; Hours:</span>
+                  <span>
+                    <a href="https://www.efazone.com" target="_blank" rel="noopener noreferrer" class="font-semibold underline decoration-efa-brand/40 underline-offset-2 hover:text-efa-action">www.efazone.com</a>
+                    · Open daily (Closes 12 AM)
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="https://wa.me/919856668822?text=Hello%20EFAZONE%20India%20Pvt%20Ltd" target="_blank" rel="noopener noreferrer" class="efa-btn-primary px-6">
+                  Chat on WhatsApp · +91 9856 668 822
+                </a>
+                <a href="contact.html" class="efa-btn-quiet px-5">
+                  Send Inquiry Form
+                </a>
+                <a href="tel:+919856668822" class="efa-btn-quiet px-5">
+                  Call Direct Helpline
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Side: Embedded Google Map + Direct Google Maps Link -->
+            <div class="lg:col-span-6">
+              <div class="overflow-hidden rounded-[24px] border border-efa-lineStrong bg-white shadow-card">
+                <iframe
+                  title="EFAZONE India Pvt Ltd Location Map"
+                  src="https://maps.google.com/maps?q=Triprangode,+Cheriyaparappur,+Malappuram,+Kerala+676108&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                  class="h-[300px] w-full border-0 sm:h-[360px]"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-efa-line bg-white px-5 py-3.5">
+                  <div class="text-[13px] text-efa-muted">
+                    <span class="block font-extrabold text-efa-ink">Cheriyaparappur · Triprangode</span>
+                    <span>Malappuram, Kerala 676108</span>
+                  </div>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&amp;query=EFAZONE+India+Pvt+Ltd,+Triprangode,+Cheriyaparappur,+Malappuram,+Kerala+676108"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-efa-mint px-4 py-2 text-[13px] font-extrabold text-efa-action transition hover:bg-efa-action hover:text-white"
+                  >
+                    Open in Google Maps
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
