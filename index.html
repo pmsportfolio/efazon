@@ -343,7 +343,7 @@
   </a>
 
   <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-50 border-b border-white/10 bg-efa-ground/95 text-white backdrop-blur">
+  <header class="sticky top-0 z-[60] border-b border-white/10 bg-efa-ground text-white shadow-sm">
     <div class="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-5 px-5 sm:h-[72px] sm:px-8">
       <!-- Brand Mark -->
       <a href="#top" class="flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-efa-sun">
@@ -358,7 +358,7 @@
 
       <!-- Desktop Nav -->
       <nav aria-label="Primary" class="hidden flex-1 items-center justify-end gap-1 lg:flex">
-        <a href="#top" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Home</a>
+        <a href="#top" aria-current="page" class="rounded-full bg-white/15 px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-efa-sun transition">Home</a>
         <a href="#founder" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">About</a>
         <a href="#services" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Service</a>
         <a href="#ventures" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Investment</a>
@@ -376,16 +376,16 @@
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-efa-night px-5 py-4 lg:hidden">
       <div class="flex flex-col space-y-1">
-        <a href="#top" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Home</a>
-        <a href="#founder" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">About</a>
-        <a href="#services" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Service</a>
-        <a href="#ventures" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Investment</a>
-        <a href="contact.html" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Contact</a>
+        <a href="#top" aria-current="page" class="mobile-link rounded-xl bg-white/10 px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-efa-sun transition">Home</a>
+        <a href="#founder" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10">About</a>
+        <a href="#services" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10">Service</a>
+        <a href="#ventures" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10">Investment</a>
+        <a href="contact.html" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10">Contact</a>
       </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="relative z-10">
 
     <!-- 1. DARK HERO SECTION -->
     <section id="top" class="relative z-10 overflow-hidden bg-efa-ground text-white lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center">
@@ -571,7 +571,7 @@
     </section>
 
     <!-- 2B. FOUNDER SECTION -->
-    <section id="founder" aria-labelledby="founder-title" class="relative z-0 bg-[#eef8f2] pb-12 pt-8 sm:pb-14 sm:pt-10 lg:pt-12">
+    <section id="founder" aria-labelledby="founder-title" class="relative z-0 scroll-mt-16 bg-[#eef8f2] pb-12 pt-8 sm:pb-14 sm:pt-10 lg:pt-12">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 items-center gap-8 rounded-[22px] border border-efa-line bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12 lg:p-10">
           <div class="lg:col-span-4">
@@ -660,7 +660,7 @@
     </section>
 
     <!-- 5. FIVE EVERYDAY SERVICES -->
-    <section id="services" class="bg-efa-soft py-16 sm:py-20 lg:py-24">
+    <section id="services" class="scroll-mt-16 bg-efa-soft py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
@@ -1249,6 +1249,84 @@
         if (roadmapDesc) roadmapDesc.textContent = item.desc;
       });
     });
+
+    // Active nav highlight (matches Contact page pill style across all sections)
+    const navSections = [
+      { id: 'top', navHref: '#top' },
+      { id: 'founder', navHref: '#founder' },
+      { id: 'services', navHref: '#services' },
+      { id: 'ventures', navHref: '#ventures' },
+      { id: 'location', navHref: 'contact.html' },
+    ];
+    const desktopNavLinks = document.querySelectorAll('nav[aria-label="Primary"] a');
+    const mobileNavLinks = document.querySelectorAll('#mobile-menu a.mobile-link');
+
+    function setActiveNav(targetHref) {
+      desktopNavLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === targetHref;
+        link.classList.toggle('bg-white/15', isActive);
+        link.classList.toggle('text-efa-sun', isActive);
+        link.classList.toggle('text-white/90', !isActive);
+        link.classList.toggle('hover:bg-white/10', !isActive);
+        link.classList.toggle('hover:text-white', !isActive);
+        if (isActive) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      mobileNavLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === targetHref;
+        link.classList.toggle('bg-white/10', isActive);
+        link.classList.toggle('text-efa-sun', isActive);
+        link.classList.toggle('text-white', !isActive);
+        link.classList.toggle('hover:bg-white/10', !isActive);
+        if (isActive) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    let navClickLockUntil = 0;
+
+    function updateActiveNavFromScroll() {
+      if (Date.now() < navClickLockUntil) return;
+
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= docHeight - 24) {
+        setActiveNav('contact.html');
+        return;
+      }
+
+      const threshold = Math.max(240, Math.round(window.innerHeight * 0.32));
+      let activeHref = '#top';
+      for (const item of navSections) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= threshold) {
+          activeHref = item.navHref;
+        }
+      }
+      setActiveNav(activeHref);
+    }
+
+    [...desktopNavLinks, ...mobileNavLinks].forEach((link) => {
+      link.addEventListener('click', () => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          setActiveNav(href);
+          navClickLockUntil = Date.now() + 750;
+          setTimeout(() => {
+            navClickLockUntil = 0;
+            updateActiveNavFromScroll();
+          }, 780);
+        }
+      });
+    });
+
+    window.addEventListener('scroll', updateActiveNavFromScroll, { passive: true });
+    window.addEventListener('resize', updateActiveNavFromScroll, { passive: true });
+    window.addEventListener('hashchange', () => {
+      if (location.hash) setActiveNav(location.hash);
+      setTimeout(updateActiveNavFromScroll, 200);
+    });
+    updateActiveNavFromScroll();
   </script>
 </body>
 </html>
