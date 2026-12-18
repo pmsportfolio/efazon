@@ -130,8 +130,8 @@
           <button
             id="profile-btn"
             type="button"
-            title="Admin Profile & Password Settings"
-            aria-label="Open Admin Profile Settings"
+            title="Admin Account"
+            aria-label="Open Admin Account Menu"
             class="inline-flex h-10 items-center gap-2 rounded-full border border-sky-200 bg-[#E0F2FE] pl-2 pr-3.5 text-xs font-extrabold text-[#1F2937] transition hover:bg-sky-200/70"
           >
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#1F2937] text-white">
@@ -175,9 +175,9 @@
     </div>
   </div>
 
-  <!-- PROFILE & CREDENTIALS MODAL -->
+  <!-- ACCOUNT MODAL -->
   <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-    <div class="w-full max-w-[460px] rounded-[24px] border border-slate-200 bg-white p-6 shadow-2xl">
+    <div class="w-full max-w-[420px] rounded-[24px] border border-slate-200 bg-white p-6 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-200 pb-4">
         <div class="flex items-center gap-3">
           <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#1F2937] text-white">
@@ -187,39 +187,14 @@
             </svg>
           </span>
           <div>
-            <h2 class="text-lg font-extrabold text-[#1F2937]">Admin Profile &amp; Security</h2>
-            <p class="text-xs text-[#4B5563]">Update login username &amp; password</p>
+            <h2 class="text-lg font-extrabold text-[#1F2937]">Admin Account</h2>
+            <p class="text-xs text-[#4B5563]">Signed in as <span id="profile-modal-username" class="font-bold text-[#1F2937]">SHEMEER</span></p>
           </div>
         </div>
         <button id="close-profile-modal" type="button" class="rounded-xl px-2.5 py-1.5 text-sm font-bold text-[#4B5563] hover:bg-slate-100">✕</button>
       </div>
 
-      <form id="credentials-form" class="mt-5 space-y-3.5">
-        <div>
-          <label for="cred-current-pass" class="block text-xs font-bold text-[#1F2937]">Current Password (required to update)</label>
-          <input id="cred-current-pass" type="password" required placeholder="Current password" class="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm focus:border-[#0284C7] focus:outline-none" />
-        </div>
-        <div>
-          <label for="cred-new-user" class="block text-xs font-bold text-[#1F2937]">New Username</label>
-          <input id="cred-new-user" type="text" required class="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm focus:border-[#0284C7] focus:outline-none" />
-        </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label for="cred-new-pass" class="block text-xs font-bold text-[#1F2937]">New Password</label>
-            <input id="cred-new-pass" type="password" placeholder="Leave blank to keep" class="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm focus:border-[#0284C7] focus:outline-none" />
-          </div>
-          <div>
-            <label for="cred-confirm-pass" class="block text-xs font-bold text-[#1F2937]">Confirm New Password</label>
-            <input id="cred-confirm-pass" type="password" placeholder="Repeat new password" class="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm focus:border-[#0284C7] focus:outline-none" />
-          </div>
-        </div>
-        <p id="cred-msg" class="hidden rounded-xl px-3 py-2 text-xs font-bold"></p>
-        <button type="submit" class="h-10 w-full rounded-xl bg-[#1F2937] text-xs font-extrabold text-white transition hover:bg-[#374151]">
-          Update Username &amp; Password
-        </button>
-      </form>
-
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4">
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
         <button id="reset-defaults-btn" type="button" class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100">
           Reset Site to Live Defaults
         </button>
@@ -274,11 +249,10 @@
   <script>
     (function () {
       const STORAGE_KEY = 'efazone_cms_content_v1';
-      const AUTH_KEY = 'efazone_admin_auth_v1';
       const SESSION_KEY = 'efazone_admin_session_v1';
       const GH_TOKEN_KEY = 'efazone_gh_token_v1';
 
-      // Default credentials hash computed dynamically on first init if missing (SHEMEER / CPR99999)
+      // Default credentials hash computed dynamically (SHEMEER / CPR99999)
       async function sha256(str) {
         if (window.crypto && window.crypto.subtle) {
           const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
@@ -294,17 +268,8 @@
       }
 
       async function getAuthRecord() {
-        try {
-          const saved = localStorage.getItem(AUTH_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (parsed && parsed.username && parsed.passHash) return parsed;
-          }
-        } catch (_) {}
         const passHash = await sha256('CPR99999');
-        const initial = { username: 'SHEMEER', passHash };
-        localStorage.setItem(AUTH_KEY, JSON.stringify(initial));
-        return initial;
+        return { username: 'SHEMEER', passHash };
       }
 
       function esc(str) {
@@ -1151,7 +1116,7 @@
         document.getElementById('dashboard-view').classList.remove('hidden');
         document.getElementById('dashboard-view').classList.add('flex');
         document.getElementById('profile-username-badge').textContent = username;
-        document.getElementById('cred-new-user').value = username;
+        document.getElementById('profile-modal-username').textContent = username;
         await loadSiteData();
         renderCurrentTab();
       }
@@ -1193,7 +1158,7 @@
       // Save Changes
       document.getElementById('save-all-btn').addEventListener('click', saveToLocal);
 
-      // Profile Modal
+      // Profile / Account Modal
       const profileModal = document.getElementById('profile-modal');
       document.getElementById('profile-btn').addEventListener('click', () => {
         profileModal.classList.remove('hidden');
@@ -1202,46 +1167,6 @@
       document.getElementById('close-profile-modal').addEventListener('click', () => {
         profileModal.classList.add('hidden');
         profileModal.classList.remove('flex');
-      });
-
-      document.getElementById('credentials-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const curPass = document.getElementById('cred-current-pass').value;
-        const newUser = document.getElementById('cred-new-user').value.trim();
-        const newPass = document.getElementById('cred-new-pass').value;
-        const confirmPass = document.getElementById('cred-confirm-pass').value;
-        const msgEl = document.getElementById('cred-msg');
-
-        const auth = await getAuthRecord();
-        const curHash = await sha256(curPass);
-        if (curHash !== auth.passHash) {
-          msgEl.textContent = 'Current password is incorrect.';
-          msgEl.className = 'block rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700';
-          return;
-        }
-        if (!newUser) {
-          msgEl.textContent = 'Username cannot be empty.';
-          msgEl.className = 'block rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700';
-          return;
-        }
-        let nextHash = auth.passHash;
-        if (newPass) {
-          if (newPass !== confirmPass) {
-            msgEl.textContent = 'New password and confirmation do not match.';
-            msgEl.className = 'block rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700';
-            return;
-          }
-          nextHash = await sha256(newPass);
-        }
-
-        localStorage.setItem(AUTH_KEY, JSON.stringify({ username: newUser, passHash: nextHash }));
-        sessionStorage.setItem(SESSION_KEY, newUser);
-        document.getElementById('profile-username-badge').textContent = newUser;
-        document.getElementById('cred-current-pass').value = '';
-        document.getElementById('cred-new-pass').value = '';
-        document.getElementById('cred-confirm-pass').value = '';
-        msgEl.textContent = 'Credentials updated cleanly!';
-        msgEl.className = 'block rounded-xl bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700';
       });
 
       document.getElementById('reset-defaults-btn').addEventListener('click', async () => {
