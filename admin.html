@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — EFA ZONE India Pvt Ltd</title>
+  <meta name="robots" content="noindex,nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            efa: {
+              ground: '#E0F2FE',
+              deep: '#1F2937',
+              brand: '#0284C7',
+              action: '#0369A1',
+              ink: '#1F2937',
+              muted: '#4B5563',
+              line: '#E2E8F0',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#1F2937] antialiased">
+
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="flex min-h-screen items-center justify-center bg-[#E0F2FE] px-4 py-12">
+    <div class="w-full max-w-[420px] rounded-[26px] border border-sky-200 bg-white p-7 shadow-xl sm:p-9">
+      <div class="flex flex-col items-center text-center">
+        <img src="assets/efazone-logo.png" alt="EFAZONE Logo" class="h-16 w-auto" />
+        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-[#2A2929]">
+          <span class="text-[#009845]">E</span>FA <span class="text-[#009845]">Z</span>ONE Admin
+        </h1>
+        <p class="mt-1 text-[13px] font-semibold text-[#4B5563]">
+          Sign in to manage website texts, sections &amp; photos
+        </p>
+      </div>
+
+      <form id="login-form" class="mt-6 space-y-4">
+        <div>
+          <label for="login-user" class="block text-[13px] font-bold text-[#1F2937]">Username</label>
+          <input
+            id="login-user"
+            type="text"
+            required
+            autocomplete="username"
+            placeholder="Enter admin username"
+            class="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-[14.5px] text-[#1F2937] focus:border-[#0284C7] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="login-pass" class="block text-[13px] font-bold text-[#1F2937]">Password</label>
+          <div class="relative mt-1.5">
+            <input
+              id="login-pass"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter password"
+              class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 pr-16 text-[14.5px] text-[#1F2937] focus:border-[#0284C7] focus:outline-none"
+            />
+            <button
+              id="toggle-pass-btn"
+              type="button"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-bold text-[#0369A1] hover:bg-[#E0F2FE]"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error" class="hidden rounded-xl bg-red-50 px-3.5 py-2.5 text-[13px] font-semibold text-red-700">
+          Invalid username or password.
+        </p>
+
+        <button type="submit" class="h-11 w-full rounded-xl bg-[#1F2937] text-[14.5px] font-bold text-white shadow-sm transition hover:bg-[#374151]">
+          Sign In to Dashboard
+        </button>
+
+        <div class="pt-1 text-center">
+          <a href="index.html" class="text-xs font-bold text-[#0369A1] hover:underline">Back to EFAZONE Website</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="hidden min-h-screen flex-col">
+    <!-- TOP BAR -->
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
+            <img src="assets/efazone-logo.png" alt="EFAZONE Logo" class="h-full w-full object-contain" />
+          </span>
+          <div class="leading-tight">
+            <span class="block text-[16px] font-extrabold text-[#2A2929]">
+              <span class="text-[#009845]">E</span>FA <span class="text-[#009845]">Z</span>ONE <span class="font-bold text-[#0369A1]">Admin CMS</span>
+            </span>
+            <span id="save-status" class="block text-[11px] font-semibold text-[#4B5563]">Ready</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="hidden h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-[#1F2937] transition hover:bg-[#E0F2FE] sm:inline-flex">
+            Preview Site
+          </a>
+          <button id="save-all-btn" type="button" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#0369A1]">
+            Save Changes
+          </button>
+          <button id="publish-modal-btn" type="button" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#1F2937] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#374151]">
+            Publish / Export
+          </button>
+
+          <!-- ADMIN PROFILE ICON BUTTON -->
+          <button
+            id="profile-btn"
+            type="button"
+            title="Admin Profile & Password Settings"
+            aria-label="Open Admin Profile Settings"
+            class="inline-flex h-10 items-center gap-2 rounded-full border border-sky-200 bg-[#E0F2FE] pl-2 pr-3.5 text-xs font-extrabold text-[#1F2937] transition hover:bg-sky-200/70"
+          >
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#1F2937] text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M20 21a8 8 0 0 0-16 0" stroke-linecap="round" />
+                <circle cx="12" cy="8" r="4" />
+              </svg>
+            </span>
+            <span id="profile-username-badge" class="hidden sm:inline">SHEMEER</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="mx-auto grid w-full max-w-[1360px] flex-1 grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
+      <!-- SIDEBAR TABS -->
+      <aside class="lg:col-span-3">
+        <nav aria-label="Admin sections" class="flex flex-row gap-1.5 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm lg:sticky lg:top-22 lg:flex-col">
+          <button type="button" data-tab="brand" class="admin-tab shrink-0 rounded-xl bg-[#1F2937] px-3.5 py-2.5 text-left text-[13px] font-bold text-white">1. Brand &amp; Header</button>
+          <button type="button" data-tab="hero" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">2. Hero &amp; Marquee</button>
+          <button type="button" data-tab="aboutServices" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">3. About &amp; Services</button>
+          <button type="button" data-tab="venturesPortfolio" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">4. Ventures &amp; Portfolio</button>
+          <button type="button" data-tab="founderBenefits" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">5. Founder &amp; Benefits</button>
+          <button type="button" data-tab="faqLocationFooter" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">6. FAQ, Location &amp; Footer</button>
+          <button type="button" data-tab="customSections" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#0369A1] hover:bg-[#E0F2FE]">+ Custom Sections &amp; Photos</button>
+        </nav>
+
+        <div class="mt-4 hidden rounded-2xl border border-sky-200 bg-[#E0F2FE]/70 p-4 text-[12.5px] leading-relaxed text-[#1F2937] lg:block">
+          <p class="font-extrabold text-[#0369A1]">How Saving Works</p>
+          <p class="mt-1 text-[#4B5563]">
+            <strong>Save Changes</strong> updates your browser preview immediately. To publish globally for all visitors on Vercel, click <strong>Publish / Export</strong>.
+          </p>
+        </div>
+      </aside>
+
+      <!-- EDITOR PANEL -->
+      <main id="editor-root" class="lg:col-span-9">
+        <div id="tab-content" class="space-y-6"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- PROFILE & CREDENTIALS MODAL -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-[460px] rounded-[24px] border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#1F2937] text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M20 21a8 8 0 0 0-16 0" stroke-linecap="round" />
+              <circle cx="12" cy="8" r="4" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-lg font-extrabold text-[#1F2937]">Admin Profile &amp; Security</h2>
+            <p class="text-xs text-[#4B5563]">Update login username &amp; password</p>
+          </div>
+        </div>
+        <button id="close-profile-modal" type="button" class="rounded-xl px-2.5 py-1.5 text-sm font-bold text-[#4B5563] hover:bg-slate-100">✕</button>
+      </div>
+
+      <form id="credentials-form" class="mt-5 space-y-3.5">
+        <div>
+          <label for="cred-current-pass" class="block text-xs font-bold text-[#1F2937]">Current Password (required to update)</label>
+          <input id="cred-current-pass" type="password" required placeholder="Current password" class="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm focus:border-[#0284C7] focus:outline-none" />
+        </div>
+        <div>
+          <label for="cred-new-user" class="block text-xs font-bold text-[#1F2937]">New Username</label>
+          <input id="cred-new-user" type="text" required class="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm focus:border-[#0284C7] focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="cred-new-pass" class="block text-xs font-bold text-[#1F2937]">New Password</label>
+            <input id="cred-new-pass" type="password" placeholder="Leave blank to keep" class="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm focus:border-[#0284C7] focus:outline-none" />
+          </div>
+          <div>
+            <label for="cred-confirm-pass" class="block text-xs font-bold text-[#1F2937]">Confirm New Password</label>
+            <input id="cred-confirm-pass" type="password" placeholder="Repeat new password" class="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm focus:border-[#0284C7] focus:outline-none" />
+          </div>
+        </div>
+        <p id="cred-msg" class="hidden rounded-xl px-3 py-2 text-xs font-bold"></p>
+        <button type="submit" class="h-10 w-full rounded-xl bg-[#1F2937] text-xs font-extrabold text-white transition hover:bg-[#374151]">
+          Update Username &amp; Password
+        </button>
+      </form>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4">
+        <button id="reset-defaults-btn" type="button" class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100">
+          Reset Site to Live Defaults
+        </button>
+        <button id="logout-btn" type="button" class="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-xs font-bold text-red-700 hover:bg-red-100">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUBLISH / EXPORT MODAL -->
+  <div id="publish-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-[520px] rounded-[24px] border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#1F2937]">Publish &amp; Backup Website Data</h2>
+          <p class="text-xs text-[#4B5563]">Push updates globally to GitHub + Vercel or download JSON</p>
+        </div>
+        <button id="close-publish-modal" type="button" class="rounded-xl px-2.5 py-1.5 text-sm font-bold text-[#4B5563] hover:bg-slate-100">✕</button>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <div class="rounded-2xl border border-sky-200 bg-[#E0F2FE]/60 p-4">
+          <h3 class="text-sm font-extrabold text-[#1F2937]">1. Direct Live Publish via GitHub</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#4B5563]">
+            Saves <code>data/site-content.json</code> straight to <strong>pmsportfolio/efazon</strong> (<code>main</code>) so Vercel deploys your edits for all visitors worldwide.
+          </p>
+          <label for="gh-token-input" class="mt-3 block text-xs font-bold text-[#1F2937]">GitHub Fine-Grained Token (repo Contents write permission)</label>
+          <input id="gh-token-input" type="password" placeholder="github_pat_..." class="mt-1 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs focus:border-[#0284C7] focus:outline-none" />
+          <button id="gh-publish-btn" type="button" class="mt-3 h-10 w-full rounded-xl bg-[#0284C7] text-xs font-extrabold text-white transition hover:bg-[#0369A1]">
+            Publish Live to GitHub &amp; Vercel
+          </button>
+          <p id="gh-publish-msg" class="mt-2 hidden rounded-xl px-3 py-2 text-xs font-bold"></p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <h3 class="text-sm font-extrabold text-[#1F2937]">2. Backup / Manual JSON</h3>
+          <div class="mt-3 flex flex-wrap gap-2.5">
+            <button id="download-json-btn" type="button" class="rounded-xl bg-[#1F2937] px-4 py-2 text-xs font-bold text-white hover:bg-[#374151]">
+              Download site-content.json
+            </button>
+            <label class="cursor-pointer rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#1F2937] hover:bg-slate-100">
+              Import JSON File
+              <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'efazone_cms_content_v1';
+      const AUTH_KEY = 'efazone_admin_auth_v1';
+      const SESSION_KEY = 'efazone_admin_session_v1';
+      const GH_TOKEN_KEY = 'efazone_gh_token_v1';
+
+      // Default credentials hash computed dynamically on first init if missing (SHEMEER / CPR99999)
+      async function sha256(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Lightweight fallback if crypto.subtle unavailable
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      async function getAuthRecord() {
+        try {
+          const saved = localStorage.getItem(AUTH_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.username && parsed.passHash) return parsed;
+          }
+        } catch (_) {}
+        const passHash = await sha256('CPR99999');
+        const initial = { username: 'SHEMEER', passHash };
+        localStorage.setItem(AUTH_KEY, JSON.stringify(initial));
+        return initial;
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Smart image optimizer so uploaded photos stay crisp & lightweight for JSON/localStorage
+      function processImageFile(file, preservePng) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Could not read image'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.onload = () => {
+              const maxDim = preservePng ? 900 : 1200;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = preservePng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/webp', 0.82);
+              resolve(dataUrl);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      let siteData = null;
+      let activeTab = 'brand';
+
+      async function loadSiteData() {
+        try {
+          const localRaw = localStorage.getItem(STORAGE_KEY);
+          if (localRaw) {
+            const parsed = JSON.parse(localRaw);
+            if (parsed && typeof parsed === 'object') {
+              siteData = parsed;
+              return;
+            }
+          }
+        } catch (_) {}
+        const res = await fetch('data/site-content.json?t=' + Date.now(), { cache: 'no-store' });
+        siteData = await res.json();
+      }
+
+      function setStatus(text, ok) {
+        const el = document.getElementById('save-status');
+        if (!el) return;
+        el.textContent = text;
+        el.className = ok ? 'block text-[11px] font-bold text-[#009845]' : 'block text-[11px] font-bold text-amber-700';
+      }
+
+      function saveToLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+          setStatus('Saved locally at ' + new Date().toLocaleTimeString(), true);
+        } catch (err) {
+          alert('Storage limit reached. Try smaller or fewer embedded images, or download JSON.');
+          setStatus('Save error (storage full)', false);
+        }
+      }
+
+      function field(label, path, value, type = 'text') {
+        const id = 'f-' + path.replace(/[^a-z0-9]/gi, '-');
+        if (type === 'textarea') {
+          return `
+            <div>
+              <label for="${id}" class="block text-xs font-bold text-[#1F2937]">${esc(label)}</label>
+              <textarea id="${id}" data-path="${esc(path)}" rows="3" class="cms-input mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-[#1F2937] focus:border-[#0284C7] focus:outline-none">${esc(value)}</textarea>
+            </div>`;
+        }
+        return `
+          <div>
+            <label for="${id}" class="block text-xs font-bold text-[#1F2937]">${esc(label)}</label>
+            <input id="${id}" data-path="${esc(path)}" type="${type}" value="${esc(value)}" class="cms-input mt-1 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-[#1F2937] focus:border-[#0284C7] focus:outline-none" />
+          </div>`;
+      }
+
+      function normalizeHex(raw) {
+        let s = String(raw || '').trim();
+        if (!s) return null;
+        if (!s.startsWith('#')) s = '#' + s;
+        if (/^#[0-9a-f]{3}$/i.test(s)) {
+          s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+        }
+        return /^#[0-9a-f]{6}$/i.test(s) ? s.toUpperCase() : null;
+      }
+
+      function colorField(label, path, value) {
+        const id = 'c-' + path.replace(/[^a-z0-9]/gi, '-');
+        const hex = normalizeHex(value) || '#1F2937';
+        return `
+          <div>
+            <label for="${id}-hex" class="block text-[11px] font-bold text-[#1F2937]">${esc(label)}</label>
+            <div class="mt-1 flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 focus-within:border-[#0284C7]">
+              <input id="${id}" data-path="${esc(path)}" type="color" value="${esc(hex)}" aria-label="${esc(label)} color picker" class="cms-input cms-color-input h-7 w-8 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0" />
+              <input id="${id}-hex" data-picker-id="${id}" data-path="${esc(path)}" type="text" value="${esc(hex)}" maxlength="7" placeholder="#000000" class="cms-hex-input w-full min-w-0 border-0 bg-transparent font-mono text-xs font-bold uppercase text-[#1F2937] focus:outline-none" />
+            </div>
+          </div>`;
+      }
+
+      function setByPath(obj, path, val) {
+        const parts = path.split('.');
+        let cur = obj;
+        for (let i = 0; i < parts.length - 1; i++) {
+          if (cur[parts[i]] === undefined) cur[parts[i]] = {};
+          cur = cur[parts[i]];
+        }
+        cur[parts[parts.length - 1]] = val;
+      }
+
+      function getByPath(obj, path) {
+        return path.split('.').reduce((a, k) => (a && a[k] !== undefined ? a[k] : ''), obj);
+      }
+
+      function refreshValuePreview(path) {
+        const valIdx = path?.match(/^values\.items\.(\d+)\./)?.[1];
+        if (valIdx === undefined) return;
+        const prev = document.getElementById('val-preview-' + valIdx);
+        const item = siteData.values.items[+valIdx];
+        if (prev && item) {
+          prev.style.backgroundColor = item.boxColor || '#F8FAFC';
+          prev.querySelector('[data-vp-word]').style.color = item.wordColor || '#1F2937';
+          prev.querySelector('[data-vp-letter]').style.color = item.letterColor || '#0369A1';
+          prev.querySelector('[data-vp-letter]').textContent = item.letter || '';
+          prev.querySelector('[data-vp-rest]').textContent = item.rest || '';
+          prev.querySelector('[data-vp-desc]').style.color = item.descColor || '#4B5563';
+          prev.querySelector('[data-vp-desc]').textContent = item.desc || '';
+        }
+      }
+
+      function bindStandardInputs(container) {
+        container.querySelectorAll('.cms-input').forEach((el) => {
+          el.addEventListener('input', () => {
+            const path = el.getAttribute('data-path');
+            setByPath(siteData, path, el.value);
+            if (el.classList.contains('cms-color-input') && el.nextElementSibling) {
+              el.nextElementSibling.value = el.value.toUpperCase();
+            }
+            refreshValuePreview(path);
+            setStatus('Unsaved edits…', false);
+          });
+        });
+
+        container.querySelectorAll('.cms-hex-input').forEach((hexEl) => {
+          hexEl.addEventListener('input', () => {
+            const norm = normalizeHex(hexEl.value);
+            if (!norm) return;
+            const path = hexEl.getAttribute('data-path');
+            setByPath(siteData, path, norm);
+            const picker = document.getElementById(hexEl.getAttribute('data-picker-id'));
+            if (picker) picker.value = norm;
+            refreshValuePreview(path);
+            setStatus('Unsaved edits…', false);
+          });
+          hexEl.addEventListener('blur', () => {
+            const norm = normalizeHex(hexEl.value);
+            if (norm) hexEl.value = norm;
+          });
+        });
+      }
+
+      function renderCurrentTab() {
+        const root = document.getElementById('tab-content');
+        if (!root || !siteData) return;
+
+        document.querySelectorAll('.admin-tab').forEach((btn) => {
+          const active = btn.getAttribute('data-tab') === activeTab;
+          btn.className = active
+            ? 'admin-tab shrink-0 rounded-xl bg-[#1F2937] px-3.5 py-2.5 text-left text-[13px] font-bold text-white'
+            : 'admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]';
+        });
+
+        if (activeTab === 'brand') {
+          root.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Brand Identity &amp; Logo</h2>
+              <div class="mt-4 flex flex-wrap items-center gap-5 rounded-2xl border border-sky-200 bg-[#E0F2FE]/50 p-4">
+                <img id="preview-brand-logo" src="${esc(siteData.brand.logo)}" alt="Logo" class="h-16 w-16 rounded-xl bg-white object-contain p-1.5 shadow-sm" />
+                <div>
+                  <p class="text-xs font-bold text-[#1F2937]">Change Website Logo (PNG/WebP)</p>
+                  <input id="upload-brand-logo" type="file" accept="image/*" class="mt-1.5 block text-xs" />
+                </div>
+              </div>
+              <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                ${field('Green Letter 1', 'brand.shortNameLeft', siteData.brand.shortNameLeft)}
+                ${field('Middle Word', 'brand.shortNameMid', siteData.brand.shortNameMid)}
+                ${field('Green Letter 2', 'brand.shortNameRight1', siteData.brand.shortNameRight1)}
+                ${field('Ending Letters', 'brand.shortNameRight2', siteData.brand.shortNameRight2)}
+              </div>
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Company Subtitle', 'brand.subName', siteData.brand.subName)}
+                ${field('ISO Badge Text', 'brand.isoText', siteData.brand.isoText)}
+                ${field('Phone Display', 'brand.phoneDisplay', siteData.brand.phoneDisplay)}
+                ${field('WhatsApp Number (digits only)', 'brand.whatsappNumber', siteData.brand.whatsappNumber)}
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Header Menu Labels</h2>
+              <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-5">
+                ${field('Home', 'nav.home', siteData.nav.home)}
+                ${field('About', 'nav.about', siteData.nav.about)}
+                ${field('Service', 'nav.service', siteData.nav.service)}
+                ${field('Investment', 'nav.investment', siteData.nav.investment)}
+                ${field('Contact', 'nav.contact', siteData.nav.contact)}
+              </div>
+            </div>`;
+          bindStandardInputs(root);
+          document.getElementById('upload-brand-logo')?.addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const url = await processImageFile(f, true);
+            siteData.brand.logo = url;
+            document.getElementById('preview-brand-logo').src = url;
+            setStatus('Logo updated — click Save Changes', false);
+          });
+        } else if (activeTab === 'hero') {
+          root.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Hero Text &amp; Headline (H1)</h2>
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                ${field('H1 Prefix', 'hero.h1Prefix', siteData.hero.h1Prefix)}
+                ${field('H1 Highlighted Words', 'hero.h1Highlight', siteData.hero.h1Highlight)}
+                ${field('H1 Suffix', 'hero.h1Suffix', siteData.hero.h1Suffix)}
+              </div>
+              <div class="mt-4 space-y-4">
+                ${field('Hero Description', 'hero.description', siteData.hero.description, 'textarea')}
+                ${field('WhatsApp Button Label', 'hero.whatsappLabel', siteData.hero.whatsappLabel)}
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Hero 4 Highlight Cards</h2>
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${siteData.hero.cards.map((c, idx) => `
+                  <div class="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <p class="text-xs font-extrabold uppercase text-[#0369A1]">Card ${idx + 1}</p>
+                    ${field('Badge Text', `hero.cards.${idx}.badge`, c.badge)}
+                    ${field('Title', `hero.cards.${idx}.title`, c.title)}
+                    ${field('Description', `hero.cards.${idx}.desc`, c.desc)}
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-[#1F2937]">Marquee Ticker Items</h2>
+                <button type="button" id="add-marquee-btn" class="rounded-xl bg-[#1F2937] px-3.5 py-2 text-xs font-bold text-white">+ Add Item</button>
+              </div>
+              <div class="mt-4 space-y-2.5">
+                ${siteData.marquee.map((m, i) => `
+                  <div class="flex items-center gap-2.5">
+                    <input type="color" data-m-dot="${i}" value="${esc(m.dot || '#0284C7')}" class="h-10 w-12 cursor-pointer rounded-lg border border-slate-300" />
+                    <input type="text" data-m-text="${i}" value="${esc(m.text)}" class="h-10 flex-1 rounded-xl border border-slate-300 px-3 text-sm" />
+                    <button type="button" data-m-del="${i}" class="rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-100">Delete</button>
+                  </div>`).join('')}
+              </div>
+            </div>`;
+          bindStandardInputs(root);
+          document.getElementById('add-marquee-btn')?.addEventListener('click', () => {
+            siteData.marquee.push({ dot: '#0284C7', text: 'New Service Highlight' });
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-m-dot]').forEach((el) => el.addEventListener('input', () => {
+            siteData.marquee[+el.dataset.mDot].dot = el.value;
+            setStatus('Unsaved edits…', false);
+          }));
+          root.querySelectorAll('[data-m-text]').forEach((el) => el.addEventListener('input', () => {
+            siteData.marquee[+el.dataset.mText].text = el.value;
+            setStatus('Unsaved edits…', false);
+          }));
+          root.querySelectorAll('[data-m-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.marquee.splice(+el.dataset.mDel, 1);
+            renderCurrentTab();
+          }));
+        } else if (activeTab === 'aboutServices') {
+          root.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">About / Local Economy Philosophy</h2>
+              ${field('Eyebrow Label', 'philosophy.eyebrow', siteData.philosophy.eyebrow)}
+              ${field('Heading', 'philosophy.heading', siteData.philosophy.heading)}
+              ${field('Description', 'philosophy.description', siteData.philosophy.description, 'textarea')}
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${siteData.philosophy.steps.map((s, i) => `
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    ${field(`Step ${i + 1} Number`, `philosophy.steps.${i}.num`, s.num)}
+                    ${field('Title', `philosophy.steps.${i}.title`, s.title)}
+                    ${field('Description', `philosophy.steps.${i}.desc`, s.desc, 'textarea')}
+                  </div>`).join('')}
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Quick Bar Text', 'philosophy.quickBarText', siteData.philosophy.quickBarText)}
+                ${field('Quick Bar Button', 'philosophy.quickBarBtn', siteData.philosophy.quickBarBtn)}
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-[#1F2937]">Services Section</h2>
+                <button type="button" id="add-service-btn" class="rounded-xl bg-[#1F2937] px-3.5 py-2 text-xs font-bold text-white">+ Add Service</button>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Eyebrow', 'services.eyebrow', siteData.services.eyebrow)}
+                ${field('Heading', 'services.heading', siteData.services.heading)}
+              </div>
+              ${field('Subtext', 'services.subtext', siteData.services.subtext)}
+              <div class="space-y-3">
+                ${siteData.services.items.map((sv, i) => `
+                  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-[#0369A1]">Service #${i + 1}</span>
+                      <button type="button" data-sv-del="${i}" class="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">Remove</button>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      ${field('Badge Tag', `services.items.${i}.tag`, sv.tag)}
+                      ${field('Service Title', `services.items.${i}.title`, sv.title)}
+                    </div>
+                    ${field('Description', `services.items.${i}.desc`, sv.desc, 'textarea')}
+                  </div>`).join('')}
+              </div>
+              <div class="rounded-xl border border-sky-200 bg-[#E0F2FE]/50 p-4 space-y-3">
+                <p class="text-xs font-extrabold uppercase text-[#0369A1]">Direct Desk Dark Card</p>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  ${field('Badge', 'services.directDesk.badge', siteData.services.directDesk.badge)}
+                  ${field('Title', 'services.directDesk.title', siteData.services.directDesk.title)}
+                  ${field('Call Button', 'services.directDesk.callBtn', siteData.services.directDesk.callBtn)}
+                  ${field('WhatsApp Button', 'services.directDesk.whatsappBtn', siteData.services.directDesk.whatsappBtn)}
+                </div>
+                ${field('Description', 'services.directDesk.desc', siteData.services.directDesk.desc)}
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-extrabold text-[#1F2937]">E-F-A-Z-O-N-E Core Values (Text &amp; Box Colors)</h2>
+                <button type="button" id="add-value-btn" class="rounded-xl bg-[#1F2937] px-3.5 py-2 text-xs font-bold text-white">+ Add Value Card</button>
+              </div>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                ${field('Eyebrow', 'values.eyebrow', siteData.values.eyebrow)}
+                ${field('Subtext', 'values.subtext', siteData.values.subtext)}
+              </div>
+              <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                ${(() => {
+                  const valDefaults = [
+                    { boxColor: '#E0F2FE', letterColor: '#0369A1', wordColor: '#1F2937', descColor: '#374151' },
+                    { boxColor: '#F8FAFC', letterColor: '#0284C7', wordColor: '#1F2937', descColor: '#4B5563' },
+                    { boxColor: '#EFF6FF', letterColor: '#0369A1', wordColor: '#1F2937', descColor: '#374151' },
+                    { boxColor: '#F8FAFC', letterColor: '#0284C7', wordColor: '#1F2937', descColor: '#4B5563' },
+                    { boxColor: '#FFEAE4', letterColor: '#B8432B', wordColor: '#1F2937', descColor: '#4B5563' },
+                    { boxColor: '#EEF2FF', letterColor: '#4B358A', wordColor: '#1F2937', descColor: '#4B5563' },
+                    { boxColor: '#1F2937', letterColor: '#E0F2FE', wordColor: '#FFFFFF', descColor: '#E5E7EB' },
+                  ];
+                  return siteData.values.items.map((v, i) => {
+                    const fb = valDefaults[i % valDefaults.length];
+                    if (!v.boxColor) v.boxColor = fb.boxColor;
+                    if (!v.letterColor) v.letterColor = fb.letterColor;
+                    if (!v.wordColor) v.wordColor = fb.wordColor;
+                    if (!v.descColor) v.descColor = fb.descColor;
+                    return `
+                      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                          <span class="text-xs font-extrabold text-[#0369A1]">Card #${i + 1}</span>
+                          <button type="button" data-vl-del="${i}" class="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-100">Remove</button>
+                        </div>
+                        <div id="val-preview-${i}" class="rounded-xl border border-slate-900/10 p-3.5" style="background-color:${esc(v.boxColor)}">
+                          <p data-vp-word class="text-lg font-extrabold" style="color:${esc(v.wordColor)}"><span data-vp-letter class="text-2xl" style="color:${esc(v.letterColor)}">${esc(v.letter)}</span><span data-vp-rest>${esc(v.rest)}</span></p>
+                          <p data-vp-desc class="mt-1 text-xs" style="color:${esc(v.descColor)}">${esc(v.desc)}</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                          ${field('Letter', `values.items.${i}.letter`, v.letter)}
+                          ${field('Rest of Word', `values.items.${i}.rest`, v.rest)}
+                        </div>
+                        ${field('Description', `values.items.${i}.desc`, v.desc)}
+                        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                          ${colorField('Letter Color', `values.items.${i}.letterColor`, v.letterColor)}
+                          ${colorField('Word Color', `values.items.${i}.wordColor`, v.wordColor)}
+                          ${colorField('Desc Color', `values.items.${i}.descColor`, v.descColor)}
+                          ${colorField('Box Color', `values.items.${i}.boxColor`, v.boxColor)}
+                        </div>
+                      </div>`;
+                  }).join('');
+                })()}
+              </div>
+            </div>`;
+          bindStandardInputs(root);
+          document.getElementById('add-value-btn')?.addEventListener('click', () => {
+            siteData.values.items.push({
+              letter: 'X',
+              rest: 'tra',
+              desc: 'Describe this core value here.',
+              letterColor: '#0369A1',
+              wordColor: '#1F2937',
+              descColor: '#4B5563',
+              boxColor: '#E0F2FE',
+            });
+            setStatus('Added value card — click Save Changes', false);
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-vl-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.values.items.splice(+el.dataset.vlDel, 1);
+            setStatus('Removed value card — click Save Changes', false);
+            renderCurrentTab();
+          }));
+          document.getElementById('add-service-btn')?.addEventListener('click', () => {
+            siteData.services.items.push({ tag: 'NEW · Service', title: 'New Service Title', desc: 'Describe this service here.' });
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-sv-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.services.items.splice(+el.dataset.svDel, 1);
+            renderCurrentTab();
+          }));
+        } else if (activeTab === 'venturesPortfolio') {
+          root.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Investment &amp; Multi-Sector Ventures</h2>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Badge', 'ventures.badge', siteData.ventures.badge)}
+                ${field('CTA Button', 'ventures.ctaLabel', siteData.ventures.ctaLabel)}
+              </div>
+              ${field('Heading', 'ventures.heading', siteData.ventures.heading)}
+              ${field('Description', 'ventures.description', siteData.ventures.description, 'textarea')}
+
+              <div class="flex items-center justify-between pt-2">
+                <h3 class="text-sm font-extrabold text-[#1F2937]">Business Verticals</h3>
+                <button type="button" id="add-vert-btn" class="rounded-xl bg-[#1F2937] px-3 py-1.5 text-xs font-bold text-white">+ Add Vertical</button>
+              </div>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                ${siteData.ventures.verticals.map((vt, i) => `
+                  <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
+                    <div class="flex justify-between">
+                      <span class="text-xs font-bold text-[#0369A1]">#${i + 1}</span>
+                      <button type="button" data-vt-del="${i}" class="text-xs font-bold text-red-600">Remove</button>
+                    </div>
+                    ${field('Title', `ventures.verticals.${i}.title`, vt.title)}
+                    ${field('Description', `ventures.verticals.${i}.desc`, vt.desc)}
+                  </div>`).join('')}
+              </div>
+
+              <div class="flex items-center justify-between pt-2">
+                <h3 class="text-sm font-extrabold text-[#1F2937]">Subsidiaries Rotating Stakes</h3>
+                <button type="button" id="add-stake-btn" class="rounded-xl bg-[#1F2937] px-3 py-1.5 text-xs font-bold text-white">+ Add Stake</button>
+              </div>
+              <div class="space-y-2.5">
+                ${siteData.ventures.stakes.map((st, i) => `
+                  <div class="flex flex-wrap items-end gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <div class="w-40">${field('Stat', `ventures.stakes.${i}.stat`, st.stat)}</div>
+                    <div class="flex-1">${field('Company / Details', `ventures.stakes.${i}.label`, st.label)}</div>
+                    <button type="button" data-st-del="${i}" class="h-10 rounded-xl bg-red-50 px-3 text-xs font-bold text-red-700">Delete</button>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Journey Roadmap &amp; Asset Portfolio</h2>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Eyebrow', 'portfolio.eyebrow', siteData.portfolio.eyebrow)}
+                ${field('Heading', 'portfolio.heading', siteData.portfolio.heading)}
+              </div>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                ${siteData.portfolio.roadmap.map((r, i) => `
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    ${field('Tab Label', `portfolio.roadmap.${i}.tab`, r.tab)}
+                    ${field('Milestone Title', `portfolio.roadmap.${i}.title`, r.title)}
+                    ${field('Description', `portfolio.roadmap.${i}.desc`, r.desc, 'textarea')}
+                  </div>`).join('')}
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <h3 class="text-sm font-extrabold text-[#1F2937]">Asset Cards</h3>
+                <button type="button" id="add-asset-btn" class="rounded-xl bg-[#1F2937] px-3 py-1.5 text-xs font-bold text-white">+ Add Asset</button>
+              </div>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                ${siteData.portfolio.assets.map((a, i) => `
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="flex justify-between">
+                      <span class="text-xs font-bold text-[#0369A1]">Asset #${i + 1}</span>
+                      <button type="button" data-as-del="${i}" class="text-xs font-bold text-red-600">Remove</button>
+                    </div>
+                    ${field('Tag', `portfolio.assets.${i}.tag`, a.tag)}
+                    ${field('Title', `portfolio.assets.${i}.title`, a.title)}
+                    ${field('Description', `portfolio.assets.${i}.desc`, a.desc)}
+                  </div>`).join('')}
+              </div>
+            </div>`;
+          bindStandardInputs(root);
+          document.getElementById('add-vert-btn')?.addEventListener('click', () => {
+            siteData.ventures.verticals.push({ title: `${String(siteData.ventures.verticals.length + 1).padStart(2, '0')} · New Sector`, desc: 'Description of sector.' });
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-vt-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.ventures.verticals.splice(+el.dataset.vtDel, 1);
+            renderCurrentTab();
+          }));
+          document.getElementById('add-stake-btn')?.addEventListener('click', () => {
+            siteData.ventures.stakes.push({ stat: '100%', label: 'New Subsidiary' });
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-st-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.ventures.stakes.splice(+el.dataset.stDel, 1);
+            renderCurrentTab();
+          }));
+          document.getElementById('add-asset-btn')?.addEventListener('click', () => {
+            siteData.portfolio.assets.push({ tag: `Asset 0${siteData.portfolio.assets.length + 1}`, title: 'New Asset', desc: 'Details about this asset.' });
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-as-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.portfolio.assets.splice(+el.dataset.asDel, 1);
+            renderCurrentTab();
+          }));
+        } else if (activeTab === 'founderBenefits') {
+          root.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Founder Section &amp; Photo</h2>
+              <div class="flex flex-wrap items-center gap-5 rounded-2xl border border-sky-200 bg-[#E0F2FE]/50 p-4">
+                <img id="preview-founder-photo" src="${esc(siteData.founder.photo)}" alt="Founder Photo" class="h-24 w-20 rounded-xl border border-slate-200 bg-white object-cover object-top shadow-sm" />
+                <div>
+                  <p class="text-xs font-bold text-[#1F2937]">Upload / Change Founder Photo</p>
+                  <input id="upload-founder-photo" type="file" accept="image/*" class="mt-1.5 block text-xs" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Founder Name', 'founder.name', siteData.founder.name)}
+                ${field('Role / Title', 'founder.role', siteData.founder.role)}
+              </div>
+              ${field('Biography', 'founder.bio', siteData.founder.bio, 'textarea')}
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('WhatsApp Button', 'founder.whatsappBtn', siteData.founder.whatsappBtn)}
+                ${field('Call Button', 'founder.callBtn', siteData.founder.callBtn)}
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-[#1F2937]">Investor Benefits</h2>
+                <button type="button" id="add-benefit-btn" class="rounded-xl bg-[#1F2937] px-3.5 py-2 text-xs font-bold text-white">+ Add Benefit</button>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Eyebrow', 'benefits.eyebrow', siteData.benefits.eyebrow)}
+                ${field('Heading', 'benefits.heading', siteData.benefits.heading)}
+              </div>
+              ${field('Subtext', 'benefits.subtext', siteData.benefits.subtext)}
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                ${siteData.benefits.items.map((b, i) => `
+                  <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="flex justify-between">
+                      <span class="text-xs font-bold text-[#0369A1]">Benefit #${i + 1}</span>
+                      <button type="button" data-bn-del="${i}" class="text-xs font-bold text-red-600">Remove</button>
+                    </div>
+                    ${field('Number', `benefits.items.${i}.num`, b.num)}
+                    ${field('Title', `benefits.items.${i}.title`, b.title)}
+                    ${field('Description', `benefits.items.${i}.desc`, b.desc, 'textarea')}
+                  </div>`).join('')}
+              </div>
+            </div>`;
+          bindStandardInputs(root);
+          document.getElementById('upload-founder-photo')?.addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const url = await processImageFile(f, false);
+            siteData.founder.photo = url;
+            document.getElementById('preview-founder-photo').src = url;
+            setStatus('Founder photo updated — click Save Changes', false);
+          });
+          document.getElementById('add-benefit-btn')?.addEventListener('click', () => {
+            siteData.benefits.items.push({ num: `0${siteData.benefits.items.length + 1}`, title: 'New Benefit', desc: 'Benefit details.' });
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-bn-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.benefits.items.splice(+el.dataset.bnDel, 1);
+            renderCurrentTab();
+          }));
+        } else if (activeTab === 'faqLocationFooter') {
+          if (!siteData.location) siteData.location = {};
+          if (!Array.isArray(siteData.location.branches)) {
+            siteData.location.branches = [];
+            if (siteData.location.malappuramLabel || siteData.location.malappuramAddress) {
+              siteData.location.branches.push({ label: siteData.location.malappuramLabel || 'Malappuram Branch:', address: siteData.location.malappuramAddress || '', phone: '' });
+            }
+            if (siteData.location.otherBranchesLabel || siteData.location.otherBranchesAddress) {
+              siteData.location.branches.push({ label: siteData.location.otherBranchesLabel || 'Other Branches:', address: siteData.location.otherBranchesAddress || '', phone: '' });
+            }
+          }
+          root.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-[#1F2937]">FAQ Section</h2>
+                <button type="button" id="add-faq-btn" class="rounded-xl bg-[#1F2937] px-3.5 py-2 text-xs font-bold text-white">+ Add Question</button>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Eyebrow', 'faq.eyebrow', siteData.faq.eyebrow)}
+                ${field('Heading', 'faq.heading', siteData.faq.heading)}
+              </div>
+              ${siteData.faq.items.map((fq, i) => `
+                <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <div class="flex justify-between">
+                    <span class="text-xs font-bold text-[#0369A1]">Question #${i + 1}</span>
+                    <button type="button" data-fq-del="${i}" class="text-xs font-bold text-red-600">Remove</button>
+                  </div>
+                  ${field('Question', `faq.items.${i}.q`, fq.q)}
+                  ${field('Answer', `faq.items.${i}.a`, fq.a, 'textarea')}
+                </div>`).join('')}
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Location &amp; Google Map</h2>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Eyebrow', 'location.eyebrow', siteData.location.eyebrow)}
+                ${field('Heading', 'location.heading', siteData.location.heading)}
+              </div>
+              ${field('Intro Paragraph', 'location.intro', siteData.location.intro, 'textarea')}
+
+              <!-- Dynamic Branches & Per-Branch Contact Numbers -->
+              <div class="rounded-2xl border border-sky-200 bg-[#E0F2FE]/45 p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-[#1F2937]">Branches &amp; Branch Contact Numbers</h3>
+                    <p class="text-[11.5px] text-[#4B5563]">Add Malappuram, UAE, or any new branch/establishment with its own address and contact number.</p>
+                  </div>
+                  <button type="button" id="add-branch-btn" class="rounded-xl bg-[#1F2937] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#374151]">
+                    + Add New Branch
+                  </button>
+                </div>
+
+                <div class="space-y-3">
+                  ${siteData.location.branches.map((br, i) => `
+                    <div class="space-y-2.5 rounded-xl border border-sky-200/80 bg-white p-4 shadow-2xs">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-[#0369A1]">Branch #${i + 1}</span>
+                        <button type="button" data-br-del="${i}" class="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-100">Remove</button>
+                      </div>
+                      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        ${field('Branch Name / Label', `location.branches.${i}.label`, br.label)}
+                        ${field('Branch Contact Number (optional)', `location.branches.${i}.phone`, br.phone || '')}
+                      </div>
+                      ${field('Branch Address / Details', `location.branches.${i}.address`, br.address, 'textarea')}
+                    </div>`).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field('Main Phone & Hours', 'location.phoneHours', siteData.location.phoneHours)}
+                ${field('Contact Button Text', 'location.contactBtn', siteData.location.contactBtn)}
+                ${field('Map Card Title', 'location.mapTitle', siteData.location.mapTitle)}
+                ${field('Map Card Subtitle', 'location.mapSubtitle', siteData.location.mapSubtitle)}
+              </div>
+              ${field('Google Maps Direct Link', 'location.mapDirectUrl', siteData.location.mapDirectUrl)}
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-[#1F2937]">Footer &amp; Contact Page Banner</h2>
+              ${field('Footer Tagline', 'footer.tagline', siteData.footer.tagline)}
+              ${field('Footer Address', 'footer.address', siteData.footer.address)}
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                ${field('Hours Note', 'footer.hoursNote', siteData.footer.hoursNote)}
+                ${field('Copyright', 'footer.copyright', siteData.footer.copyright)}
+                ${field('Regions', 'footer.regions', siteData.footer.regions)}
+              </div>
+              <div class="grid grid-cols-1 gap-4 border-t border-slate-200 pt-4 sm:grid-cols-2">
+                ${field('Contact Banner Badge', 'contactPage.badge', siteData.contactPage.badge)}
+                ${field('Contact Banner Heading', 'contactPage.heading', siteData.contactPage.heading)}
+              </div>
+              ${field('Contact Banner Description', 'contactPage.description', siteData.contactPage.description, 'textarea')}
+            </div>`;
+          bindStandardInputs(root);
+          document.getElementById('add-branch-btn')?.addEventListener('click', () => {
+            siteData.location.branches.push({
+              label: 'New Branch:',
+              address: 'Enter new branch / establishment address details here',
+              phone: '+91 ',
+            });
+            setStatus('Added new branch — click Save Changes', false);
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-br-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.location.branches.splice(+el.dataset.brDel, 1);
+            setStatus('Removed branch — click Save Changes', false);
+            renderCurrentTab();
+          }));
+          document.getElementById('add-faq-btn')?.addEventListener('click', () => {
+            siteData.faq.items.push({ q: 'New Question?', a: 'Write the answer here.' });
+            renderCurrentTab();
+          });
+          root.querySelectorAll('[data-fq-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.faq.items.splice(+el.dataset.fqDel, 1);
+            renderCurrentTab();
+          }));
+        } else if (activeTab === 'customSections') {
+          if (!Array.isArray(siteData.customSections)) siteData.customSections = [];
+          root.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-lg font-extrabold text-[#1F2937]">Custom Sections &amp; Photo Manager</h2>
+                  <p class="text-xs text-[#4B5563]">Add brand-new sections with text, buttons, and uploaded photos anywhere on the Home page.</p>
+                </div>
+                <button type="button" id="add-custom-sec-btn" class="rounded-xl bg-[#1F2937] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#374151]">
+                  + Add New Section
+                </button>
+              </div>
+
+              <div class="mt-6 space-y-5">
+                ${siteData.customSections.length === 0 ? `
+                  <div class="rounded-2xl border border-dashed border-sky-300 bg-[#E0F2FE]/40 p-8 text-center">
+                    <p class="text-sm font-bold text-[#1F2937]">No custom sections added yet.</p>
+                    <p class="mt-1 text-xs text-[#4B5563]">Click <strong>+ Add New Section</strong> above to create a new announcement, photo gallery, or offer block.</p>
+                  </div>` : siteData.customSections.map((sec, idx) => `
+                  <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                      <span class="text-sm font-extrabold text-[#0369A1]">Custom Section #${idx + 1}</span>
+                      <button type="button" data-cs-del="${idx}" class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100">Delete Section</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label class="block text-xs font-bold text-[#1F2937]">Page Placement</label>
+                        <select data-cs-field="${idx}:placement" class="cs-select mt-1 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm">
+                          ${[
+                            ['after-hero', 'After Hero / Marquee'],
+                            ['after-about', 'After About (Philosophy)'],
+                            ['after-services', 'After Services'],
+                            ['after-ventures', 'After 10 Ventures'],
+                            ['after-portfolio', 'After Portfolio & Roadmap'],
+                            ['after-founder', 'After Founder'],
+                            ['after-benefits', 'After Investor Benefits'],
+                            ['after-faq', 'After FAQ'],
+                            ['before-footer', 'Before Footer (Bottom)'],
+                          ].map(([val, lbl]) => `<option value="${val}" ${sec.placement === val ? 'selected' : ''}>${lbl}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-[#1F2937]">Section Background Theme</label>
+                        <select data-cs-field="${idx}:theme" class="cs-select mt-1 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm">
+                          <option value="light-blue" ${sec.theme === 'light-blue' ? 'selected' : ''}>Light Blue (#E0F2FE)</option>
+                          <option value="white" ${sec.theme === 'white' ? 'selected' : ''}>Pure White (#FFFFFF)</option>
+                          <option value="dark" ${sec.theme === 'dark' ? 'selected' : ''}>Dark Charcoal (#1F2937)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      ${field('Eyebrow Label (optional)', `customSections.${idx}.eyebrow`, sec.eyebrow || '')}
+                      ${field('Section Heading', `customSections.${idx}.heading`, sec.heading || '')}
+                    </div>
+                    ${field('Body Text (paragraphs supported)', `customSections.${idx}.body`, sec.body || '', 'textarea')}
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      ${field('Button Label (optional)', `customSections.${idx}.ctaText`, sec.ctaText || '')}
+                      ${field('Button URL (optional)', `customSections.${idx}.ctaUrl`, sec.ctaUrl || '')}
+                    </div>
+
+                    <!-- Photos inside custom section -->
+                    <div class="rounded-xl border border-sky-200 bg-white p-4">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-xs font-extrabold text-[#1F2937]">Section Photos (${(sec.images || []).length})</p>
+                        <label class="cursor-pointer rounded-xl bg-[#0284C7] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0369A1]">
+                          + Upload Photo(s)
+                          <input type="file" multiple accept="image/*" data-cs-upload="${idx}" class="hidden" />
+                        </label>
+                      </div>
+                      <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+                        ${(sec.images || []).map((img, imIdx) => `
+                          <div class="rounded-xl border border-slate-200 p-2.5">
+                            <img src="${esc(img.url)}" alt="" class="h-32 w-full rounded-lg object-cover" />
+                            <input type="text" placeholder="Photo caption (optional)" value="${esc(img.caption || '')}" data-cs-cap="${idx}:${imIdx}" class="mt-2 h-8 w-full rounded-lg border border-slate-300 px-2 text-xs" />
+                            <button type="button" data-cs-im-del="${idx}:${imIdx}" class="mt-1.5 w-full rounded-lg bg-red-50 py-1 text-[11px] font-bold text-red-700 hover:bg-red-100">Remove Photo</button>
+                          </div>`).join('')}
+                      </div>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>`;
+          bindStandardInputs(root);
+
+          document.getElementById('add-custom-sec-btn')?.addEventListener('click', () => {
+            siteData.customSections.push({
+              id: 'sec-' + Date.now(),
+              placement: 'after-founder',
+              theme: 'light-blue',
+              eyebrow: 'Announcement / Gallery',
+              heading: 'New EFAZONE Update',
+              body: 'Write your detailed announcement, offer, or story text here.',
+              ctaText: '',
+              ctaUrl: '',
+              images: [],
+            });
+            setStatus('Added new section — click Save Changes', false);
+            renderCurrentTab();
+          });
+
+          root.querySelectorAll('[data-cs-del]').forEach((el) => el.addEventListener('click', () => {
+            siteData.customSections.splice(+el.dataset.csDel, 1);
+            setStatus('Removed section — click Save Changes', false);
+            renderCurrentTab();
+          }));
+
+          root.querySelectorAll('.cs-select').forEach((el) => el.addEventListener('change', () => {
+            const [idx, key] = el.dataset.csField.split(':');
+            siteData.customSections[+idx][key] = el.value;
+            setStatus('Unsaved edits…', false);
+          }));
+
+          root.querySelectorAll('[data-cs-upload]').forEach((input) => input.addEventListener('change', async (e) => {
+            const idx = +input.dataset.csUpload;
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            if (!Array.isArray(siteData.customSections[idx].images)) siteData.customSections[idx].images = [];
+            for (const f of files) {
+              const url = await processImageFile(f, false);
+              siteData.customSections[idx].images.push({ url, caption: '' });
+            }
+            setStatus('Photo(s) added — click Save Changes', false);
+            renderCurrentTab();
+          }));
+
+          root.querySelectorAll('[data-cs-cap]').forEach((el) => el.addEventListener('input', () => {
+            const [idx, imIdx] = el.dataset.csCap.split(':');
+            siteData.customSections[+idx].images[+imIdx].caption = el.value;
+            setStatus('Unsaved edits…', false);
+          }));
+
+          root.querySelectorAll('[data-cs-im-del]').forEach((el) => el.addEventListener('click', () => {
+            const [idx, imIdx] = el.dataset.csImDel.split(':');
+            siteData.customSections[+idx].images.splice(+imIdx, 1);
+            setStatus('Photo removed — click Save Changes', false);
+            renderCurrentTab();
+          }));
+        }
+      }
+
+      async function enterDashboard(username) {
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('dashboard-view').classList.remove('hidden');
+        document.getElementById('dashboard-view').classList.add('flex');
+        document.getElementById('profile-username-badge').textContent = username;
+        document.getElementById('cred-new-user').value = username;
+        await loadSiteData();
+        renderCurrentTab();
+      }
+
+      // Login handler
+      document.getElementById('toggle-pass-btn').addEventListener('click', () => {
+        const inp = document.getElementById('login-pass');
+        const btn = document.getElementById('toggle-pass-btn');
+        const isPass = inp.type === 'password';
+        inp.type = isPass ? 'text' : 'password';
+        btn.textContent = isPass ? 'Hide' : 'Show';
+      });
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const user = document.getElementById('login-user').value.trim();
+        const pass = document.getElementById('login-pass').value;
+        const err = document.getElementById('login-error');
+        const auth = await getAuthRecord();
+        const enteredHash = await sha256(pass);
+
+        if (user === auth.username && enteredHash === auth.passHash) {
+          err.classList.add('hidden');
+          sessionStorage.setItem(SESSION_KEY, user);
+          await enterDashboard(user);
+        } else {
+          err.classList.remove('hidden');
+        }
+      });
+
+      // Tab navigation
+      document.querySelectorAll('.admin-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-tab');
+          renderCurrentTab();
+        });
+      });
+
+      // Save Changes
+      document.getElementById('save-all-btn').addEventListener('click', saveToLocal);
+
+      // Profile Modal
+      const profileModal = document.getElementById('profile-modal');
+      document.getElementById('profile-btn').addEventListener('click', () => {
+        profileModal.classList.remove('hidden');
+        profileModal.classList.add('flex');
+      });
+      document.getElementById('close-profile-modal').addEventListener('click', () => {
+        profileModal.classList.add('hidden');
+        profileModal.classList.remove('flex');
+      });
+
+      document.getElementById('credentials-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const curPass = document.getElementById('cred-current-pass').value;
+        const newUser = document.getElementById('cred-new-user').value.trim();
+        const newPass = document.getElementById('cred-new-pass').value;
+        const confirmPass = document.getElementById('cred-confirm-pass').value;
+        const msgEl = document.getElementById('cred-msg');
+
+        const auth = await getAuthRecord();
+        const curHash = await sha256(curPass);
+        if (curHash !== auth.passHash) {
+          msgEl.textContent = 'Current password is incorrect.';
+          msgEl.className = 'block rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700';
+          return;
+        }
+        if (!newUser) {
+          msgEl.textContent = 'Username cannot be empty.';
+          msgEl.className = 'block rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700';
+          return;
+        }
+        let nextHash = auth.passHash;
+        if (newPass) {
+          if (newPass !== confirmPass) {
+            msgEl.textContent = 'New password and confirmation do not match.';
+            msgEl.className = 'block rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700';
+            return;
+          }
+          nextHash = await sha256(newPass);
+        }
+
+        localStorage.setItem(AUTH_KEY, JSON.stringify({ username: newUser, passHash: nextHash }));
+        sessionStorage.setItem(SESSION_KEY, newUser);
+        document.getElementById('profile-username-badge').textContent = newUser;
+        document.getElementById('cred-current-pass').value = '';
+        document.getElementById('cred-new-pass').value = '';
+        document.getElementById('cred-confirm-pass').value = '';
+        msgEl.textContent = 'Credentials updated cleanly!';
+        msgEl.className = 'block rounded-xl bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700';
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', async () => {
+        if (!confirm('Discard local unpublished browser edits and reload from data/site-content.json?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        await loadSiteData();
+        renderCurrentTab();
+        setStatus('Reset to published defaults', true);
+        profileModal.classList.add('hidden');
+        profileModal.classList.remove('flex');
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        location.reload();
+      });
+
+      // Publish / Export Modal
+      const pubModal = document.getElementById('publish-modal');
+      document.getElementById('publish-modal-btn').addEventListener('click', () => {
+        document.getElementById('gh-token-input').value = localStorage.getItem(GH_TOKEN_KEY) || '';
+        pubModal.classList.remove('hidden');
+        pubModal.classList.add('flex');
+      });
+      document.getElementById('close-publish-modal').addEventListener('click', () => {
+        pubModal.classList.add('hidden');
+        pubModal.classList.remove('flex');
+      });
+
+      document.getElementById('download-json-btn').addEventListener('click', () => {
+        saveToLocal();
+        const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'site-content.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const imported = JSON.parse(r.result);
+            if (!imported || !imported.brand) throw new Error('Invalid format');
+            siteData = imported;
+            saveToLocal();
+            renderCurrentTab();
+            pubModal.classList.add('hidden');
+            pubModal.classList.remove('flex');
+          } catch (_) {
+            alert('Invalid site-content.json file.');
+          }
+        };
+        r.readAsText(file);
+      });
+
+      document.getElementById('gh-publish-btn').addEventListener('click', async () => {
+        const token = document.getElementById('gh-token-input').value.trim();
+        const msgEl = document.getElementById('gh-publish-msg');
+        if (!token) {
+          msgEl.textContent = 'Please paste a GitHub token with repo Contents write access.';
+          msgEl.className = 'mt-2 block rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-800';
+          return;
+        }
+        localStorage.setItem(GH_TOKEN_KEY, token);
+        saveToLocal();
+
+        const apiUrl = 'https://api.github.com/repos/pmsportfolio/efazon/contents/data/site-content.json';
+        msgEl.textContent = 'Publishing to GitHub…';
+        msgEl.className = 'mt-2 block rounded-xl bg-sky-50 px-3 py-2 text-xs font-bold text-[#0369A1]';
+
+        try {
+          let sha = undefined;
+          const getRes = await fetch(apiUrl + '?ref=main', {
+            headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+          });
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            sha = existing.sha;
+          }
+
+          const jsonText = JSON.stringify(siteData, null, 2);
+          const utf8Bytes = new TextEncoder().encode(jsonText);
+          let binary = '';
+          utf8Bytes.forEach((b) => { binary += String.fromCharCode(b); });
+          const contentB64 = btoa(binary);
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              Authorization: 'Bearer ' + token,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              message: 'CMS update via EFAZONE Admin Portal',
+              content: contentB64,
+              branch: 'main',
+              ...(sha ? { sha } : {}),
+            }),
+          });
+
+          if (!putRes.ok) {
+            const errJson = await putRes.json().catch(() => ({}));
+            throw new Error(errJson.message || 'GitHub publish failed (' + putRes.status + ')');
+          }
+
+          msgEl.textContent = 'Published to GitHub! Vercel will update live site in ~30 seconds.';
+          msgEl.className = 'mt-2 block rounded-xl bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700';
+          setStatus('Published live to GitHub', true);
+        } catch (err) {
+          msgEl.textContent = 'Error: ' + err.message;
+          msgEl.className = 'mt-2 block rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700';
+        }
+      });
+
+      // Restore active session on refresh
+      (async function init() {
+        await getAuthRecord();
+        const activeUser = sessionStorage.getItem(SESSION_KEY);
+        if (activeUser) {
+          await enterDashboard(activeUser);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

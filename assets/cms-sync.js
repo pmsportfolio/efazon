@@ -1,0 +1,475 @@
+(function () {
+  const STORAGE_KEY = 'efazone_cms_content_v1';
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getByPath(obj, path) {
+    return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
+  }
+
+  function safeUrl(url) {
+    const raw = String(url ?? '').trim();
+    if (!raw) return '#';
+    if (/^(https?:|mailto:|tel:|#|data:image\/(png|jpeg|jpg|webp|gif);base64,|assets\/)/i.test(raw)) {
+      return raw;
+    }
+    return '#';
+  }
+
+  function applySimpleBindings(data) {
+    document.querySelectorAll('[data-cms-text]').forEach((el) => {
+      const val = getByPath(data, el.getAttribute('data-cms-text'));
+      if (val !== undefined) el.textContent = String(val);
+    });
+
+    document.querySelectorAll('[data-cms-img]').forEach((el) => {
+      const val = getByPath(data, el.getAttribute('data-cms-img'));
+      if (val) el.setAttribute('src', safeUrl(val));
+    });
+
+    document.querySelectorAll('[data-cms-href]').forEach((el) => {
+      const val = getByPath(data, el.getAttribute('data-cms-href'));
+      if (val) el.setAttribute('href', safeUrl(val));
+    });
+
+    const waNum = (data.brand && data.brand.whatsappNumber) || '919856668822';
+    const telHref = (data.brand && data.brand.phoneHref) || '+919856668822';
+
+    document.querySelectorAll('[data-cms-tel]').forEach((el) => {
+      el.setAttribute('href', 'tel:' + telHref);
+    });
+    document.querySelectorAll('[data-cms-wa]').forEach((el) => {
+      const msg = el.getAttribute('data-cms-wa-msg') || '';
+      el.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNum) + (msg ? '?text=' + encodeURIComponent(msg) : ''));
+    });
+
+    document.querySelectorAll('[data-cms-iframe]').forEach((el) => {
+      const val = getByPath(data, el.getAttribute('data-cms-iframe'));
+      if (val && /^https:\/\/maps\.google\.com\//i.test(val)) {
+        if (el.getAttribute('src') !== val) el.setAttribute('src', val);
+      }
+    });
+  }
+
+  function renderHeroCards(data) {
+    const topEl = document.getElementById('cms-hero-cards-top');
+    const botEl = document.getElementById('cms-hero-cards-bottom');
+    if (!topEl || !botEl || !data.hero || !Array.isArray(data.hero.cards)) return;
+
+    const cards = data.hero.cards;
+    const renderCard = (c, animCls) => `
+      <li class="${animCls} efa-rise flex items-start gap-3.5 rounded-[22px] border border-sky-200/80 bg-white p-5 text-[#1F2937] shadow-card">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold shadow-sm" style="background:${esc(c.badgeBg || '#1F2937')};color:${esc(c.badgeText || '#FFFFFF')}">${esc(c.badge)}</span>
+        <div>
+          <p class="text-[15.5px] font-extrabold leading-snug">${esc(c.title)}</p>
+          <p class="mt-1 text-[13px] leading-relaxed text-efa-muted">${esc(c.desc)}</p>
+        </div>
+      </li>`;
+
+    topEl.innerHTML = cards.slice(0, 2).map((c, idx) => renderCard(c, idx === 0 ? 'efa-card-top-1' : 'efa-card-top-2')).join('');
+    botEl.innerHTML = cards.slice(2, 4).map((c, idx) => renderCard(c, idx === 0 ? 'efa-card-bottom-1' : 'efa-card-bottom-2')).join('');
+  }
+
+  function renderMarquee(data) {
+    const wrap = document.getElementById('cms-marquee-tracks');
+    if (!wrap || !Array.isArray(data.marquee) || data.marquee.length === 0) return;
+
+    const buildTrack = (ariaHidden) => {
+      const itemsHtml = data.marquee.map((item) => `
+        <li class="flex items-center gap-2.5 border-r border-efa-line px-5 text-[14px] font-bold text-efa-ink">
+          <span class="h-2.5 w-2.5 rounded-full" style="background:${esc(item.dot || '#0284C7')}"></span>${esc(item.text)}
+        </li>`).join('');
+      return `<ul ${ariaHidden ? 'aria-hidden="true"' : ''} class="flex shrink-0 items-center">${itemsHtml}</ul>`;
+    };
+
+    wrap.innerHTML = buildTrack(false) + buildTrack(true);
+  }
+
+  function renderPhilosophySteps(data) {
+    const list = document.getElementById('cms-philosophy-steps');
+    if (!list || !data.philosophy || !Array.isArray(data.philosophy.steps)) return;
+
+    const stepThemes = [
+      'bg-[#E0F2FE] text-[#0369A1]',
+      'bg-[#1F2937] text-white',
+      'bg-efa-peach text-[#9c3824]',
+      'bg-[#0284C7] text-white',
+    ];
+    list.innerHTML = data.philosophy.steps.map((s, i) => `
+      <li class="efa-soft-card efa-rise p-5">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full text-[13px] font-extrabold ${stepThemes[i % stepThemes.length]}">${esc(s.num)}</span>
+        <h3 class="mt-3.5 text-[17px] font-extrabold text-[#1F2937]">${esc(s.title)}</h3>
+        <p class="mt-1.5 text-[13.5px] leading-[1.55] text-efa-muted">${esc(s.desc)}</p>
+      </li>`).join('');
+  }
+
+  function renderServices(data) {
+    const grid = document.getElementById('cms-services-grid');
+    if (!grid || !data.services || !Array.isArray(data.services.items)) return;
+
+    const tagStyles = [
+      'bg-[#E0F2FE] text-[#0369A1]',
+      'bg-[#E0F2FE] text-[#1F2937]',
+      'bg-[#E0F2FE] text-[#0369A1]',
+      'bg-efa-peach text-[#9c3824]',
+      'bg-efa-lavender text-[#4b358a]',
+    ];
+
+    const serviceCards = data.services.items.map((s, i) => `
+      <div class="efa-rise group rounded-[22px] border border-sky-200/70 bg-white p-6 shadow-sm">
+        <span class="inline-flex rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider ${tagStyles[i % tagStyles.length]}">${esc(s.tag)}</span>
+        <h3 class="mt-4 text-[19px] font-extrabold text-[#1F2937]">${esc(s.title)}</h3>
+        <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">${esc(s.desc)}</p>
+      </div>`).join('');
+
+    const dd = data.services.directDesk || {};
+    const telHref = (data.brand && data.brand.phoneHref) || '+919856668822';
+    const waNum = (data.brand && data.brand.whatsappNumber) || '919856668822';
+
+    const deskCard = `
+      <div class="flex flex-col justify-between rounded-[22px] bg-[#1F2937] p-6 text-white shadow-card">
+        <div>
+          <span class="inline-flex rounded-full bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#E0F2FE]">${esc(dd.badge || 'Direct Desk')}</span>
+          <h3 class="mt-4 text-[20px] font-extrabold">${esc(dd.title || '')}</h3>
+          <p class="mt-2 text-[14px] leading-[1.6] text-white/80">${esc(dd.desc || '')}</p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          <a href="tel:${esc(telHref)}" class="inline-flex h-11 items-center justify-center rounded-xl bg-[#E0F2FE] px-4 text-[13.5px] font-bold text-[#1F2937] transition hover:bg-white">${esc(dd.callBtn || 'Call')}</a>
+          <a href="https://wa.me/${encodeURIComponent(waNum)}" target="_blank" rel="noopener noreferrer" class="efa-btn-glass px-4 text-[13.5px]">${esc(dd.whatsappBtn || 'WhatsApp')}</a>
+        </div>
+      </div>`;
+
+    grid.innerHTML = serviceCards + deskCard;
+  }
+
+  function renderValues(data) {
+    const grid = document.getElementById('cms-values-grid');
+    if (!grid || !data.values || !Array.isArray(data.values.items)) return;
+
+    const fallbackColors = [
+      { boxColor: '#E0F2FE', letterColor: '#0369A1', wordColor: '#1F2937', descColor: '#374151' },
+      { boxColor: '#F8FAFC', letterColor: '#0284C7', wordColor: '#1F2937', descColor: '#4B5563' },
+      { boxColor: '#EFF6FF', letterColor: '#0369A1', wordColor: '#1F2937', descColor: '#374151' },
+      { boxColor: '#F8FAFC', letterColor: '#0284C7', wordColor: '#1F2937', descColor: '#4B5563' },
+      { boxColor: '#FFEAE4', letterColor: '#B8432B', wordColor: '#1F2937', descColor: '#4B5563' },
+      { boxColor: '#EEF2FF', letterColor: '#4B358A', wordColor: '#1F2937', descColor: '#4B5563' },
+      { boxColor: '#1F2937', letterColor: '#E0F2FE', wordColor: '#FFFFFF', descColor: '#E5E7EB' },
+    ];
+
+    const safeHex = (c, def) => (/^#[0-9a-f]{3,8}$/i.test(String(c || '').trim()) ? String(c).trim() : def);
+
+    grid.innerHTML = data.values.items.map((v, i) => {
+      const fb = fallbackColors[i % fallbackColors.length];
+      const boxCol = safeHex(v.boxColor, fb.boxColor);
+      const letCol = safeHex(v.letterColor, fb.letterColor);
+      const wrdCol = safeHex(v.wordColor, fb.wordColor);
+      const dscCol = safeHex(v.descColor, fb.descColor);
+      const spanWide = i === data.values.items.length - 1 && data.values.items.length % 4 === 3
+        ? 'sm:col-span-2 lg:col-span-2 flex flex-col justify-between'
+        : '';
+
+      return `
+        <div class="rounded-[20px] border border-slate-900/10 p-5 ${spanWide}" style="background-color:${esc(boxCol)}">
+          <p class="text-2xl font-extrabold" style="color:${esc(wrdCol)}"><span class="text-3xl" style="color:${esc(letCol)}">${esc(v.letter)}</span>${esc(v.rest)}</p>
+          <p class="mt-2 text-[13.5px] leading-[1.55]" style="color:${esc(dscCol)}">${esc(v.desc)}</p>
+        </div>`;
+    }).join('');
+  }
+
+  function renderVentures(data) {
+    const stakesEl = document.getElementById('cms-stakes-cycle');
+    if (stakesEl && data.ventures && Array.isArray(data.ventures.stakes)) {
+      stakesEl.innerHTML = data.ventures.stakes.map((s, i) => `
+        <div class="efa-cycle absolute inset-x-0 bottom-0" style="animation-delay:${i * 3}s">
+          <p class="text-[28px] font-extrabold leading-tight text-[#E0F2FE]">${esc(s.stat)}</p>
+          <p class="mt-1 inline-block rounded-full border border-white/20 px-2.5 py-0.5 text-[11.5px] text-white/85">${esc(s.label)}</p>
+        </div>`).join('');
+    }
+
+    const vertEl = document.getElementById('cms-verticals-grid');
+    if (vertEl && data.ventures && Array.isArray(data.ventures.verticals)) {
+      vertEl.innerHTML = data.ventures.verticals.map((v) => `
+        <div class="rounded-2xl border border-sky-200/70 bg-white p-4 shadow-sm">
+          <p class="text-[14px] font-bold text-[#0369A1]">${esc(v.title)}</p>
+          <p class="mt-1 text-[12.5px] text-efa-muted">${esc(v.desc)}</p>
+        </div>`).join('');
+    }
+  }
+
+  function renderPortfolio(data) {
+    const tabsEl = document.getElementById('cms-roadmap-tabs');
+    const titleEl = document.getElementById('roadmap-title');
+    const descEl = document.getElementById('roadmap-desc');
+    if (tabsEl && data.portfolio && Array.isArray(data.portfolio.roadmap) && data.portfolio.roadmap.length > 0) {
+      const roadMap = {};
+      data.portfolio.roadmap.forEach((r) => {
+        roadMap[r.key] = { title: r.title, desc: r.desc };
+      });
+      window.__cmsRoadmapData = roadMap;
+
+      tabsEl.innerHTML = data.portfolio.roadmap.map((r, i) => {
+        const active = i === 0;
+        const cls = active
+          ? 'roadmap-btn rounded-full bg-[#1F2937] px-4 py-2 text-xs font-extrabold text-white transition'
+          : 'roadmap-btn rounded-full border border-sky-200 bg-[#F0F9FF] px-4 py-2 text-xs font-extrabold text-[#1F2937] transition hover:bg-[#E0F2FE]';
+        return `<button type="button" data-roadmap="${esc(r.key)}" class="${cls}">${esc(r.tab)}</button>`;
+      }).join('');
+
+      if (titleEl) titleEl.textContent = data.portfolio.roadmap[0].title;
+      if (descEl) descEl.textContent = data.portfolio.roadmap[0].desc;
+
+      const btns = tabsEl.querySelectorAll('.roadmap-btn');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-roadmap');
+          const item = key && roadMap[key];
+          if (!item) return;
+          btns.forEach((b) => {
+            b.className = 'roadmap-btn rounded-full border border-sky-200 bg-[#F0F9FF] px-4 py-2 text-xs font-extrabold text-[#1F2937] transition hover:bg-[#E0F2FE]';
+          });
+          btn.className = 'roadmap-btn rounded-full bg-[#1F2937] px-4 py-2 text-xs font-extrabold text-white transition';
+          if (titleEl) titleEl.textContent = item.title;
+          if (descEl) descEl.textContent = item.desc;
+        });
+      });
+    }
+
+    const assetsEl = document.getElementById('cms-assets-grid');
+    if (assetsEl && data.portfolio && Array.isArray(data.portfolio.assets)) {
+      assetsEl.innerHTML = data.portfolio.assets.map((a) => `
+        <div class="efa-soft-card efa-rise p-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-efa-action">${esc(a.tag)}</span>
+          <h3 class="mt-2 text-[17px] font-extrabold">${esc(a.title)}</h3>
+          <p class="mt-1.5 text-[13.5px] leading-[1.55] text-efa-muted">${esc(a.desc)}</p>
+        </div>`).join('');
+    }
+  }
+
+  function renderBenefits(data) {
+    const grid = document.getElementById('cms-benefits-grid');
+    if (!grid || !data.benefits || !Array.isArray(data.benefits.items)) return;
+
+    const badges = [
+      'bg-efa-mint text-efa-action',
+      'bg-efa-peach text-[#b8432b]',
+      'bg-efa-sunSoft text-efa-ink',
+    ];
+
+    grid.innerHTML = data.benefits.items.map((b, i) => `
+      <div class="efa-soft-card efa-rise p-6">
+        <span class="flex h-11 w-11 items-center justify-center rounded-2xl font-extrabold ${badges[i % badges.length]}">${esc(b.num)}</span>
+        <h3 class="mt-4 text-[18px] font-extrabold">${esc(b.title)}</h3>
+        <p class="mt-2 text-[14px] leading-[1.6] text-efa-muted">${esc(b.desc)}</p>
+      </div>`).join('');
+  }
+
+  function renderFaq(data) {
+    const list = document.getElementById('cms-faq-list');
+    if (!list || !data.faq || !Array.isArray(data.faq.items)) return;
+
+    list.innerHTML = data.faq.items.map((item) => `
+      <details class="efa-faq group rounded-[22px] border border-efa-line bg-white px-5 shadow-sm">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left">
+          <h3 class="text-[15.5px] font-bold">${esc(item.q)}</h3>
+          <span class="efa-faq-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-efa-mint text-efa-action font-bold text-lg">+</span>
+        </summary>
+        <p class="pb-5 text-[14px] leading-[1.7] text-efa-muted">${esc(item.a)}</p>
+      </details>`).join('');
+  }
+
+  function getBranchesList(loc) {
+    if (!loc) return [];
+    if (Array.isArray(loc.branches)) return loc.branches;
+    const list = [];
+    if (loc.malappuramLabel || loc.malappuramAddress) {
+      list.push({ label: loc.malappuramLabel || 'Malappuram Branch:', address: loc.malappuramAddress || '', phone: '' });
+    }
+    if (loc.otherBranchesLabel || loc.otherBranchesAddress) {
+      list.push({ label: loc.otherBranchesLabel || 'Other Branches:', address: loc.otherBranchesAddress || '', phone: '' });
+    }
+    return list;
+  }
+
+  function renderBranches(data) {
+    const branches = getBranchesList(data.location);
+    if (!branches.length) return;
+
+    const homeBranches = document.getElementById('cms-location-branches');
+    if (homeBranches) {
+      homeBranches.innerHTML = branches.map((b) => {
+        const phoneStr = String(b.phone || '').trim();
+        const telClean = phoneStr.replace(/[^+\d]/g, '');
+        const phoneHtml = phoneStr
+          ? `<br /><span class="text-[#1F2937]/80">Contact: <a href="tel:${esc(telClean || phoneStr)}" class="font-bold text-[#0369A1] hover:underline">${esc(phoneStr)}</a></span>`
+          : '';
+        return `
+          <p>
+            <strong class="font-extrabold text-[#0369A1]">${esc(b.label)}</strong><br />
+            <span>${esc(b.address)}</span>${phoneHtml}
+          </p>`;
+      }).join('');
+    }
+
+    const contactBranches = document.getElementById('cms-contact-branches');
+    if (contactBranches) {
+      contactBranches.innerHTML = branches.map((b, idx) => {
+        const phoneStr = String(b.phone || '').trim();
+        const telClean = phoneStr.replace(/[^+\d]/g, '');
+        const phoneHtml = phoneStr
+          ? `<span class="mt-0.5 block text-[13px] font-bold text-[#1F2937]">Contact: <a href="tel:${esc(telClean || phoneStr)}" class="text-[#0369A1] hover:underline">${esc(phoneStr)}</a></span>`
+          : '';
+        return `
+          <div class="flex flex-col gap-0.5 ${idx > 0 ? 'border-t border-efa-line pt-2.5' : ''} sm:flex-row sm:gap-2">
+            <span class="min-w-[144px] shrink-0 font-extrabold text-efa-action">${esc(b.label)}</span>
+            <div><span>${esc(b.address)}</span>${phoneHtml}</div>
+          </div>`;
+      }).join('');
+    }
+  }
+
+  function renderCustomSections(data) {
+    document.querySelectorAll('.cms-custom-section').forEach((el) => el.remove());
+    if (!Array.isArray(data.customSections) || data.customSections.length === 0) return;
+
+    const placementAnchor = {
+      'after-hero': '#philosophy',
+      'after-about': '#services',
+      'after-services': '#ventures',
+      'after-ventures': '#portfolio',
+      'after-portfolio': '#founder',
+      'after-founder': '#benefits',
+      'after-benefits': '#faq',
+      'after-faq': '#location',
+      'before-footer': null,
+    };
+
+    const mainEl = document.getElementById('main');
+    if (!mainEl) return;
+
+    data.customSections.forEach((sec) => {
+      const theme = sec.theme || 'light-blue';
+      let secCls = 'bg-white text-[#1F2937]';
+      let eyebrowCls = 'text-[#0369A1]';
+      let bodyCls = 'text-[#4B5563]';
+      let cardCls = 'border border-sky-200/70 bg-[#F8FAFC] text-[#1F2937]';
+      let btnCls = 'bg-[#1F2937] text-white hover:bg-[#374151]';
+
+      if (theme === 'light-blue') {
+        secCls = 'bg-[#E0F2FE] text-[#1F2937]';
+        cardCls = 'border border-sky-200/80 bg-white text-[#1F2937] shadow-sm';
+      } else if (theme === 'dark') {
+        secCls = 'bg-[#1F2937] text-white';
+        eyebrowCls = 'text-[#7DD3FC]';
+        bodyCls = 'text-white/80';
+        cardCls = 'border border-white/15 bg-white/10 text-white';
+        btnCls = 'bg-[#E0F2FE] text-[#1F2937] hover:bg-white';
+      }
+
+      const imgs = Array.isArray(sec.images) ? sec.images.filter((im) => im && im.url) : [];
+      const paragraphs = String(sec.body || '')
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => `<p class="mt-3 text-[15.5px] leading-[1.65] ${bodyCls}">${esc(p)}</p>`)
+        .join('');
+
+      const ctaHtml = sec.ctaText
+        ? `<div class="mt-6"><a href="${esc(safeUrl(sec.ctaUrl || '#location'))}" ${/^https?:\/\//i.test(sec.ctaUrl || '') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="inline-flex h-11 items-center gap-2 rounded-xl px-5 text-[14px] font-bold shadow-sm transition ${btnCls}">${esc(sec.ctaText)}</a></div>`
+        : '';
+
+      const galleryGridCols = imgs.length === 1 ? 'grid-cols-1' : imgs.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+      const mediaHtml = imgs.length > 0
+        ? `<div class="${sec.heading || sec.body ? 'mt-8' : ''} grid ${galleryGridCols} gap-5">
+            ${imgs.map((im) => `
+              <figure class="overflow-hidden rounded-[22px] ${cardCls}">
+                <img src="${esc(safeUrl(im.url))}" alt="${esc(im.caption || sec.heading || 'EFAZONE Photo')}" class="h-64 w-full object-cover" />
+                ${im.caption ? `<figcaption class="px-4 py-3 text-[13px] font-semibold">${esc(im.caption)}</figcaption>` : ''}
+              </figure>`).join('')}
+          </div>`
+        : '';
+
+      const sectionEl = document.createElement('section');
+      sectionEl.id = 'custom-' + (sec.id || Math.random().toString(36).slice(2, 8));
+      sectionEl.className = `cms-custom-section py-14 sm:py-16 lg:py-20 ${secCls}`;
+      sectionEl.innerHTML = `
+        <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+          <div class="max-w-[760px]">
+            ${sec.eyebrow ? `<p class="text-[12.5px] font-extrabold uppercase tracking-[0.09em] ${eyebrowCls}">${esc(sec.eyebrow)}</p>` : ''}
+            ${sec.heading ? `<h2 class="efa-h2 mt-2">${esc(sec.heading)}</h2>` : ''}
+            ${paragraphs}
+            ${ctaHtml}
+          </div>
+          ${mediaHtml}
+        </div>`;
+
+      const targetSelector = placementAnchor[sec.placement || 'before-footer'];
+      const targetEl = targetSelector ? document.querySelector(targetSelector) : null;
+      if (targetEl && targetEl.parentNode === mainEl) {
+        mainEl.insertBefore(sectionEl, targetEl);
+      } else {
+        mainEl.appendChild(sectionEl);
+      }
+    });
+  }
+
+  function applyContent(data) {
+    if (!data || typeof data !== 'object') return;
+    applySimpleBindings(data);
+    renderHeroCards(data);
+    renderMarquee(data);
+    renderPhilosophySteps(data);
+    renderServices(data);
+    renderValues(data);
+    renderVentures(data);
+    renderPortfolio(data);
+    renderBenefits(data);
+    renderFaq(data);
+    renderBranches(data);
+    renderCustomSections(data);
+
+    if (typeof window.updateActiveNavFromScroll === 'function') {
+      window.updateActiveNavFromScroll();
+    }
+  }
+
+  async function loadContent() {
+    try {
+      const localRaw = localStorage.getItem(STORAGE_KEY);
+      if (localRaw) {
+        const parsed = JSON.parse(localRaw);
+        if (parsed && typeof parsed === 'object') {
+          applyContent(parsed);
+          return parsed;
+        }
+      }
+    } catch (_) {
+      // Ignore storage parse error and fall back to JSON file
+    }
+
+    try {
+      const res = await fetch('data/site-content.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        const json = await res.json();
+        applyContent(json);
+        return json;
+      }
+    } catch (_) {
+      // Static HTML defaults remain intact
+    }
+    return null;
+  }
+
+  window.EFAZONE_CMS = { STORAGE_KEY, loadContent, applyContent };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadContent);
+  } else {
+    loadContent();
+  }
+})();

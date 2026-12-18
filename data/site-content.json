@@ -1,0 +1,353 @@
+{
+  "brand": {
+    "logo": "assets/efazone-logo.png",
+    "shortNameLeft": "E",
+    "shortNameMid": "FA ",
+    "shortNameRight1": "Z",
+    "shortNameRight2": "ONE",
+    "subName": "India Pvt Ltd",
+    "isoText": "ISO 9001 : 2015 Certified Company",
+    "fullName": "EFA ZONE India Pvt Ltd",
+    "phoneDisplay": "+91 9856 668 822",
+    "phoneHref": "+919856668822",
+    "whatsappNumber": "919856668822"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "service": "Service",
+    "investment": "Investment",
+    "contact": "Contact"
+  },
+  "hero": {
+    "h1Prefix": "The best ",
+    "h1Highlight": "multi-sector company",
+    "h1Suffix": " in Tirur, Malappuram",
+    "description": "Free home delivery of groceries, meat, fish, vegetables, electronics & food — plus bill & loan assistance, travel booking, event management, and local entrepreneurship.",
+    "whatsappLabel": "WhatsApp",
+    "cards": [
+      {
+        "badge": "₹0",
+        "badgeBg": "#1F2937",
+        "badgeText": "#FFFFFF",
+        "title": "Free Home Delivery",
+        "desc": "Groceries, food, meat, fish & more."
+      },
+      {
+        "badge": "5 Yrs",
+        "badgeBg": "#0284C7",
+        "badgeText": "#FFFFFF",
+        "title": "Rural Growth Vision",
+        "desc": "Local jobs & community prosperity."
+      },
+      {
+        "badge": "B2B",
+        "badgeBg": "#e8735a",
+        "badgeText": "#FFFFFF",
+        "title": "India & UAE Network",
+        "desc": "Empowering local & women entrepreneurs."
+      },
+      {
+        "badge": "CARE",
+        "badgeBg": "#0369A1",
+        "badgeText": "#FFFFFF",
+        "title": "Investor Protection",
+        "desc": "Insurance, nominee care & Blue Card."
+      }
+    ]
+  },
+  "marquee": [
+    { "dot": "#0284C7", "text": "Free Home Delivery" },
+    { "dot": "#38BDF8", "text": "Grocery · Fish · Meat · Veg" },
+    { "dot": "#e8735a", "text": "Bill & Loan Payment Help" },
+    { "dot": "#3f7fbf", "text": "Bus · Train · Flight Booking" },
+    { "dot": "#0284C7", "text": "Mobile & Electronics Service" },
+    { "dot": "#38BDF8", "text": "Weddings · Events · Halls" },
+    { "dot": "#e8735a", "text": "Organic Farming & Tourism" },
+    { "dot": "#3f7fbf", "text": "Startup Incubator & Recycling" }
+  ],
+  "philosophy": {
+    "eyebrow": "Why local circulation matters",
+    "heading": "How local trade raises your village & property value",
+    "description": "When spending stays within our local economy — from a single shop to markets, transport, and local jobs — land value from ₹10,000/cent can grow to ₹3,00,000/cent. Shifting everything to outside monopolies drains wealth and weakens local livelihoods.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Shop & Engage Locally",
+        "desc": "Buy daily needs, groceries, food, and services through a community-driven local network rather than draining money outside."
+      },
+      {
+        "num": "02",
+        "title": "Money Stays & Circulates",
+        "desc": "Shopkeepers, staff, farmers, and service providers spend their earnings right back in the same village and town."
+      },
+      {
+        "num": "03",
+        "title": "Local Jobs & Enterprises",
+        "desc": "Creates employment for local youth and empowers women and small entrepreneurs with low-capital business opportunities."
+      },
+      {
+        "num": "04",
+        "title": "Thriving Towns & Wealth",
+        "desc": "Social, educational, cultural, and economic upliftment — protecting local traders from closure and boosting regional asset value."
+      }
+    ],
+    "quickBarText": "Need free home delivery, bill payment, tickets, tech repair, or event support right now?",
+    "quickBarBtn": "Message +91 9856 668 822"
+  },
+  "services": {
+    "eyebrow": "Everyday services · Free home delivery on goods",
+    "heading": "Everything your household & family needs",
+    "subtext": "One trusted point of contact for daily essentials, bills, travel, electronics, and celebrations.",
+    "items": [
+      {
+        "tag": "01 · Free Home Delivery",
+        "title": "Daily Essentials & Food",
+        "desc": "Stationery, electronic accessories, meat, fish, vegetables, fruits, and fresh food from hotels & cafeterias — delivered free to your home."
+      },
+      {
+        "tag": "02 · Bills & Loans",
+        "title": "Bill & Loan Assistance",
+        "desc": "Convenient assistance for paying phone, electricity, and insurance bills, as well as vehicle and home loan payments."
+      },
+      {
+        "tag": "03 · Tech & Pre-Owned",
+        "title": "Electronics Service & Sales",
+        "desc": "Reliable repair and servicing for mobile phones and electronic gadgets, plus pre-owned (second-hand) electronics sales."
+      },
+      {
+        "tag": "04 · Travel & Fleet",
+        "title": "Tickets & Tourist Vehicles",
+        "desc": "Booking support for bus, train, and flight tickets along with vehicles for tourist and family travel needs."
+      },
+      {
+        "tag": "05 · Celebrations & Venues",
+        "title": "Events, Food & Halls",
+        "desc": "Complete support for weddings, engagements, and celebrations — including food, event management, party halls, and auditorium booking."
+      }
+    ],
+    "directDesk": {
+      "badge": "Direct Desk",
+      "title": "Need help with an order or booking?",
+      "desc": "Reach EFAZONE India Pvt Ltd directly by phone or WhatsApp for quick assistance.",
+      "callBtn": "Call +91 9856 668 822",
+      "whatsappBtn": "WhatsApp"
+    }
+  },
+  "values": {
+    "eyebrow": "Our culture & principles",
+    "headingPrefix": "What ",
+    "headingBrand": "EFAZONE",
+    "headingSuffix": " stands for",
+    "subtext": "Every letter in EFAZONE reflects how our team works with entrepreneurs, customers, and communities.",
+    "items": [
+      {
+        "letter": "E",
+        "rest": "mpower",
+        "desc": "Encouraging young talent and local communities to reach their full potential.",
+        "letterColor": "#0369A1",
+        "wordColor": "#1F2937",
+        "descColor": "#374151",
+        "boxColor": "#E0F2FE"
+      },
+      {
+        "letter": "F",
+        "rest": "ocused",
+        "desc": "Directing effort and resources toward clear organizational and community goals.",
+        "letterColor": "#0284C7",
+        "wordColor": "#1F2937",
+        "descColor": "#4B5563",
+        "boxColor": "#F8FAFC"
+      },
+      {
+        "letter": "A",
+        "rest": "mbitious",
+        "desc": "Setting bold goals, embracing innovation, and creating lasting positive impact.",
+        "letterColor": "#0369A1",
+        "wordColor": "#1F2937",
+        "descColor": "#374151",
+        "boxColor": "#EFF6FF"
+      },
+      {
+        "letter": "Z",
+        "rest": "eal",
+        "desc": "Delivering high-quality results with energy and commitment on every opportunity.",
+        "letterColor": "#0284C7",
+        "wordColor": "#1F2937",
+        "descColor": "#4B5563",
+        "boxColor": "#F8FAFC"
+      },
+      {
+        "letter": "O",
+        "rest": "ptimistic",
+        "desc": "Proactive problem-solving with a practical can-do attitude across every challenge.",
+        "letterColor": "#B8432B",
+        "wordColor": "#1F2937",
+        "descColor": "#4B5563",
+        "boxColor": "#FFEAE4"
+      },
+      {
+        "letter": "N",
+        "rest": "urture",
+        "desc": "Building long-term trust and credibility with customers, partners, and families.",
+        "letterColor": "#4B358A",
+        "wordColor": "#1F2937",
+        "descColor": "#4B5563",
+        "boxColor": "#EEF2FF"
+      },
+      {
+        "letter": "E",
+        "rest": "nthusiastic",
+        "desc": "Actively listening to client needs, offering tailored solutions, and going the extra mile to exceed expectations.",
+        "letterColor": "#E0F2FE",
+        "wordColor": "#FFFFFF",
+        "descColor": "#E5E7EB",
+        "boxColor": "#1F2937"
+      }
+    ]
+  },
+  "ventures": {
+    "badge": "Multi-Sector Ventures",
+    "heading": "10 Business Verticals & Global Subsidiaries",
+    "description": "EFAZONE bridges rural potential and global markets — supporting SMEs, women entrepreneurs, organic agriculture, tourism, education, construction, technology, and recycling.",
+    "ctaLabel": "Partner or Invest With Us",
+    "growthTitle": "Community & SME Growth",
+    "growthDesc": "Connecting local producers with wider domestic and international markets.",
+    "stakesTitle": "Subsidiaries & Stakes",
+    "stakesDesc": "Strategic holdings across India & UAE.",
+    "stakes": [
+      { "stat": "100% Stake", "label": "LK Marketing · LK Travels & Tourism (Dubai)" },
+      { "stat": "60% & 50%", "label": "Billion X (60%) · Assetors & Orgogenix (50%)" },
+      { "stat": "50% & 10%", "label": "Avenir Motors LLC Dubai (50%) · Prospire Edu (10%)" }
+    ],
+    "verticals": [
+      { "title": "01 · Marketing", "desc": "Domestic & global promotion of rural products." },
+      { "title": "02 · Consulting & BPO", "desc": "Business guidance & operational outsourcing." },
+      { "title": "03 · Tourism", "desc": "Cultural & nature-led rural experiences." },
+      { "title": "04 · Agriculture", "desc": "Sustainable farming & fresh produce markets." },
+      { "title": "05 · Education & Skills", "desc": "Entrepreneurship training & workshops." },
+      { "title": "06 · Merchandise", "desc": "Retail outlets & local producer showcase." },
+      { "title": "07 · Startup Incubator", "desc": "Mentorship, funding support & networks." },
+      { "title": "08 · Tech Outsourcing", "desc": "Software, IT support & digital marketing." },
+      { "title": "09 · Construction", "desc": "Infrastructure & commercial development." },
+      { "title": "10 · Scrap Recycling", "desc": "Eco-friendly recycling of metals, plastics & more." }
+    ]
+  },
+  "portfolio": {
+    "eyebrow": "Journey & asset portfolio",
+    "heading": "From 2017 idea to multi-sector assets",
+    "roadmap": [
+      {
+        "key": "2017",
+        "tab": "2017 · Concept & Upturn",
+        "title": "2017 — Idea of Business Venture & Upturn",
+        "desc": "Initial vision sparked to build sustainable rural enterprises, community-owned commerce, and practical employment pathways."
+      },
+      {
+        "key": "2019",
+        "tab": "2019 · R&D",
+        "title": "2019 — Project Research & Development",
+        "desc": "Structured research into local market needs, small business empowerment, and sustainable operational frameworks."
+      },
+      {
+        "key": "2021",
+        "tab": "2021 · Pilot & Sampling",
+        "title": "2021 — Business Proposed & Sampling in Limited Area",
+        "desc": "Pilot sampling and validation in targeted local areas to refine service delivery and community participation."
+      },
+      {
+        "key": "2022",
+        "tab": "2022+ · EFAZONE Pvt Ltd & UAE",
+        "title": "2022+ — EFAZONE Pvt Ltd Established & UAE Expansion",
+        "desc": "Formalized corporate structure, B2B tie-ups, and subsidiary expansion into the UAE alongside growing local retail & service operations."
+      }
+    ],
+    "assets": [
+      { "tag": "Asset 01", "title": "Supermarket (Cheriyaparappur)", "desc": "Local retail & supermarket hub serving daily groceries and household essentials." },
+      { "tag": "Asset 02", "title": "Commercial Buildings", "desc": "Commercial property holdings supporting retail, offices, and regional enterprises." },
+      { "tag": "Asset 03", "title": "Market Securities", "desc": "Diversified portfolio investments balanced for resilience and long-term value." },
+      { "tag": "Asset 04", "title": "UAE Subsidiaries", "desc": "Cross-border B2B tie-ups and subsidiary ventures in marketing, travel & motors." }
+    ]
+  },
+  "founder": {
+    "name": "Shemeer",
+    "role": "Founder — EFAZONE India Pvt Ltd",
+    "bio": "Leading EFAZONE India Pvt Ltd with a commitment to low-capital business opportunities for rural communities and women entrepreneurs, local employment, and keeping economic wealth circulating within Kerala and across our UAE operations.",
+    "photo": "assets/founder.jpg",
+    "whatsappBtn": "WhatsApp",
+    "callBtn": "Call Direct Helpline"
+  },
+  "benefits": {
+    "eyebrow": "Investor & community care",
+    "heading": "Key benefits highlighted in our presentation",
+    "subtext": "Designed to pair growth opportunities across sectors with family security and everyday utility.",
+    "items": [
+      { "num": "01", "title": "Monthly Support Care Income", "desc": "Structured monthly support care income provisions for the Blue Purchase Card nominee." },
+      { "num": "02", "title": "Health & Accidental Cover", "desc": "Accidental death coverage and health insurance support for investors and their families." },
+      { "num": "03", "title": "Blue Purchase Card", "desc": "Special purchase card benefit connecting everyday shopping with community care benefits." }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions, answered",
+    "heading": "Frequently asked questions",
+    "subtext": "Have a specific question about orders, bill help, travel booking, or business partnerships?",
+    "ctaLabel": "Ask on WhatsApp",
+    "items": [
+      {
+        "q": "What services does EFAZONE India Pvt Ltd offer for daily needs?",
+        "a": "We provide free home delivery for stationery, electronics, meat, fish, vegetables, fruits, and hotel/cafeteria food — plus bill & loan payment assistance, mobile/electronics service & second-hand sales, bus/train/flight & tourist vehicle booking, and wedding/event/hall management."
+      },
+      {
+        "q": "How does EFAZONE support local communities and entrepreneurs?",
+        "a": "Our model focuses on low-capital business opportunities for local people and women entrepreneurs, hiring locally where possible, and keeping economic circulation strong within rural communities."
+      },
+      {
+        "q": "Where is EFAZONE located and what are the contact details?",
+        "a": "Ward No 6, Building No 586, Triprangode Village, Cheriyaparappur, Malappuram, Kerala 676108. Phone / WhatsApp: +91 9856 668 822 · Website: www.efazone.com."
+      },
+      {
+        "q": "Which sectors and regions are part of EFAZONE's ventures?",
+        "a": "EFAZONE operates across marketing, consulting & outsourcing, tourism, agriculture, education & skill development, merchandise retail, startup incubation, tech outsourcing, construction, and scrap recycling, with subsidiary/venture presence in Kerala and the UAE."
+      }
+    ]
+  },
+  "location": {
+    "eyebrow": "Location & Address",
+    "heading": "Together we are stronger.",
+    "intro": "Connect with EFAZONE India Pvt Ltd (ISO 9001:2015 Certified) for free home delivery, everyday services, or business & community partnerships.",
+    "branches": [
+      {
+        "label": "Malappuram Branch:",
+        "address": "Ward No 6, Building No 586, Triprangode Village, Cheriyaparappur, Malappuram, Kerala 676108",
+        "phone": ""
+      },
+      {
+        "label": "Other Branches:",
+        "address": "UAE (Dubai — LK Marketing, LK Travels & Tourism, Avenir Motors LLC)",
+        "phone": ""
+      }
+    ],
+    "phoneHours": "+91 9856 668 822 · Open daily (Closes 12 AM)",
+    "contactBtn": "Contact",
+    "mapTitle": "Cheriyaparappur · Triprangode",
+    "mapSubtitle": "Malappuram, Kerala 676108",
+    "mapEmbedUrl": "https://maps.google.com/maps?q=Triprangode,+Cheriyaparappur,+Malappuram,+Kerala+676108&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    "mapDirectUrl": "https://www.google.com/maps/search/?api=1&query=EFAZONE+India+Pvt+Ltd,+Triprangode,+Cheriyaparappur,+Malappuram,+Kerala+676108"
+  },
+  "contactPage": {
+    "badge": "Contact & Support Desk",
+    "heading": "Get in touch with EFAZONE India Pvt Ltd",
+    "description": "Send us your daily order, service request, or business & investment inquiry directly on WhatsApp, or visit our branches in Malappuram and the UAE.",
+    "formEyebrow": "Quick Inquiry Form",
+    "formHeading": "Tell us what you need",
+    "formSubtitle": "Fill in your details and requirements below to send your message directly to our WhatsApp desk."
+  },
+  "footer": {
+    "tagline": "Empowering rural enterprises, local communities, and everyday convenience across Malappuram and UAE.",
+    "address": "Ward No 6, Building No 586, Triprangode Village, Cheriyaparappur, Malappuram, Kerala 676108",
+    "hoursNote": "Open daily · Closes 12 AM",
+    "copyright": "© 2026 EFAZONE India Pvt Ltd. All rights reserved.",
+    "regions": "Cheriyaparappur · Triprangode · Malappuram · UAE"
+  },
+  "customSections": []
+}
