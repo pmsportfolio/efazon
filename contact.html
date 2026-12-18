@@ -23,27 +23,27 @@
           },
           colors: {
             efa: {
-              ground: '#062c1e',
-              deep: '#0b442f',
-              night: '#041d14',
-              brand: '#128a60',
-              action: '#0e7450',
-              sun: '#e6dd3b',
-              sunSoft: '#fff7c2',
-              mint: '#e5f5ee',
-              peach: '#ffeae4',
-              sky: '#e4f1fb',
-              lavender: '#efe9ff',
-              soft: '#f5f8f6',
-              ink: '#0f1a14',
-              muted: '#59665f',
-              line: '#e3eae6',
-              lineStrong: '#cdd8d1',
+              ground: '#E0F2FE',
+              deep: '#1F2937',
+              night: '#111827',
+              brand: '#0284C7',
+              action: '#0369A1',
+              sun: '#38BDF8',
+              sunSoft: '#E0F2FE',
+              mint: '#E0F2FE',
+              peach: '#FFEAE4',
+              sky: '#E0F2FE',
+              lavender: '#EEF2FF',
+              soft: '#F8FAFC',
+              ink: '#1F2937',
+              muted: '#4B5563',
+              line: '#E2E8F0',
+              lineStrong: '#CBD5E1',
             },
           },
           boxShadow: {
-            sm: '0 6px 18px -8px rgba(15, 26, 20, 0.12)',
-            card: '0 22px 44px -22px rgba(6, 44, 30, 0.24)',
+            sm: '0 6px 18px -8px rgba(31, 41, 55, 0.10)',
+            card: '0 22px 44px -22px rgba(31, 41, 55, 0.16)',
           },
         },
       },
@@ -52,18 +52,18 @@
 
   <style>
     :root {
-      --efa-ground: #062c1e;
-      --efa-deep: #0b442f;
-      --efa-night: #041d14;
-      --efa-brand: #128a60;
-      --efa-action: #0e7450;
-      --efa-sun: #e6dd3b;
-      --efa-mint: #e5f5ee;
-      --efa-soft: #f5f8f6;
-      --efa-ink: #0f1a14;
-      --efa-muted: #59665f;
-      --efa-line: #e3eae6;
-      --efa-line-strong: #cdd8d1;
+      --efa-ground: #E0F2FE;
+      --efa-deep: #1F2937;
+      --efa-night: #111827;
+      --efa-brand: #0284C7;
+      --efa-action: #0369A1;
+      --efa-sun: #38BDF8;
+      --efa-mint: #E0F2FE;
+      --efa-soft: #F8FAFC;
+      --efa-ink: #1F2937;
+      --efa-muted: #4B5563;
+      --efa-line: #E2E8F0;
+      --efa-line-strong: #CBD5E1;
     }
 
     .efa-soft-card {
@@ -79,7 +79,7 @@
       gap: 0.5rem;
       height: 2.95rem;
       padding: 0 1.35rem;
-      background: var(--efa-action);
+      background: var(--efa-ink);
       color: #ffffff;
       font-weight: 700;
       font-size: 0.9rem;
@@ -87,7 +87,7 @@
       transition: background-color 0.2s ease, transform 0.2s ease;
     }
     .efa-btn-primary:hover {
-      background: var(--efa-brand);
+      background: #374151;
       transform: translateY(-1px);
     }
 
@@ -129,30 +129,30 @@
   </a>
 
   <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-[60] border-b border-white/10 bg-efa-ground text-white shadow-sm">
+  <header class="sticky top-0 z-[60] border-b border-slate-200 bg-white text-[#1F2937] shadow-sm">
     <div class="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-5 px-5 sm:h-[72px] sm:px-8">
       <!-- Brand Mark -->
-      <a href="index.html#top" class="flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-efa-sun">
-        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
+      <a href="index.html#top" class="flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-efa-brand">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
           <img src="assets/efazone-logo.png" alt="EFAZONE Logo" class="h-full w-full object-contain" />
         </span>
         <span class="leading-none">
-          <span class="block text-[18px] font-extrabold tracking-tight">EFAZONE</span>
-          <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-efa-sun">India Pvt Ltd</span>
+          <span class="block text-[18px] font-extrabold tracking-tight text-[#1F2937]">EFAZONE</span>
+          <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#0369A1]">India Pvt Ltd</span>
         </span>
       </a>
 
       <!-- Desktop Nav -->
       <nav aria-label="Primary" class="hidden flex-1 items-center justify-end gap-1 lg:flex">
-        <a href="index.html#top" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Home</a>
-        <a href="index.html#founder" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">About</a>
-        <a href="index.html#services" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Service</a>
-        <a href="index.html#ventures" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white/90 transition hover:bg-white/10 hover:text-white">Investment</a>
-        <a href="contact.html" aria-current="page" class="rounded-full bg-white/15 px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-efa-sun transition">Contact</a>
+        <a href="index.html#top" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-[#1F2937]/80 transition hover:bg-[#E0F2FE] hover:text-[#1F2937]">Home</a>
+        <a href="index.html#philosophy" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-[#1F2937]/80 transition hover:bg-[#E0F2FE] hover:text-[#1F2937]">About</a>
+        <a href="index.html#services" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-[#1F2937]/80 transition hover:bg-[#E0F2FE] hover:text-[#1F2937]">Service</a>
+        <a href="index.html#ventures" class="rounded-full px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-[#1F2937]/80 transition hover:bg-[#E0F2FE] hover:text-[#1F2937]">Investment</a>
+        <a href="contact.html" aria-current="page" class="rounded-full bg-[#1F2937] px-3.5 py-2 text-[13.5px] font-bold uppercase tracking-wide text-white transition">Contact</a>
       </nav>
 
       <!-- Mobile Menu Toggle -->
-      <button id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" class="flex h-10 w-10 items-center justify-center rounded-xl text-white hover:bg-white/10 lg:hidden">
+      <button id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" class="flex h-10 w-10 items-center justify-center rounded-xl text-[#1F2937] hover:bg-[#E0F2FE] lg:hidden">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
         </svg>
@@ -160,28 +160,28 @@
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden border-t border-white/10 bg-efa-night px-5 py-4 lg:hidden">
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
       <div class="flex flex-col space-y-1">
-        <a href="index.html#top" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Home</a>
-        <a href="index.html#founder" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">About</a>
-        <a href="index.html#services" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Service</a>
-        <a href="index.html#ventures" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10">Investment</a>
-        <a href="contact.html" aria-current="page" class="mobile-link rounded-xl bg-white/10 px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-efa-sun">Contact</a>
+        <a href="index.html#top" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-[#1F2937] hover:bg-[#E0F2FE]">Home</a>
+        <a href="index.html#philosophy" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-[#1F2937] hover:bg-[#E0F2FE]">About</a>
+        <a href="index.html#services" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-[#1F2937] hover:bg-[#E0F2FE]">Service</a>
+        <a href="index.html#ventures" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-[#1F2937] hover:bg-[#E0F2FE]">Investment</a>
+        <a href="contact.html" aria-current="page" class="mobile-link rounded-xl bg-[#1F2937] px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-white">Contact</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="relative z-10">
-    <!-- COMPACT HEADER BANNER -->
-    <section class="bg-efa-ground py-12 text-white sm:py-16">
+    <!-- COMPACT LIGHT BLUE HEADER BANNER -->
+    <section class="bg-[#E0F2FE] py-12 text-[#1F2937] sm:py-16">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-efa-deep px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-efa-sun">
+        <p class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0369A1] shadow-sm">
           Contact &amp; Support Desk
         </p>
-        <h1 class="mt-4 text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-tight tracking-tight">
-          Get in touch with <span class="text-efa-sun">EFAZONE India Pvt Ltd</span>
+        <h1 class="mt-4 text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-tight tracking-tight text-[#1F2937]">
+          Get in touch with <span class="text-[#0369A1]">EFAZONE India Pvt Ltd</span>
         </h1>
-        <p class="mt-3 max-w-[58ch] text-[15.5px] leading-[1.6] text-white/80">
+        <p class="mt-3 max-w-[58ch] text-[15.5px] leading-[1.6] text-[#1F2937]/80">
           Send us your daily order, service request, or business &amp; investment inquiry directly on WhatsApp, or visit our branches in Malappuram and the UAE.
         </p>
       </div>
@@ -335,7 +335,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-white/10 bg-efa-ground text-white">
+  <footer class="border-t border-slate-800 bg-[#1F2937] text-white">
     <div class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-16">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-2.5">
