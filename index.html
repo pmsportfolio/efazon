@@ -328,14 +328,39 @@
     .efa-card-bottom-1 { animation: efaSplitBottom 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.55s both; }
     .efa-card-bottom-2 { animation: efaSplitBottom 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.68s both; }
 
+    /* Scroll Reveal Motion */
+    html {
+      overflow-x: clip;
+    }
+    html.efa-motion-ready [data-reveal]:not(.is-visible) {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      pointer-events: none;
+    }
+    html.efa-motion-ready [data-reveal="left"]:not(.is-visible) {
+      transform: translate3d(-28px, 0, 0);
+    }
+    html.efa-motion-ready [data-reveal="right"]:not(.is-visible) {
+      transform: translate3d(28px, 0, 0);
+    }
+    html.efa-motion-ready [data-reveal].is-revealing {
+      transition:
+        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .efa-bob, .efa-twinkle, .efa-spin-slow, .efa-ring-ultra-slow, .efa-marquee, .efa-wave i, .efa-cycle,
       .efa-hero-trolley, .efa-hero-stagger-1, .efa-hero-stagger-2, .efa-hero-stagger-3, .efa-hero-stagger-4,
       .efa-right-line,
-      .efa-card-top-1, .efa-card-top-2, .efa-card-bottom-1, .efa-card-bottom-2 {
+      .efa-card-top-1, .efa-card-top-2, .efa-card-bottom-1, .efa-card-bottom-2,
+      html.efa-motion-ready [data-reveal] {
         animation: none !important;
+        transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        pointer-events: auto !important;
       }
       .efa-right-line { display: none !important; }
     }
@@ -512,7 +537,7 @@
 
     <!-- 2. MARQUEE STRIP -->
     <section aria-label="EFAZONE highlights and services" class="relative z-20 mx-auto -mt-[72px] w-full max-w-[1240px] px-5 sm:px-8">
-      <div class="rounded-[22px] border border-slate-200 bg-white overflow-hidden py-3 shadow-sm">
+      <div data-reveal="up" class="rounded-[22px] border border-slate-200 bg-white overflow-hidden py-3 shadow-sm">
         <div id="cms-marquee-tracks" class="efa-marquee">
           <!-- Track 1 -->
           <ul class="flex shrink-0 items-center">
@@ -576,7 +601,7 @@
     <section id="philosophy" class="scroll-mt-16 bg-white pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:gap-14">
-          <div>
+          <div data-reveal="left">
             <p data-cms-text="philosophy.eyebrow" class="efa-eyebrow">Why local circulation matters</p>
             <h2 data-cms-text="philosophy.heading" class="efa-h2 mt-3 text-[#1F2937]">How local trade raises your village &amp; property value</h2>
             <p data-cms-text="philosophy.description" class="mt-4 text-[15.5px] leading-[1.65] text-efa-muted">
@@ -617,7 +642,7 @@
         </div>
 
         <!-- WhatsApp Quick Bar -->
-        <div class="mt-10 flex flex-col items-start justify-between gap-4 rounded-[22px] border border-sky-200 bg-[#E0F2FE]/60 p-5 sm:flex-row sm:items-center sm:p-6">
+        <div data-reveal="up" class="mt-10 flex flex-col items-start justify-between gap-4 rounded-[22px] border border-sky-200 bg-[#E0F2FE]/60 p-5 sm:flex-row sm:items-center sm:p-6">
           <p class="flex items-center gap-3.5 text-[15px] font-semibold text-[#1F2937]">
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#0369A1] font-extrabold shadow-sm">WA</span>
             <span data-cms-text="philosophy.quickBarText">Need free home delivery, bill payment, tickets, tech repair, or event support right now?</span>
@@ -633,11 +658,11 @@
     <section id="services" class="scroll-mt-16 bg-[#E0F2FE]/60 py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div>
+          <div data-reveal="left">
             <p data-cms-text="services.eyebrow" class="efa-eyebrow">Everyday services · Free home delivery on goods</p>
             <h2 data-cms-text="services.heading" class="efa-h2 mt-3 text-[#1F2937]">Everything your household &amp; family needs</h2>
           </div>
-          <p data-cms-text="services.subtext" class="max-w-[44ch] text-[15px] text-efa-muted">
+          <p data-cms-text="services.subtext" data-reveal="right" class="max-w-[44ch] text-[15px] text-efa-muted">
             One trusted point of contact for daily essentials, bills, travel, electronics, and celebrations.
           </p>
         </div>
@@ -709,7 +734,7 @@
     <!-- 6. E-F-A-Z-O-N-E CORE VALUES -->
     <section class="bg-white py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <div class="max-w-[680px]">
+        <div data-reveal="up" class="max-w-[680px]">
           <p data-cms-text="values.eyebrow" class="efa-eyebrow">Our culture &amp; principles</p>
           <h2 class="efa-h2 mt-3 text-[#1F2937]"><span data-cms-text="values.headingPrefix">What </span><span data-cms-text="values.headingBrand" class="text-[#0369A1]">EFAZONE</span><span data-cms-text="values.headingSuffix"> stands for</span></h2>
           <p data-cms-text="values.subtext" class="mt-3 text-[15.5px] text-efa-muted">
@@ -758,7 +783,7 @@
 
       <div class="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] lg:gap-12">
-          <div>
+          <div data-reveal="left">
             <span class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-wider text-[#0369A1] shadow-sm">
               <span class="h-2 w-2 rounded-full bg-[#0284C7]"></span>
               <span data-cms-text="ventures.badge">Multi-Sector Ventures</span>
@@ -775,7 +800,7 @@
           </div>
 
           <!-- Animated Visual Card + Dark #1F2937 Subsidiary Stakes Card -->
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div data-reveal="right" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div class="rounded-[24px] border border-sky-200/80 bg-white p-5 shadow-card">
               <h3 data-cms-text="ventures.growthTitle" class="text-[17px] font-extrabold text-[#1F2937]">Community &amp; SME Growth</h3>
               <p data-cms-text="ventures.growthDesc" class="mt-1 text-[13px] leading-relaxed text-efa-muted">
@@ -873,20 +898,20 @@
     <!-- 8. ROADMAP & ASSET PORTFOLIO -->
     <section id="portfolio" class="bg-white py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <div class="max-w-[700px]">
+        <div data-reveal="up" class="max-w-[700px]">
           <p data-cms-text="portfolio.eyebrow" class="efa-eyebrow">Journey &amp; asset portfolio</p>
           <h2 data-cms-text="portfolio.heading" class="efa-h2 mt-3 text-[#1F2937]">From 2017 idea to multi-sector assets</h2>
         </div>
 
         <!-- Interactive Roadmap Tabs -->
-        <div id="cms-roadmap-tabs" class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Company Roadmap">
+        <div id="cms-roadmap-tabs" data-reveal="up" class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Company Roadmap">
           <button type="button" data-roadmap="2017" class="roadmap-btn rounded-full bg-[#1F2937] px-4 py-2 text-xs font-extrabold text-white transition">2017 · Concept &amp; Upturn</button>
           <button type="button" data-roadmap="2019" class="roadmap-btn rounded-full border border-sky-200 bg-[#F0F9FF] px-4 py-2 text-xs font-extrabold text-[#1F2937] transition hover:bg-[#E0F2FE]">2019 · R&amp;D</button>
           <button type="button" data-roadmap="2021" class="roadmap-btn rounded-full border border-sky-200 bg-[#F0F9FF] px-4 py-2 text-xs font-extrabold text-[#1F2937] transition hover:bg-[#E0F2FE]">2021 · Pilot &amp; Sampling</button>
           <button type="button" data-roadmap="2022" class="roadmap-btn rounded-full border border-sky-200 bg-[#F0F9FF] px-4 py-2 text-xs font-extrabold text-[#1F2937] transition hover:bg-[#E0F2FE]">2022+ · EFAZONE Pvt Ltd &amp; UAE</button>
         </div>
 
-        <div id="roadmap-detail" class="efa-soft-card mt-4 p-6">
+        <div id="roadmap-detail" data-reveal="up" class="efa-soft-card mt-4 p-6">
           <p id="roadmap-title" class="text-[18px] font-extrabold text-[#1F2937]">2017 — Idea of Business Venture &amp; Upturn</p>
           <p id="roadmap-desc" class="mt-1.5 text-[14.5px] leading-[1.6] text-efa-muted">
             Initial vision sparked to build sustainable rural enterprises, community-owned commerce, and practical employment pathways.
@@ -931,7 +956,7 @@
     <section id="founder" aria-labelledby="founder-title" class="scroll-mt-16 bg-[#E0F2FE] py-16 sm:py-20">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 items-center gap-8 rounded-[22px] border border-sky-200/80 bg-white p-6 shadow-card sm:p-8 lg:grid-cols-12 lg:p-10">
-          <div class="lg:col-span-4">
+          <div data-reveal="left" class="lg:col-span-4">
             <div class="mx-auto aspect-[4/5] max-w-[260px] overflow-hidden rounded-2xl border border-efa-lineStrong bg-white shadow-sm">
               <img
                 data-cms-img="founder.photo"
@@ -941,7 +966,7 @@
               />
             </div>
           </div>
-          <div class="lg:col-span-8">
+          <div data-reveal="right" class="lg:col-span-8">
             <h2 id="founder-title" data-cms-text="founder.name" class="text-[1.6rem] font-extrabold leading-tight tracking-tight text-efa-ink sm:text-[1.95rem]">Shemeer</h2>
             <p data-cms-text="founder.role" class="mt-1 text-[14.5px] font-bold text-efa-action">Founder — EFAZONE India Pvt Ltd</p>
             <p data-cms-text="founder.bio" class="mt-4 max-w-[62ch] text-[15.5px] leading-[1.65] text-efa-muted">
@@ -963,7 +988,7 @@
     <!-- 9. INVESTOR BENEFITS -->
     <section id="benefits" class="bg-white py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <div class="max-w-[700px]">
+        <div data-reveal="up" class="max-w-[700px]">
           <p data-cms-text="benefits.eyebrow" class="efa-eyebrow">Investor &amp; community care</p>
           <h2 data-cms-text="benefits.heading" class="efa-h2 mt-3">Key benefits highlighted in our presentation</h2>
           <p data-cms-text="benefits.subtext" class="mt-3 text-[15px] text-efa-muted">
@@ -1003,7 +1028,7 @@
     <section id="faq" class="bg-[#F0F9FF] py-16 sm:py-20 lg:py-24">
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-4">
+          <div data-reveal="left" class="lg:col-span-4">
             <div class="lg:sticky lg:top-24">
               <p data-cms-text="faq.eyebrow" class="efa-eyebrow">Questions, answered</p>
               <h2 data-cms-text="faq.heading" class="efa-h2 mt-3">Frequently asked questions</h2>
@@ -1067,7 +1092,7 @@
         <div class="relative overflow-hidden rounded-[32px] border border-sky-200/80 bg-[#E0F2FE] px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
           <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <!-- Left Side: Plain Address & Branch Text + Small Contact Button -->
-            <div class="lg:col-span-6">
+            <div data-reveal="left" class="lg:col-span-6">
               <p data-cms-text="location.eyebrow" class="efa-eyebrow">Location &amp; Address</p>
               <h2 data-cms-text="location.heading" class="efa-h2 mt-2 text-[#1F2937]">Together we are stronger.</h2>
               <p data-cms-text="location.intro" class="mt-3 text-[15.5px] leading-[1.6] text-[#1F2937]/80">
@@ -1100,7 +1125,7 @@
             </div>
 
             <!-- Right Side: Embedded Google Map + Direct Google Maps Link -->
-            <div class="lg:col-span-6">
+            <div data-reveal="right" class="lg:col-span-6">
               <div class="overflow-hidden rounded-[24px] border border-efa-lineStrong bg-white shadow-card">
                 <iframe
                   data-cms-iframe="location.mapEmbedUrl"
@@ -1139,7 +1164,7 @@
 
   <!-- FOOTER (#1F2937 Dark Charcoal Footer) -->
   <footer id="contact" class="border-t border-slate-800 bg-[#1F2937] text-white">
-    <div class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-16">
+    <div data-reveal="up" class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-16">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-2.5">
           <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">

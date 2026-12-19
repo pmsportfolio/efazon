@@ -419,6 +419,88 @@
     });
   }
 
+  let revealObserver = null;
+
+  function showRevealEl(el) {
+    if (!el || el.classList.contains('is-visible')) return;
+    el.classList.add('is-revealing');
+    requestAnimationFrame(() => {
+      el.classList.add('is-visible');
+    });
+    const delayMs = parseInt(el.style.getPropertyValue('--reveal-delay') || '0', 10) || 0;
+    setTimeout(() => {
+      el.classList.remove('is-revealing');
+      el.style.removeProperty('--reveal-delay');
+    }, delayMs + 820);
+    if (revealObserver) revealObserver.unobserve(el);
+  }
+
+  function sweepVisibleReveals() {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh * 0.94) {
+        showRevealEl(el);
+      }
+    });
+  }
+
+  function setupScrollReveals() {
+    const staggerGroups = [
+      { sel: '#cms-philosophy-steps > li', dir: 'up', step: 80, mod: 4 },
+      { sel: '#cms-services-grid > div', dir: 'up', step: 85, mod: 3 },
+      { sel: '#cms-values-grid > div', dir: 'up', step: 70, mod: 4 },
+      { sel: '#cms-verticals-grid > div', dir: 'up', step: 60, mod: 5 },
+      { sel: '#cms-assets-grid > div', dir: 'up', step: 75, mod: 4 },
+      { sel: '#cms-benefits-grid > div', dir: 'up', step: 90, mod: 3 },
+      { sel: '#cms-faq-list > details', dir: 'right', step: 75, mod: 6 },
+      { sel: '.cms-custom-section figure', dir: 'up', step: 80, mod: 3 },
+    ];
+
+    staggerGroups.forEach(({ sel, dir, step, mod }) => {
+      document.querySelectorAll(sel).forEach((el, idx) => {
+        if (!el.hasAttribute('data-reveal')) {
+          el.setAttribute('data-reveal', dir);
+        }
+        if (!el.classList.contains('is-visible')) {
+          el.style.setProperty('--reveal-delay', `${(idx % mod) * step}ms`);
+        }
+      });
+    });
+
+    document.querySelectorAll('.cms-custom-section > div > div:first-child').forEach((el) => {
+      if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', 'up');
+    });
+
+    document.documentElement.classList.add('efa-motion-ready');
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 800) * 0.94) {
+              showRevealEl(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+      );
+      window.addEventListener('scroll', sweepVisibleReveals, { passive: true });
+    }
+
+    document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    requestAnimationFrame(sweepVisibleReveals);
+  }
+
   function applyContent(data) {
     if (!data || typeof data !== 'object') return;
     applySimpleBindings(data);
@@ -433,6 +515,7 @@
     renderFaq(data);
     renderBranches(data);
     renderCustomSections(data);
+    setupScrollReveals();
 
     if (typeof window.updateActiveNavFromScroll === 'function') {
       window.updateActiveNavFromScroll();
@@ -440,6 +523,7 @@
   }
 
   async function loadContent() {
+    setupScrollReveals();
     try {
       const localRaw = localStorage.getItem(STORAGE_KEY);
       if (localRaw) {
@@ -466,7 +550,7 @@
     return null;
   }
 
-  window.EFAZONE_CMS = { STORAGE_KEY, loadContent, applyContent };
+  window.EFAZONE_CMS = { STORAGE_KEY, loadContent, applyContent, setupScrollReveals };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadContent);
   } else {

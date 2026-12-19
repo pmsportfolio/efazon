@@ -119,6 +119,36 @@
       text-transform: uppercase;
       color: var(--efa-action);
     }
+
+    /* Scroll Reveal Motion */
+    html {
+      overflow-x: clip;
+    }
+    html.efa-motion-ready [data-reveal]:not(.is-visible) {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      pointer-events: none;
+    }
+    html.efa-motion-ready [data-reveal="left"]:not(.is-visible) {
+      transform: translate3d(-28px, 0, 0);
+    }
+    html.efa-motion-ready [data-reveal="right"]:not(.is-visible) {
+      transform: translate3d(28px, 0, 0);
+    }
+    html.efa-motion-ready [data-reveal].is-revealing {
+      transition:
+        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.efa-motion-ready [data-reveal] {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-white text-efa-ink antialiased overflow-x-clip">
@@ -174,7 +204,7 @@
   <main id="main" class="relative z-10">
     <!-- COMPACT LIGHT BLUE HEADER BANNER -->
     <section class="bg-[#E0F2FE] py-12 text-[#1F2937] sm:py-16">
-      <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+      <div data-reveal="up" class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <p data-cms-text="contactPage.badge" class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0369A1] shadow-sm">
           Contact &amp; Support Desk
         </p>
@@ -192,7 +222,7 @@
       <div class="mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
 
         <!-- Left Side: Customer Inquiry Form -->
-        <div class="lg:col-span-6">
+        <div data-reveal="left" class="lg:col-span-6">
           <div class="efa-soft-card p-6 sm:p-8">
             <p data-cms-text="contactPage.formEyebrow" class="efa-eyebrow">Quick Inquiry Form</p>
             <h2 data-cms-text="contactPage.formHeading" class="mt-2 text-2xl font-extrabold tracking-tight text-efa-ink sm:text-[1.75rem]">
@@ -270,7 +300,7 @@
         </div>
 
         <!-- Right Side: Compact Company Details + Google Map -->
-        <div class="space-y-6 lg:col-span-6">
+        <div data-reveal="right" class="space-y-6 lg:col-span-6">
           <!-- Compact Details Card -->
           <div class="efa-soft-card p-6 text-[13.5px] leading-relaxed text-efa-ink">
             <p class="efa-eyebrow">Company &amp; Branch Details</p>
@@ -340,7 +370,7 @@
 
   <!-- FOOTER -->
   <footer class="border-t border-slate-800 bg-[#1F2937] text-white">
-    <div class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-16">
+    <div data-reveal="up" class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-16">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-2.5">
           <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
