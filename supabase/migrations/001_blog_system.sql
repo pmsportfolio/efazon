@@ -89,12 +89,15 @@ CREATE INDEX IF NOT EXISTS idx_blog_tag_rel_tag ON public.blog_tag_relations (ta
 
 -- UPDATED_AT TRIGGER
 CREATE OR REPLACE FUNCTION public.touch_updated_at()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
 BEGIN
   NEW.updated_at = now();
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$;
 
 DROP TRIGGER IF EXISTS trg_blog_categories_updated ON public.blog_categories;
 CREATE TRIGGER trg_blog_categories_updated
@@ -159,7 +162,7 @@ CREATE POLICY "Public read published blog tag relations"
       SELECT 1 FROM public.blogs b
       WHERE b.id = blog_tag_relations.blog_id
         AND b.deleted_at IS NULL
-        AND (b.status = 'published' OR (b.status = 'scheduled' AND b.published_at <= now()))
+        AND (b.status = 'published' OR (b.status = 'scheduled' AND b.published_at IS NOT NULL AND b.published_at <= now()))
     )
   );
 
@@ -173,7 +176,7 @@ CREATE POLICY "Public read published blog faqs"
       SELECT 1 FROM public.blogs b
       WHERE b.id = blog_faqs.blog_id
         AND b.deleted_at IS NULL
-        AND (b.status = 'published' OR (b.status = 'scheduled' AND b.published_at <= now()))
+        AND (b.status = 'published' OR (b.status = 'scheduled' AND b.published_at IS NOT NULL AND b.published_at <= now()))
     )
   );
 

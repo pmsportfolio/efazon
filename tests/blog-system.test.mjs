@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
@@ -382,4 +383,115 @@ test('5. Dynamic Current-Domain Homepage Linking works across any host/TLD, skip
     headers: { 'x-forwarded-host': 'efazone.in', 'x-forwarded-proto': 'https' },
   });
   assert.equal(manualHomePage.text.includes('data-brand-autolink="true"'), false);
+});
+
+test('6. Missing Vercel/Supabase env vars degrade cleanly with clear setup status, and Supabase PostgREST adapter verifies tables & auth headers', async () => {
+  const unauthStatus = await req('/api/admin/db-status', { auth: false });
+  assert.equal(unauthStatus.status, 401);
+
+  const prevVercel = process.env.VERCEL;
+  const prevUrl = process.env.SUPABASE_URL;
+  const prevKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const prevSecret = process.env.ADMIN_AUTH_SECRET;
+
+  // Simulate Vercel deployment BEFORE env vars are configured
+  process.env.VERCEL = '1';
+  delete process.env.SUPABASE_URL;
+  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  delete process.env.ADMIN_AUTH_SECRET;
+
+  try {
+    const statusRes = await req('/api/admin/db-status');
+    assert.equal(statusRes.status, 200);
+    assert.equal(statusRes.json.configured, false);
+    assert.deepEqual(statusRes.json.envChecks, {
+      SUPABASE_URL: false,
+      SUPABASE_SERVICE_ROLE_KEY: false,
+      ADMIN_AUTH_SECRET: false,
+    });
+    assert.ok(statusRes.json.missingEnvVars.includes('SUPABASE_URL'));
+    assert.ok(statusRes.json.missingEnvVars.includes('SUPABASE_SERVICE_ROLE_KEY'));
+    assert.ok(statusRes.json.missingEnvVars.includes('ADMIN_AUTH_SECRET'));
+
+    const adminBlogsRes = await req('/api/admin/blogs');
+    assert.equal(adminBlogsRes.status, 503);
+    assert.equal(adminBlogsRes.json.code, 'DATABASE_NOT_CONFIGURED');
+
+    // Public blog & sitemap stay healthy (HTTP 200) without crashing
+    const publicBlogRes = await req('/blog', { auth: false });
+    assert.equal(publicBlogRes.status, 200);
+    const publicSitemapRes = await req('/sitemap.xml', { auth: false });
+    assert.equal(publicSitemapRes.status, 200);
+
+    // Mock Supabase HTTP endpoint: first missing tables (PGRST205), then healthy tables + bucket
+    let simulateTablesReady = false;
+    const seenAuthHeaders = [];
+    const sbMock = http.createServer((sreq, sres) => {
+      seenAuthHeaders.push({ apikey: sreq.headers.apikey, auth: sreq.headers.authorization });
+      sres.setHeader('Content-Type', 'application/json');
+      if (sreq.url.startsWith('/storage/v1/bucket/blog-media')) {
+        sres.statusCode = simulateTablesReady ? 200 : 404;
+        return sres.end(JSON.stringify(simulateTablesReady ? { id: 'blog-media', public: true } : { error: 'Not found' }));
+      }
+      if (!simulateTablesReady) {
+        sres.statusCode = 404;
+        return sres.end(JSON.stringify({ code: 'PGRST205', message: "Could not find the table 'public.blogs' in the schema cache" }));
+      }
+      sres.statusCode = 200;
+      return sres.end(JSON.stringify([]));
+    });
+    await new Promise((r) => sbMock.listen(0, '127.0.0.1', r));
+    const sbAddr = sbMock.address();
+
+    try {
+      process.env.SUPABASE_URL = `http://127.0.0.1:${sbAddr.port}`;
+      process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-server-only-service-role-key';
+      process.env.ADMIN_AUTH_SECRET = 'test-server-only-admin-secret';
+
+      // Issue fresh session under test secret
+      const relogin = await req('/api/admin/login', {
+        auth: false,
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'SHEMEER', password: 'CPR99999' }),
+      });
+      const testCookie = relogin.headers.get('set-cookie').split(';')[0];
+
+      // Before SQL migration: migrationsReady = false, public /blog still 200
+      const beforeMig = await fetch(`${baseUrl}/api/admin/db-status`, { headers: { Cookie: testCookie } });
+      const beforeJson = await beforeMig.json();
+      assert.equal(beforeJson.connected, true);
+      assert.equal(beforeJson.migrationsReady, false);
+      assert.ok(beforeJson.missingTables.includes('blogs'));
+
+      const pubDuringMig = await req('/blog', { auth: false });
+      assert.equal(pubDuringMig.status, 200);
+
+      // After SQL migration: connected = true, migrationsReady = true, bucketReady = true
+      simulateTablesReady = true;
+      const afterMig = await fetch(`${baseUrl}/api/admin/db-status`, { headers: { Cookie: testCookie } });
+      const afterJson = await afterMig.json();
+      assert.equal(afterJson.connected, true);
+      assert.equal(afterJson.migrationsReady, true);
+      assert.equal(afterJson.bucketReady, true);
+      assert.deepEqual(afterJson.missingEnvVars, []);
+
+      // Never leaks secret key in API response
+      const rawText = JSON.stringify(afterJson);
+      assert.equal(rawText.includes('test-server-only-service-role-key'), false);
+      assert.equal(rawText.includes('test-server-only-admin-secret'), false);
+      assert.ok(seenAuthHeaders.every((h) => h.apikey === 'test-server-only-service-role-key' && h.auth === 'Bearer test-server-only-service-role-key'));
+    } finally {
+      await new Promise((r) => sbMock.close(r));
+    }
+  } finally {
+    if (prevVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = prevVercel;
+    if (prevUrl === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = prevUrl;
+    if (prevKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevKey;
+    if (prevSecret === undefined) delete process.env.ADMIN_AUTH_SECRET;
+    else process.env.ADMIN_AUTH_SECRET = prevSecret;
+  }
 });

@@ -27,6 +27,7 @@
     notice: null, // { type: 'success'|'error'|'info', text: string }
     confirmDialog: null, // { title, body, confirmLabel, danger, onConfirm }
     dbMissing: false,
+    dbStatus: null,
     loading: false,
   };
 
@@ -158,15 +159,23 @@
       if (state.searchQuery) qs.set('q', state.searchQuery);
       if (state.filterStatus) qs.set('status', state.filterStatus);
       if (state.filterCategory) qs.set('categoryId', state.filterCategory);
-      const data = await apiFetch('/api/admin/blogs?' + qs.toString());
+      const [statusRes, data] = await Promise.all([
+        apiFetch('/api/admin/db-status').catch(() => null),
+        apiFetch('/api/admin/blogs?' + qs.toString()),
+      ]);
+      state.dbStatus = statusRes;
       state.stats = data.stats || state.stats;
       state.blogs = data.items || [];
       state.categories = data.categories || [];
       state.tags = data.tags || [];
-    } catch (err) {
-      if (err.code === 'DATABASE_NOT_CONFIGURED') {
+      if (statusRes && (!statusRes.configured || !statusRes.migrationsReady || !statusRes.connected)) {
         state.dbMissing = true;
       }
+    } catch (err) {
+      if (err.code === 'DATABASE_NOT_CONFIGURED' || err.code === 'MIGRATION_REQUIRED') {
+        state.dbMissing = true;
+      }
+      state.dbStatus = await apiFetch('/api/admin/db-status').catch(() => state.dbStatus);
       setNotice('error', err.message);
     } finally {
       state.loading = false;
@@ -214,15 +223,44 @@
   }
 
   function renderSetupNoticeIfMissing() {
-    if (!state.dbMissing) return '';
+    const st = state.dbStatus;
+    const needsAttention = state.dbMissing || (st && (!st.configured || !st.migrationsReady || !st.connected));
+    if (!needsAttention) return '';
+
+    const checks = (st && st.envChecks) || {
+      SUPABASE_URL: false,
+      SUPABASE_SERVICE_ROLE_KEY: false,
+      ADMIN_AUTH_SECRET: false,
+    };
+    const badge = (label, ok) =>
+      `<span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+        ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+      }">${ok ? '✓' : '✕'} <code>${esc(label)}</code></span>`;
+
+    const missingTables = st && Array.isArray(st.missingTables) ? st.missingTables : [];
+
     return `
-      <div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-xs leading-relaxed text-amber-950">
-        <p class="text-sm font-extrabold">Supabase Database Setup Required on Vercel</p>
-        <p class="mt-1">To enable persistent database operations in production:</p>
-        <ol class="mt-2 list-decimal space-y-1 pl-5">
-          <li>Run <code>supabase/migrations/001_blog_system.sql</code> in your Supabase SQL Editor.</li>
-          <li>Add <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, and <code>ADMIN_AUTH_SECRET</code> to Vercel Project Environment Variables.</li>
-          <li>Redeploy your Vercel project.</li>
+      <div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-xs leading-relaxed text-amber-950 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm font-extrabold">Supabase Database Setup &amp; Verification</p>
+          <button type="button" id="blog-verify-db-btn" class="rounded-xl bg-[#1F2937] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0369A1]">
+            Verify Connection
+          </button>
+        </div>
+        ${st && st.connectionError ? `<p class="rounded-xl bg-white/80 px-3 py-2 font-bold text-red-700">${esc(st.connectionError)}</p>` : ''}
+        <div class="flex flex-wrap gap-2">
+          ${badge('SUPABASE_URL', checks.SUPABASE_URL)}
+          ${badge('SUPABASE_SERVICE_ROLE_KEY', checks.SUPABASE_SERVICE_ROLE_KEY)}
+          ${badge('ADMIN_AUTH_SECRET', checks.ADMIN_AUTH_SECRET)}
+        </div>
+        ${
+          missingTables.length > 0
+            ? `<p>Missing tables in Supabase: <code>${esc(missingTables.join(', '))}</code></p>`
+            : ''
+        }
+        <ol class="list-decimal space-y-1 pl-5">
+          <li>In <strong>Vercel → Project Settings → Environment Variables</strong>, set <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, and <code>ADMIN_AUTH_SECRET</code> (then redeploy).</li>
+          <li>In <strong>Supabase → SQL Editor</strong>, run <code>supabase/migrations/001_blog_system.sql</code>, <code>002_brand_linking_settings.sql</code>, and <code>003_seed_4_draft_blogs.sql</code>.</li>
         </ol>
       </div>`;
   }
@@ -945,6 +983,14 @@
   function bindEvents(root, helpers) {
     document.getElementById('blog-dismiss-notice')?.addEventListener('click', () => {
       state.notice = null;
+      renderView(root, helpers);
+    });
+
+    document.getElementById('blog-verify-db-btn')?.addEventListener('click', async () => {
+      await refreshDashboardData();
+      if (state.dbStatus && state.dbStatus.connected && state.dbStatus.migrationsReady) {
+        setNotice('success', 'Supabase database connection and tables verified cleanly.');
+      }
       renderView(root, helpers);
     });
 

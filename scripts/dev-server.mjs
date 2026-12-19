@@ -14,6 +14,7 @@ import adminCategoriesHandler from '../api/admin/categories.js';
 import adminTagsHandler from '../api/admin/tags.js';
 import adminUploadHandler from '../api/admin/upload.js';
 import adminBlogSettingsHandler from '../api/admin/blog-settings.js';
+import adminDbStatusHandler from '../api/admin/db-status.js';
 
 loadLocalEnvOnce();
 
@@ -58,6 +59,7 @@ export function createAppServer() {
       if (pathname === '/api/admin/tags') return await adminTagsHandler(req, res);
       if (pathname === '/api/admin/upload') return await adminUploadHandler(req, res);
       if (pathname === '/api/admin/blog-settings') return await adminBlogSettingsHandler(req, res);
+      if (pathname === '/api/admin/db-status') return await adminDbStatusHandler(req, res);
 
       // Static & cleanUrls handling matching vercel.json
       let targetPath = pathname === '/' ? '/index.html' : pathname;
