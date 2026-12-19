@@ -158,6 +158,7 @@
           <button type="button" data-tab="founderBenefits" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">5. Founder &amp; Benefits</button>
           <button type="button" data-tab="faqLocationFooter" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">6. FAQ, Location &amp; Footer</button>
           <button type="button" data-tab="customSections" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#0369A1] hover:bg-[#E0F2FE]">+ Custom Sections &amp; Photos</button>
+          <button type="button" data-tab="blogManager" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#009845] hover:bg-[#E0F2FE]">7. Blog Manager</button>
         </nav>
 
         <div class="mt-4 hidden rounded-2xl border border-sky-200 bg-[#E0F2FE]/70 p-4 text-[12.5px] leading-relaxed text-[#1F2937] lg:block">
@@ -320,6 +321,28 @@
           if (localRaw) {
             const parsed = JSON.parse(localRaw);
             if (parsed && typeof parsed === 'object') {
+              try {
+                if (localStorage.getItem('efazone_cms_rev') !== '2026-12-19-gcc-caps') {
+                  if (parsed.hero) {
+                    let changed = false;
+                    if (typeof parsed.hero.h1Prefix === 'string' && parsed.hero.h1Prefix.trim().toLowerCase() === 'the best') {
+                      parsed.hero.h1Prefix = 'THE BEST ';
+                      changed = true;
+                    }
+                    if (typeof parsed.hero.h1Highlight === 'string' && parsed.hero.h1Highlight.trim().toLowerCase() === 'multi-sector company') {
+                      parsed.hero.h1Highlight = 'MULTI-SECTOR COMPANY';
+                      changed = true;
+                    }
+                    const sfx = typeof parsed.hero.h1Suffix === 'string' ? parsed.hero.h1Suffix.trim().toLowerCase() : '';
+                    if (sfx === 'in tirur, malappuram' || sfx === 'in india and gcc') {
+                      parsed.hero.h1Suffix = ' IN INDIA AND GCC';
+                      changed = true;
+                    }
+                    if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+                  }
+                  localStorage.setItem('efazone_cms_rev', '2026-12-19-gcc-caps');
+                }
+              } catch (_) {}
               siteData = parsed;
               return;
             }
@@ -1108,6 +1131,12 @@
             setStatus('Photo removed — click Save Changes', false);
             renderCurrentTab();
           }));
+        } else if (activeTab === 'blogManager') {
+          if (window.EFAZONE_BLOG_ADMIN) {
+            window.EFAZONE_BLOG_ADMIN.render(root, { processImageFile, setStatus, esc });
+          } else {
+            root.innerHTML = '<div class="rounded-2xl border border-slate-200 bg-white p-6 text-sm font-bold text-red-700">Blog Manager script failed to load.</div>';
+          }
         }
       }
 
@@ -1135,15 +1164,43 @@
         const user = document.getElementById('login-user').value.trim();
         const pass = document.getElementById('login-pass').value;
         const err = document.getElementById('login-error');
-        const auth = await getAuthRecord();
-        const enteredHash = await sha256(pass);
 
-        if (user === auth.username && enteredHash === auth.passHash) {
-          err.classList.add('hidden');
-          sessionStorage.setItem(SESSION_KEY, user);
-          await enterDashboard(user);
-        } else {
-          err.classList.remove('hidden');
+        let handledByApi = false;
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass }),
+          });
+          if (res.status === 200) {
+            const data = await res.json();
+            handledByApi = true;
+            err.classList.add('hidden');
+            sessionStorage.setItem(SESSION_KEY, data.username || user);
+            if (data.token) sessionStorage.setItem('efazone_admin_token_v1', data.token);
+            await enterDashboard(data.username || user);
+            return;
+          }
+          if (res.status === 401) {
+            handledByApi = true;
+            err.classList.remove('hidden');
+            return;
+          }
+        } catch (_) {
+          // Network/API unavailable: allow local static fallback below
+        }
+
+        if (!handledByApi) {
+          const auth = await getAuthRecord();
+          const enteredHash = await sha256(pass);
+          if (user === auth.username && enteredHash === auth.passHash) {
+            err.classList.add('hidden');
+            sessionStorage.setItem(SESSION_KEY, user);
+            await enterDashboard(user);
+          } else {
+            err.classList.remove('hidden');
+          }
         }
       });
 
@@ -1179,8 +1236,12 @@
         profileModal.classList.remove('flex');
       });
 
-      document.getElementById('logout-btn').addEventListener('click', () => {
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        try {
+          await fetch('/api/admin/login', { method: 'DELETE', credentials: 'same-origin' });
+        } catch (_) {}
         sessionStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem('efazone_admin_token_v1');
         location.reload();
       });
 
@@ -1289,6 +1350,22 @@
       // Restore active session on refresh
       (async function init() {
         await getAuthRecord();
+        try {
+          const res = await fetch('/api/admin/login', { credentials: 'same-origin' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.authenticated && data.username) {
+              sessionStorage.setItem(SESSION_KEY, data.username);
+              await enterDashboard(data.username);
+              return;
+            }
+          } else if (res.status === 401) {
+            sessionStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem('efazone_admin_token_v1');
+            return;
+          }
+        } catch (_) {}
+
         const activeUser = sessionStorage.getItem(SESSION_KEY);
         if (activeUser) {
           await enterDashboard(activeUser);
@@ -1296,5 +1373,6 @@
       })();
     })();
   </script>
+  <script src="assets/admin-blog.js"></script>
 </body>
 </html>

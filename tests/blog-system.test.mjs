@@ -1,0 +1,385 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'efazone-blog-test-'));
+process.env.LOCAL_DEV_DIR = tempDir;
+delete process.env.SUPABASE_URL;
+delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+delete process.env.VERCEL;
+
+const { createAppServer } = await import('../scripts/dev-server.mjs');
+const { closeLocalSqliteDbs } = await import('../lib/sqlite-adapter.js');
+
+let server;
+let baseUrl;
+let adminCookie = '';
+
+async function req(urlPath, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (options.auth !== false && adminCookie) {
+    headers.Cookie = adminCookie;
+  }
+  const res = await fetch(`${baseUrl}${urlPath}`, { ...options, headers });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = JSON.parse(text);
+  } catch (_) {}
+  return { status: res.status, headers: res.headers, text, json };
+}
+
+before(async () => {
+  server = createAppServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  baseUrl = `http://127.0.0.1:${addr.port}`;
+});
+
+after(async () => {
+  closeLocalSqliteDbs();
+  if (server) await new Promise((resolve) => server.close(resolve));
+  fs.rmSync(tempDir, { recursive: true, force: true });
+});
+
+test('1. Existing homepage & contact keep Blog ONLY in footer (not main nav)', async () => {
+  for (const pagePath of ['/index.html', '/contact.html']) {
+    const res = await req(pagePath, { auth: false });
+    assert.equal(res.status, 200);
+    const navMatch = res.text.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/);
+    assert.ok(navMatch, `${pagePath} should have Primary nav`);
+    assert.equal(/blog/i.test(navMatch[0]), false, `${pagePath} main nav must NOT contain Blog`);
+
+    const footerMatch = res.text.match(/<footer[\s\S]*?<\/footer>/);
+    assert.ok(footerMatch, `${pagePath} should have Footer`);
+    assert.ok(footerMatch[0].includes('href="/blog"'), `${pagePath} footer must link to /blog`);
+  }
+});
+
+test('2. Admin endpoints reject unauthenticated access and authenticate valid admin login', async () => {
+  const unauth = await req('/api/admin/blogs', { auth: false });
+  assert.equal(unauth.status, 401);
+
+  const badLogin = await req('/api/admin/login', {
+    auth: false,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'SHEMEER', password: 'WRONG' }),
+  });
+  assert.equal(badLogin.status, 401);
+
+  const okLogin = await req('/api/admin/login', {
+    auth: false,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'SHEMEER', password: 'CPR99999' }),
+  });
+  assert.equal(okLogin.status, 200);
+  assert.equal(okLogin.json.authenticated, true);
+  const setCookie = okLogin.headers.get('set-cookie') || '';
+  assert.ok(setCookie.includes('efazon_admin_session='));
+  assert.ok(/HttpOnly/i.test(setCookie));
+  adminCookie = setCookie.split(';')[0];
+});
+
+test('3. Category CRUD + delete safeguard + Image upload validation', async () => {
+  const catRes = await req('/api/admin/categories', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Rural Economy', description: 'Local trade and rural markets' }),
+  });
+  assert.equal(catRes.status, 201);
+  const cat = catRes.json.category;
+  assert.equal(cat.slug, 'rural-economy');
+
+  const emptyCatRes = await req('/api/admin/categories', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Temporary Category' }),
+  });
+  assert.equal(emptyCatRes.status, 201);
+  const delEmpty = await req(`/api/admin/categories?id=${emptyCatRes.json.category.id}`, { method: 'DELETE' });
+  assert.equal(delEmpty.status, 200);
+
+  // Invalid upload rejected
+  const badUpload = await req('/api/admin/upload', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ dataUrl: 'data:text/html;base64,PHNjcmlwdD4=', filename: 'bad.html' }),
+  });
+  assert.equal(badUpload.status, 400);
+
+  // Valid 1x1 PNG upload succeeds and serves
+  const png1x1 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  const okUpload = await req('/api/admin/upload', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ dataUrl: png1x1, filename: 'featured-banner.png' }),
+  });
+  assert.equal(okUpload.status, 201);
+  assert.ok(okUpload.json.url.startsWith('/api/media?file='));
+
+  const imgFetch = await req(okUpload.json.url, { auth: false });
+  assert.equal(imgFetch.status, 200);
+});
+
+test('4. Full blog lifecycle: Draft privacy -> Preview -> XSS sanitization -> Publish -> SEO/Schema -> Sitemap -> Duplicate -> Soft Delete & Restore', async () => {
+  const catsRes = await req('/api/admin/categories');
+  const category = catsRes.json.categories.find((c) => c.slug === 'rural-economy');
+
+  // Create Draft with XSS payloads & inner H1 & Table & FAQs & Key Takeaways
+  const createDraft = await req('/api/admin/blogs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: 'How Local Markets Empower Kerala Families',
+      excerpt: 'Strengthening neighborhood commerce across Tirur and Malappuram.',
+      category_id: category.id,
+      status: 'draft',
+      is_featured: true,
+      featured_image_alt: 'EFAZONE local market collaboration',
+      author_name: 'Shemeer',
+      author_designation: 'Founder, EFAZONE India Pvt Ltd',
+      tags: ['Local Trade', 'Malappuram'],
+      key_takeaways: ['Local circulation keeps wealth within towns', 'Small businesses thrive together'],
+      faqs: [
+        { question: 'How does EFAZONE support rural traders?', answer: 'Through local sourcing and free home delivery.' },
+      ],
+      seo_title: 'Local Markets Empowering Kerala Families | EFAZONE',
+      meta_description: 'Discover how local trade builds sustainable rural economies in Kerala.',
+      focus_keyword: 'local markets kerala',
+      content_html:
+        '<h1>Inner Heading</h1>' +
+        '<h2>Community Circulation</h2>' +
+        '<p>Supporting <a href="javascript:alert(1)">bad</a> and <a href="https://efazon-e.vercel.app" target="_blank">good</a> shops.</p>' +
+        '<script>window.__xss=1</script><img src="https://example.com/a.webp" onerror="alert(9)" alt="Market" />' +
+        '<table><thead><tr><th>Sector</th><th>Focus</th></tr></thead><tbody><tr><td>Retail</td><td>Groceries</td></tr></tbody></table>',
+    }),
+  });
+  assert.equal(createDraft.status, 201);
+  const draft = createDraft.json.blog;
+  assert.equal(draft.slug, 'how-local-markets-empower-kerala-families');
+
+  // Draft must NOT appear publicly or in sitemap
+  const listBefore = await req('/blog', { auth: false });
+  assert.equal(listBefore.status, 200);
+  assert.equal(listBefore.text.includes(draft.title), false);
+
+  const draftDirect = await req(`/blog/${draft.slug}`, { auth: false });
+  assert.equal(draftDirect.status, 404);
+  assert.ok(draftDirect.text.includes('noindex,nofollow'));
+
+  const sitemapDraft = await req('/sitemap.xml', { auth: false });
+  assert.equal(sitemapDraft.text.includes(draft.slug), false);
+
+  // Admin preview token works on draft
+  const previewRes = await req(createDraft.json.previewUrl, { auth: false });
+  assert.equal(previewRes.status, 200);
+  assert.ok(previewRes.text.includes('ADMIN PREVIEW MODE'));
+
+  // Future scheduled post also stays hidden (404 publicly)
+  const futureDate = new Date(Date.now() + 86400000).toISOString();
+  const schedRes = await req('/api/admin/blogs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: 'Upcoming Future Venture Post',
+      status: 'scheduled',
+      published_at: futureDate,
+      content_html: '<p>Future launch notes.</p>',
+    }),
+  });
+  assert.equal(schedRes.status, 201);
+  const futureDirect = await req(`/blog/${schedRes.json.blog.slug}`, { auth: false });
+  assert.equal(futureDirect.status, 404);
+
+  // Publish first article
+  const pubRes = await req(`/api/admin/blogs?id=${draft.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status: 'published' }),
+  });
+  assert.equal(pubRes.status, 200);
+
+  // Blog listing shows article, category filter, search, and NO blog link in main nav
+  const pubList = await req('/blog', { auth: false });
+  assert.equal(pubList.status, 200);
+  assert.ok(pubList.text.includes(draft.title));
+  const navPart = pubList.text.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)[0];
+  assert.equal(/\/blog/i.test(navPart), false);
+
+  // Individual article page checks
+  const articleRes = await req(`/blog/${draft.slug}`, { auth: false });
+  assert.equal(articleRes.status, 200);
+  const html = articleRes.text;
+
+  // Strictly single <h1> on article page
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
+  assert.equal(h1Count, 1, 'Article page must render strictly a single H1');
+
+  // XSS stripped & sanitized
+  assert.equal(html.includes('<script>window.__xss'), false);
+  assert.equal(html.includes('onerror='), false);
+  assert.equal(html.includes('javascript:alert'), false);
+
+  // Semantic structures & SEO / Schemas
+  assert.ok(html.includes('id="community-circulation"'), 'TOC heading ID injected');
+  assert.ok(html.includes('<table><thead><tr><th>Sector</th>'), 'Table preserved');
+  assert.ok(html.includes('Key Takeaways &amp; Quick Summary'));
+  assert.ok(html.includes('Frequently Asked Questions'));
+  assert.ok(html.includes('<title>Local Markets Empowering Kerala Families | EFAZONE</title>'));
+  assert.ok(html.includes('property="og:type" content="article"'));
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+  assert.ok(html.includes('"@type": "BlogPosting"'));
+  assert.ok(html.includes('"@type": "BreadcrumbList"'));
+  assert.ok(html.includes('"@type": "FAQPage"'));
+
+  // Sitemap includes published indexable URL & robots.txt valid
+  const sitemapPub = await req('/sitemap.xml', { auth: false });
+  assert.equal(sitemapPub.status, 200);
+  assert.ok(sitemapPub.text.includes(`/blog/${draft.slug}`));
+
+  const robotsRes = await req('/robots.txt', { auth: false });
+  assert.equal(robotsRes.status, 200);
+  assert.ok(robotsRes.text.includes('Sitemap:'));
+  assert.ok(robotsRes.text.includes('Disallow: /admin'));
+
+  // Noindex excludes article from sitemap.xml
+  await req(`/api/admin/blogs?id=${draft.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ no_index: true }),
+  });
+  const sitemapNoIndex = await req('/sitemap.xml', { auth: false });
+  assert.equal(sitemapNoIndex.text.includes(`/blog/${draft.slug}`), false);
+
+  // Restore indexability & test Duplicate
+  await req(`/api/admin/blogs?id=${draft.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ no_index: false }),
+  });
+  const dupRes = await req('/api/admin/blogs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'duplicate', id: draft.id }),
+  });
+  assert.equal(dupRes.status, 201);
+  assert.equal(dupRes.json.blog.status, 'draft');
+
+  // Soft Delete -> public 404 + removed from sitemap
+  const catBlocked = await req(`/api/admin/categories?id=${category.id}`, { method: 'DELETE' });
+  assert.equal(catBlocked.status, 409, 'Category with assigned blog must block delete');
+
+  const delRes = await req(`/api/admin/blogs?id=${draft.id}`, { method: 'DELETE' });
+  assert.equal(delRes.status, 200);
+  const afterDel = await req(`/blog/${draft.slug}`, { auth: false });
+  assert.equal(afterDel.status, 404);
+  const sitemapDel = await req('/sitemap.xml', { auth: false });
+  assert.equal(sitemapDel.text.includes(`/blog/${draft.slug}`), false);
+
+  // Restore -> public 200 again
+  const restRes = await req(`/api/admin/blogs?id=${draft.id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'restore' }),
+  });
+  assert.equal(restRes.status, 200);
+  const afterRestore = await req(`/blog/${draft.slug}`, { auth: false });
+  assert.equal(afterRestore.status, 200);
+});
+
+test('5. Dynamic Current-Domain Homepage Linking works across any host/TLD, skips nested/heading/duplicate links, and respects Admin toggle & keywords', async () => {
+  const unauthSettings = await req('/api/admin/blog-settings', { auth: false });
+  assert.equal(unauthSettings.status, 401);
+
+  const created = await req('/api/admin/blogs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: 'Dynamic Brand Domain Linking Test',
+      status: 'published',
+      content_html:
+        '<h2>About EFAZONE Services</h2>' +
+        '<p><img src="https://example.com/p.webp" alt="EFAZONE official" /> Contact <a href="/contact">EFAZONE Desk</a> anytime.</p>' +
+        '<p>Today EFAZONE India Pvt Ltd connects communities while EFAZONE expands into new areas.</p>',
+    }),
+  });
+  assert.equal(created.status, 201);
+  const post = created.json.blog;
+
+  // Stored DB content must remain completely untouched
+  assert.equal(post.content_html.includes('data-brand-autolink'), false);
+
+  // Test across multiple arbitrary domains & TLDs via X-Forwarded-Host / X-Forwarded-Proto
+  for (const host of ['efazon-e.vercel.app', 'efazone.com', 'efazone.in', 'future-brand.ae', 'enterprise.co.uk']) {
+    const res = await req(`/blog/${post.slug}`, {
+      auth: false,
+      headers: {
+        'x-forwarded-host': host,
+        'x-forwarded-proto': 'https',
+      },
+    });
+    assert.equal(res.status, 200);
+    const expectedHref = `href="https://${host}/"`;
+    assert.ok(res.text.includes(`${expectedHref} data-brand-autolink="true">EFAZONE India Pvt Ltd</a>`), `Must link first body occurrence to ${expectedHref}`);
+
+    // Strictly one autolink (no duplicate links, headings & existing <a> skipped cleanly)
+    const matches = res.text.match(/data-brand-autolink="true"/g) || [];
+    assert.equal(matches.length, 1, `Should inject strictly 1 brand autolink for ${host}`);
+    assert.ok(res.text.includes('<a href="/contact">EFAZONE Desk</a>'), 'Existing anchor must remain non-nested');
+  }
+
+  // Disabling feature hides auto-links on next render
+  const disableRes = await req('/api/admin/blog-settings', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled: false, keywords: ['EFAZONE India Pvt Ltd', 'EFAZONE'] }),
+  });
+  assert.equal(disableRes.status, 200);
+
+  const disabledPage = await req(`/blog/${post.slug}`, {
+    auth: false,
+    headers: { 'x-forwarded-host': 'customdomain.xyz', 'x-forwarded-proto': 'https' },
+  });
+  assert.equal(disabledPage.text.includes('data-brand-autolink="true"'), false);
+
+  // Re-enable with a custom keyword "EFAZONE Care"
+  await req('/api/admin/blog-settings', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled: true, keywords: ['EFAZONE Care'] }),
+  });
+  const customPost = await req('/api/admin/blogs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: 'Custom Brand Keyword Test',
+      status: 'published',
+      content_html: '<p>Discover EFAZONE Care across every town.</p>',
+    }),
+  });
+  const customPage = await req(`/blog/${customPost.json.blog.slug}`, {
+    auth: false,
+    headers: { 'x-forwarded-host': 'efazone.net', 'x-forwarded-proto': 'https' },
+  });
+  assert.ok(customPage.text.includes('href="https://efazone.net/" data-brand-autolink="true">EFAZONE Care</a>'));
+
+  // Explicit homepage link already present -> must NOT add duplicate homepage link
+  const manualHomePost = await req('/api/admin/blogs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: 'Already Linked Homepage Post',
+      status: 'published',
+      content_html: '<p>Visit <a href="/">EFAZONE Home</a> or learn about EFAZONE Care.</p>',
+    }),
+  });
+  const manualHomePage = await req(`/blog/${manualHomePost.json.blog.slug}`, {
+    auth: false,
+    headers: { 'x-forwarded-host': 'efazone.in', 'x-forwarded-proto': 'https' },
+  });
+  assert.equal(manualHomePage.text.includes('data-brand-autolink="true"'), false);
+});

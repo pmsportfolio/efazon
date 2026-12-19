@@ -1,5 +1,33 @@
 (function () {
   const STORAGE_KEY = 'efazone_cms_content_v1';
+  const REV_KEY = 'efazone_cms_rev';
+  const CURRENT_REV = '2026-12-19-gcc-caps';
+
+  function migrateCachedData(parsed) {
+    try {
+      if (localStorage.getItem(REV_KEY) !== CURRENT_REV) {
+        if (parsed && parsed.hero) {
+          let changed = false;
+          if (typeof parsed.hero.h1Prefix === 'string' && parsed.hero.h1Prefix.trim().toLowerCase() === 'the best') {
+            parsed.hero.h1Prefix = 'THE BEST ';
+            changed = true;
+          }
+          if (typeof parsed.hero.h1Highlight === 'string' && parsed.hero.h1Highlight.trim().toLowerCase() === 'multi-sector company') {
+            parsed.hero.h1Highlight = 'MULTI-SECTOR COMPANY';
+            changed = true;
+          }
+          const sfx = typeof parsed.hero.h1Suffix === 'string' ? parsed.hero.h1Suffix.trim().toLowerCase() : '';
+          if (sfx === 'in tirur, malappuram' || sfx === 'in india and gcc') {
+            parsed.hero.h1Suffix = ' IN INDIA AND GCC';
+            changed = true;
+          }
+          if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        }
+        localStorage.setItem(REV_KEY, CURRENT_REV);
+      }
+    } catch (_) {}
+    return parsed;
+  }
 
   function esc(str) {
     return String(str ?? '')
@@ -529,6 +557,7 @@
       if (localRaw) {
         const parsed = JSON.parse(localRaw);
         if (parsed && typeof parsed === 'object') {
+          migrateCachedData(parsed);
           applyContent(parsed);
           return parsed;
         }
