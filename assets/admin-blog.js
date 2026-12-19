@@ -259,8 +259,8 @@
             : ''
         }
         <ol class="list-decimal space-y-1 pl-5">
-          <li>In <strong>Vercel → Project Settings → Environment Variables</strong>, set <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, and <code>ADMIN_AUTH_SECRET</code> (then redeploy).</li>
-          <li>In <strong>Supabase → SQL Editor</strong>, run <code>supabase/migrations/001_blog_system.sql</code>, <code>002_brand_linking_settings.sql</code>, and <code>003_seed_4_draft_blogs.sql</code>.</li>
+          <li>In <strong>Vercel → This Project's Settings → Environment Variables</strong>, set <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, and <code>ADMIN_AUTH_SECRET</code> (then <strong>Redeploy</strong>).</li>
+          <li>In <strong>Supabase → SQL Editor</strong>, run <code>supabase/migrations/001_blog_system.sql</code>, <code>002_brand_linking_settings.sql</code>, and <code>004_site_cms_content.sql</code>. (The 4 published articles auto-sync into Admin immediately once connected; they are already live publicly on <a href="/blog" target="_blank" class="font-bold underline">/blog</a>.)</li>
         </ol>
       </div>`;
   }

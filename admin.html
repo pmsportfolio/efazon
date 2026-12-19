@@ -312,10 +312,60 @@
         });
       }
 
+      function getAdminHeaders(extra = {}) {
+        const headers = { ...extra };
+        const token = sessionStorage.getItem('efazone_admin_token_v1');
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+        return headers;
+      }
+
+      async function uploadCmsImage(file, preservePng) {
+        const dataUrl = await processImageFile(file, preservePng);
+        try {
+          const res = await fetch('/api/admin/upload', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              dataUrl,
+              filename: (file && file.name) || 'cms-image',
+              folder: 'cms',
+            }),
+          });
+          if (res.ok) {
+            const out = await res.json();
+            if (out && out.url) return out.url;
+          }
+        } catch (_) {
+          // Offline/static fallback keeps optimized dataUrl
+        }
+        return dataUrl;
+      }
+
       let siteData = null;
       let activeTab = 'brand';
 
       async function loadSiteData() {
+        try {
+          const res = await fetch('/api/admin/site-content?t=' + Date.now(), {
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: getAdminHeaders(),
+          });
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload && payload.exists && payload.content && typeof payload.content === 'object') {
+              siteData = payload.content;
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+              } catch (_) {}
+              return;
+            }
+          }
+        } catch (_) {
+          // Fall back cleanly to localStorage or static JSON when offline
+        }
+
         try {
           const localRaw = localStorage.getItem(STORAGE_KEY);
           if (localRaw) {
@@ -359,13 +409,49 @@
         el.className = ok ? 'block text-[11px] font-bold text-[#009845]' : 'block text-[11px] font-bold text-amber-700';
       }
 
-      function saveToLocal() {
+      async function saveAllChanges() {
+        let savedLocal = false;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
-          setStatus('Saved locally at ' + new Date().toLocaleTimeString(), true);
+          savedLocal = true;
         } catch (err) {
+          setStatus('Local cache full; saving to database…', false);
+        }
+
+        try {
+          const res = await fetch('/api/admin/site-content', {
+            method: 'PUT',
+            credentials: 'same-origin',
+            headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(siteData),
+          });
+          if (res.ok) {
+            const payload = await res.json().catch(() => null);
+            if (payload && payload.content) {
+              siteData = payload.content;
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+              } catch (_) {}
+            }
+            setStatus('Saved to Supabase & Admin at ' + new Date().toLocaleTimeString(), true);
+            return true;
+          }
+          if (res.status === 401) {
+            setStatus('Saved locally (Sign in again to sync to database)', false);
+            return false;
+          }
+          const errPayload = await res.json().catch(() => ({}));
+          const errMsg = errPayload && errPayload.error ? errPayload.error : 'Database save failed';
+          setStatus(savedLocal ? `Saved locally (${errMsg})` : errMsg, false);
+          return false;
+        } catch (_) {
+          if (savedLocal) {
+            setStatus('Saved locally at ' + new Date().toLocaleTimeString(), true);
+            return true;
+          }
           alert('Storage limit reached. Try smaller or fewer embedded images, or download JSON.');
           setStatus('Save error (storage full)', false);
+          return false;
         }
       }
 
@@ -518,10 +604,11 @@
           document.getElementById('upload-brand-logo')?.addEventListener('change', async (e) => {
             const f = e.target.files && e.target.files[0];
             if (!f) return;
-            const url = await processImageFile(f, true);
+            setStatus('Uploading logo…', false);
+            const url = await uploadCmsImage(f, true);
             siteData.brand.logo = url;
             document.getElementById('preview-brand-logo').src = url;
-            setStatus('Logo updated — click Save Changes', false);
+            await saveAllChanges();
           });
         } else if (activeTab === 'hero') {
           root.innerHTML = `
@@ -864,10 +951,11 @@
           document.getElementById('upload-founder-photo')?.addEventListener('change', async (e) => {
             const f = e.target.files && e.target.files[0];
             if (!f) return;
-            const url = await processImageFile(f, false);
+            setStatus('Uploading founder photo…', false);
+            const url = await uploadCmsImage(f, false);
             siteData.founder.photo = url;
             document.getElementById('preview-founder-photo').src = url;
-            setStatus('Founder photo updated — click Save Changes', false);
+            await saveAllChanges();
           });
           document.getElementById('add-benefit-btn')?.addEventListener('click', () => {
             siteData.benefits.items.push({ num: `0${siteData.benefits.items.length + 1}`, title: 'New Benefit', desc: 'Benefit details.' });
@@ -999,11 +1087,16 @@
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 class="text-lg font-extrabold text-[#1F2937]">Custom Sections &amp; Photo Manager</h2>
-                  <p class="text-xs text-[#4B5563]">Add brand-new sections with text, buttons, and uploaded photos anywhere on the Home page.</p>
+                  <p class="text-xs text-[#4B5563]">Add brand-new sections with text, buttons, and uploaded photos anywhere on the Home page. Saved directly to Admin &amp; Supabase.</p>
                 </div>
-                <button type="button" id="add-custom-sec-btn" class="rounded-xl bg-[#1F2937] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#374151]">
-                  + Add New Section
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="add-custom-sec-btn" class="rounded-xl bg-[#1F2937] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#374151]">
+                    + Add New Section
+                  </button>
+                  <button type="button" id="save-custom-sec-db-btn" class="rounded-xl bg-[#009845] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#007D38]">
+                    Save &amp; Sync to Database
+                  </button>
+                </div>
               </div>
 
               <div class="mt-6 space-y-5">
@@ -1078,7 +1171,7 @@
             </div>`;
           bindStandardInputs(root);
 
-          document.getElementById('add-custom-sec-btn')?.addEventListener('click', () => {
+          document.getElementById('add-custom-sec-btn')?.addEventListener('click', async () => {
             siteData.customSections.push({
               id: 'sec-' + Date.now(),
               placement: 'after-founder',
@@ -1090,14 +1183,19 @@
               ctaUrl: '',
               images: [],
             });
-            setStatus('Added new section — click Save Changes', false);
             renderCurrentTab();
+            await saveAllChanges();
           });
 
-          root.querySelectorAll('[data-cs-del]').forEach((el) => el.addEventListener('click', () => {
+          document.getElementById('save-custom-sec-db-btn')?.addEventListener('click', async () => {
+            setStatus('Saving sections to Supabase & Admin…', false);
+            await saveAllChanges();
+          });
+
+          root.querySelectorAll('[data-cs-del]').forEach((el) => el.addEventListener('click', async () => {
             siteData.customSections.splice(+el.dataset.csDel, 1);
-            setStatus('Removed section — click Save Changes', false);
             renderCurrentTab();
+            await saveAllChanges();
           }));
 
           root.querySelectorAll('.cs-select').forEach((el) => el.addEventListener('change', () => {
@@ -1111,12 +1209,13 @@
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
             if (!Array.isArray(siteData.customSections[idx].images)) siteData.customSections[idx].images = [];
+            setStatus('Uploading photo(s)…', false);
             for (const f of files) {
-              const url = await processImageFile(f, false);
+              const url = await uploadCmsImage(f, false);
               siteData.customSections[idx].images.push({ url, caption: '' });
             }
-            setStatus('Photo(s) added — click Save Changes', false);
             renderCurrentTab();
+            await saveAllChanges();
           }));
 
           root.querySelectorAll('[data-cs-cap]').forEach((el) => el.addEventListener('input', () => {
@@ -1125,11 +1224,11 @@
             setStatus('Unsaved edits…', false);
           }));
 
-          root.querySelectorAll('[data-cs-im-del]').forEach((el) => el.addEventListener('click', () => {
+          root.querySelectorAll('[data-cs-im-del]').forEach((el) => el.addEventListener('click', async () => {
             const [idx, imIdx] = el.dataset.csImDel.split(':');
             siteData.customSections[+idx].images.splice(+imIdx, 1);
-            setStatus('Photo removed — click Save Changes', false);
             renderCurrentTab();
+            await saveAllChanges();
           }));
         } else if (activeTab === 'blogManager') {
           if (window.EFAZONE_BLOG_ADMIN) {
@@ -1213,7 +1312,9 @@
       });
 
       // Save Changes
-      document.getElementById('save-all-btn').addEventListener('click', saveToLocal);
+      document.getElementById('save-all-btn').addEventListener('click', () => {
+        saveAllChanges();
+      });
 
       // Profile / Account Modal
       const profileModal = document.getElementById('profile-modal');

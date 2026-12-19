@@ -123,9 +123,9 @@ SELECT
   (SELECT id FROM public.blog_categories WHERE slug = 'local-economy-ventures' LIMIT 1),
   'EFAZONE Editorial Team',
   'Local Economy & Enterprise Desk, EFAZONE India Pvt Ltd',
-  'draft',
+  'published',
   true,
-  NULL,
+  '2026-12-19T12:00:00.000Z'::timestamptz,
   '["Multi-sector businesses operate across complementary industries rather than relying on a single revenue stream.","Connecting everyday household services with local retail and logistics helps money circulate within rural towns.","Shared infrastructure lowers barriers for women entrepreneurs, small shop owners, and youth seeking work.","EFAZONE India Pvt Ltd connects daily household services with 10 business verticals across Kerala and the UAE."]'::jsonb,
   'Multi-Sector Businesses & Local Economy Growth | EFAZONE',
   'Learn how multi-sector businesses drive local economic development, rural employment, and community prosperity in Kerala and connected markets.',
@@ -139,7 +139,7 @@ SELECT
   '/assets/blog/blog-01-multi-sector-local-economies.jpg',
   'BlogPosting',
   false
-ON CONFLICT (slug) DO NOTHING;
+ON CONFLICT (slug) DO UPDATE SET status = 'published', published_at = COALESCE(public.blogs.published_at, EXCLUDED.published_at);
 
 INSERT INTO public.blog_tags (name, slug) VALUES ('Multi-Sector Businesses', 'multi-sector-businesses') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.blog_tag_relations (blog_id, tag_id)
@@ -286,9 +286,9 @@ SELECT
   (SELECT id FROM public.blog_categories WHERE slug = 'kerala-business-growth' LIMIT 1),
   'EFAZONE Editorial Team',
   'Kerala Commerce & SME Insights, EFAZONE India Pvt Ltd',
-  'draft',
+  'published',
   true,
-  NULL,
+  '2026-12-19T11:00:00.000Z'::timestamptz,
   '["Local businesses in Kerala range from neighborhood groceries and bakeries to repair shops, fleet operators, and home-based ventures.","Rising customer expectations for home delivery and instant digital payments are reshaping traditional high-street retail.","Joining a collaborative ecosystem allows small merchants to adopt technology and logistics without unsustainable solo costs.","Supporting neighborhood shops preserves youth employment, household convenience, and regional commercial vitality."]'::jsonb,
   'Future of Local Businesses in Kerala | Growth & Digital',
   'See how local businesses in Kerala are adapting with digital tools, home delivery, and community support to drive sustainable small business growth.',
@@ -302,7 +302,7 @@ SELECT
   '/assets/blog/blog-02-local-businesses-kerala.jpg',
   'BlogPosting',
   false
-ON CONFLICT (slug) DO NOTHING;
+ON CONFLICT (slug) DO UPDATE SET status = 'published', published_at = COALESCE(public.blogs.published_at, EXCLUDED.published_at);
 
 INSERT INTO public.blog_tags (name, slug) VALUES ('Local Businesses in Kerala', 'local-businesses-in-kerala') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.blog_tag_relations (blog_id, tag_id)
@@ -451,9 +451,9 @@ SELECT
   (SELECT id FROM public.blog_categories WHERE slug = 'everyday-digital-services' LIMIT 1),
   'EFAZONE Editorial Team',
   'Customer Convenience & Services Team, EFAZONE India Pvt Ltd',
-  'draft',
+  'published',
   false,
-  NULL,
+  '2026-12-19T10:00:00.000Z'::timestamptz,
   '["Digital services coordinate ordering, bill settlement, bookings, and technical help through phone or online requests.","Bundling daily errands saves hours of commuting, parking, and waiting in queues each week.","Choosing a service provider with physical accountability, clear pricing, and direct phone/WhatsApp help prevents confusion.","EFAZONE offers free home delivery on goods alongside bill/loan help, electronics service, travel booking, and event support."]'::jsonb,
   'How Digital Services Make Everyday Life Easier | EFAZONE',
   'See how digital services for home delivery, bill payments, travel tickets, electronics care, and events simplify daily routines for families.',
@@ -467,7 +467,7 @@ SELECT
   '/assets/blog/blog-03-digital-services-everyday-life.jpg',
   'BlogPosting',
   false
-ON CONFLICT (slug) DO NOTHING;
+ON CONFLICT (slug) DO UPDATE SET status = 'published', published_at = COALESCE(public.blogs.published_at, EXCLUDED.published_at);
 
 INSERT INTO public.blog_tags (name, slug) VALUES ('Digital Services', 'digital-services') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.blog_tag_relations (blog_id, tag_id)
@@ -613,9 +613,9 @@ SELECT
   (SELECT id FROM public.blog_categories WHERE slug = 'company-services' LIMIT 1),
   'Shemeer',
   'Founder — EFAZONE India Pvt Ltd',
-  'draft',
+  'published',
   true,
-  NULL,
+  '2026-12-19T09:00:00.000Z'::timestamptz,
   '["EFAZONE India Pvt Ltd is an ISO 9001:2015 certified multi-sector company headquartered in Tirur, Malappuram, Kerala with operations in Dubai, UAE.","The company serves households through five everyday service categories, led by free home delivery of groceries, fresh produce, and food.","Ten multi-sector verticals empower SMEs, women entrepreneurs, rural producers, and startup founders.","Transparent holdings and assets span a supermarket in Cheriyaparappur, commercial buildings, market securities, and UAE subsidiaries."]'::jsonb,
   'EFAZONE India Pvt Ltd | Multi-Sector Services & Growth',
   'Discover how EFAZONE India Pvt Ltd delivers free home delivery, everyday services, and 10 business verticals in Malappuram, Kerala, and UAE.',
@@ -629,7 +629,7 @@ SELECT
   '/assets/blog/blog-04-efazone-multiple-services.jpg',
   'BlogPosting',
   false
-ON CONFLICT (slug) DO NOTHING;
+ON CONFLICT (slug) DO UPDATE SET status = 'published', published_at = COALESCE(public.blogs.published_at, EXCLUDED.published_at);
 
 INSERT INTO public.blog_tags (name, slug) VALUES ('EFAZONE India Pvt Ltd', 'efazone-india-pvt-ltd') ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.blog_tag_relations (blog_id, tag_id)

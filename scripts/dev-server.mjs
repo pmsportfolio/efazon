@@ -8,6 +8,7 @@ import sitemapHandler from '../api/sitemap.js';
 import robotsHandler from '../api/robots.js';
 import mediaHandler from '../api/media.js';
 import publicBlogsHandler from '../api/public/blogs.js';
+import publicSiteContentHandler from '../api/public/site-content.js';
 import adminLoginHandler from '../api/admin/login.js';
 import adminBlogsHandler from '../api/admin/blogs.js';
 import adminCategoriesHandler from '../api/admin/categories.js';
@@ -15,6 +16,7 @@ import adminTagsHandler from '../api/admin/tags.js';
 import adminUploadHandler from '../api/admin/upload.js';
 import adminBlogSettingsHandler from '../api/admin/blog-settings.js';
 import adminDbStatusHandler from '../api/admin/db-status.js';
+import adminSiteContentHandler from '../api/admin/site-content.js';
 
 loadLocalEnvOnce();
 
@@ -53,6 +55,7 @@ export function createAppServer() {
       if (pathname === '/robots.txt') return await robotsHandler(req, res);
       if (pathname === '/api/media') return await mediaHandler(req, res);
       if (pathname === '/api/public/blogs') return await publicBlogsHandler(req, res);
+      if (pathname === '/api/public/site-content') return await publicSiteContentHandler(req, res);
       if (pathname === '/api/admin/login') return await adminLoginHandler(req, res);
       if (pathname === '/api/admin/blogs') return await adminBlogsHandler(req, res);
       if (pathname === '/api/admin/categories') return await adminCategoriesHandler(req, res);
@@ -60,6 +63,7 @@ export function createAppServer() {
       if (pathname === '/api/admin/upload') return await adminUploadHandler(req, res);
       if (pathname === '/api/admin/blog-settings') return await adminBlogSettingsHandler(req, res);
       if (pathname === '/api/admin/db-status') return await adminDbStatusHandler(req, res);
+      if (pathname === '/api/admin/site-content') return await adminSiteContentHandler(req, res);
 
       // Static & cleanUrls handling matching vercel.json
       let targetPath = pathname === '/' ? '/index.html' : pathname;

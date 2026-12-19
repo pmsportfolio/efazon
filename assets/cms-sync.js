@@ -552,6 +552,25 @@
 
   async function loadContent() {
     setupScrollReveals();
+    // 1. Live database / API content (Supabase / SQLite) takes priority so visitors see admin updates everywhere
+    try {
+      const apiRes = await fetch('/api/public/site-content?t=' + Date.now(), { cache: 'no-store' });
+      if (apiRes.ok) {
+        const payload = await apiRes.json();
+        if (payload && payload.exists && payload.content && typeof payload.content === 'object') {
+          migrateCachedData(payload.content);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload.content));
+          } catch (_) {}
+          applyContent(payload.content);
+          return payload.content;
+        }
+      }
+    } catch (_) {
+      // Fallback gracefully when running purely static or offline
+    }
+
+    // 2. Local browser preview cache fallback
     try {
       const localRaw = localStorage.getItem(STORAGE_KEY);
       if (localRaw) {
@@ -566,6 +585,7 @@
       // Ignore storage parse error and fall back to JSON file
     }
 
+    // 3. Static repository JSON defaults
     try {
       const res = await fetch('data/site-content.json?t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {

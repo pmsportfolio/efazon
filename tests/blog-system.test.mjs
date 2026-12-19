@@ -10,6 +10,7 @@ process.env.LOCAL_DEV_DIR = tempDir;
 delete process.env.SUPABASE_URL;
 delete process.env.SUPABASE_SERVICE_ROLE_KEY;
 delete process.env.VERCEL;
+process.env.EFAZONE_DISABLE_AUTO_SEED = '1';
 
 const { createAppServer } = await import('../scripts/dev-server.mjs');
 const { closeLocalSqliteDbs } = await import('../lib/sqlite-adapter.js');
@@ -493,5 +494,140 @@ test('6. Missing Vercel/Supabase env vars degrade cleanly with clear setup statu
     else process.env.SUPABASE_SERVICE_ROLE_KEY = prevKey;
     if (prevSecret === undefined) delete process.env.ADMIN_AUTH_SECRET;
     else process.env.ADMIN_AUTH_SECRET = prevSecret;
+  }
+});
+
+test('7. Admin Custom Sections & Site CMS Content persist to database & serve publicly', async () => {
+  // Unauthenticated access to admin site-content must be rejected
+  const unauthGet = await req('/api/admin/site-content', { auth: false });
+  assert.equal(unauthGet.status, 401);
+
+  const unauthPut = await req('/api/admin/site-content', {
+    auth: false,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ brand: { name: 'EFAZONE' }, customSections: [] }),
+  });
+  assert.equal(unauthPut.status, 401);
+
+  // Upload image via admin upload endpoint for custom section
+  const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  const uploadRes = await req('/api/admin/upload', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ dataUrl: tinyPng, filename: 'custom-sec-photo.png', folder: 'cms' }),
+  });
+  assert.equal(uploadRes.status, 201);
+  assert.ok(uploadRes.json.url);
+
+  // Save site CMS content with a new custom section (plus unsafe link that must be sanitized)
+  const cmsPayload = {
+    brand: { name: 'EFAZONE India Pvt Ltd' },
+    hero: { h1Prefix: 'THE BEST ', h1Highlight: 'MULTI-SECTOR COMPANY', h1Suffix: ' IN INDIA AND GCC' },
+    customSections: [
+      {
+        id: 'sec-test-1',
+        placement: 'after-founder',
+        theme: 'light-blue',
+        eyebrow: 'Launch Update',
+        heading: 'Tirur Logistics Expansion',
+        body: 'Now serving even more local businesses.',
+        ctaText: 'Contact Us',
+        ctaUrl: 'https://efazon-e.vercel.app/contact.html',
+        images: [{ url: uploadRes.json.url, caption: 'Launch Photo' }],
+      },
+      {
+        id: 'sec-test-2',
+        placement: 'after-faq',
+        theme: 'white',
+        eyebrow: 'Unsafe Check',
+        heading: 'Sanitized CTA',
+        body: 'Test',
+        ctaText: 'Click',
+        ctaUrl: 'javascript:alert(1)',
+        images: [],
+      },
+    ],
+  };
+
+  const saveRes = await req('/api/admin/site-content', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cmsPayload),
+  });
+  assert.equal(saveRes.status, 200);
+  assert.equal(saveRes.json.ok, true);
+  assert.equal(saveRes.json.content.customSections.length, 2);
+  assert.equal(saveRes.json.content.customSections[1].ctaUrl, '#location', 'Unsafe javascript: URL must be neutralized');
+
+  // Admin reload fetches saved customSections from DB
+  const adminGet = await req('/api/admin/site-content');
+  assert.equal(adminGet.status, 200);
+  assert.equal(adminGet.json.exists, true);
+  assert.equal(adminGet.json.content.customSections[0].heading, 'Tirur Logistics Expansion');
+  assert.equal(adminGet.json.content.customSections[0].images[0].url, uploadRes.json.url);
+
+  // Public site-content endpoint serves saved customSections to visitors
+  const pubGet = await req('/api/public/site-content', { auth: false });
+  assert.equal(pubGet.status, 200);
+  assert.equal(pubGet.json.exists, true);
+  assert.equal(pubGet.json.content.customSections[0].heading, 'Tirur Logistics Expansion');
+  assert.equal(pubGet.json.content.customSections[0].images[0].url, uploadRes.json.url);
+});
+
+test('8. 4 Published EFAZONE blogs serve publicly without Vercel DB env vars AND auto-seed into fresh DB for Admin control', async () => {
+  const prevVercel = process.env.VERCEL;
+  const prevUrl = process.env.SUPABASE_URL;
+  const prevKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const prevDisableSeed = process.env.EFAZONE_DISABLE_AUTO_SEED;
+  const prevLocalDir = process.env.LOCAL_DEV_DIR;
+
+  // Part A: Vercel without Supabase env vars still serves all 4 published blogs publicly
+  process.env.VERCEL = '1';
+  delete process.env.SUPABASE_URL;
+  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  try {
+    const pubList = await req('/blog', { auth: false });
+    assert.equal(pubList.status, 200);
+    assert.ok(pubList.text.includes('How Multi-Sector Businesses Are Transforming Local Economies'));
+    assert.ok(pubList.text.includes('The Future of Local Businesses in Kerala'));
+    assert.ok(pubList.text.includes('How Digital Services Make Everyday Life Easier'));
+    assert.ok(pubList.text.includes('EFAZONE: Building Better Opportunities Through Multiple Services'));
+    assert.ok(pubList.text.includes('4 published articles'));
+
+    const pubArticle = await req('/blog/how-multi-sector-businesses-are-transforming-local-economies', { auth: false });
+    assert.equal(pubArticle.status, 200);
+    assert.ok(pubArticle.text.includes('How Multi-Sector Businesses Are Transforming Local Economies'));
+
+    const sitemapRes = await req('/sitemap.xml', { auth: false });
+    assert.equal(sitemapRes.status, 200);
+    assert.ok(sitemapRes.text.includes('/blog/efazone-building-better-opportunities-through-multiple-services'));
+  } finally {
+    if (prevVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = prevVercel;
+    if (prevUrl === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = prevUrl;
+    if (prevKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevKey;
+  }
+
+  // Part B: Fresh DB with auto-seed enabled automatically populates 4 published editable blogs in Admin
+  const freshSeedDir = fs.mkdtempSync(path.join(os.tmpdir(), 'efazone-autoseed-test-'));
+  process.env.LOCAL_DEV_DIR = freshSeedDir;
+  delete process.env.VERCEL;
+  delete process.env.EFAZONE_DISABLE_AUTO_SEED;
+  try {
+    const { getAdminBlogDashboard } = await import('../lib/blog-repo.js');
+    const dash = await getAdminBlogDashboard({ status: 'all' });
+    assert.equal(dash.stats.total, 4);
+    assert.equal(dash.stats.published, 4);
+    assert.equal(dash.items.length, 4);
+  } finally {
+    closeLocalSqliteDbs();
+    fs.rmSync(freshSeedDir, { recursive: true, force: true });
+    process.env.LOCAL_DEV_DIR = prevLocalDir;
+    if (prevDisableSeed === undefined) delete process.env.EFAZONE_DISABLE_AUTO_SEED;
+    else process.env.EFAZONE_DISABLE_AUTO_SEED = prevDisableSeed;
   }
 });
