@@ -3,9 +3,6 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/blog", "destination": "/api/blog-list" },
-    { "source": "/blog/", "destination": "/api/blog-list" },
-    { "source": "/blog/:slug", "destination": "/api/blog-post?slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/robots.txt", "destination": "/api/robots" }
   ],

@@ -11,6 +11,7 @@ delete process.env.SUPABASE_URL;
 delete process.env.SUPABASE_SERVICE_ROLE_KEY;
 delete process.env.VERCEL;
 process.env.EFAZONE_DISABLE_AUTO_SEED = '1';
+process.env.EFAZONE_DYNAMIC_BLOG_TESTS = '1';
 
 const { createAppServer } = await import('../scripts/dev-server.mjs');
 const { closeLocalSqliteDbs } = await import('../lib/sqlite-adapter.js');
@@ -629,5 +630,43 @@ test('8. 4 Published EFAZONE blogs serve publicly without Vercel DB env vars AND
     process.env.LOCAL_DEV_DIR = prevLocalDir;
     if (prevDisableSeed === undefined) delete process.env.EFAZONE_DISABLE_AUTO_SEED;
     else process.env.EFAZONE_DISABLE_AUTO_SEED = prevDisableSeed;
+  }
+});
+
+test('9. Static blog.html + 4 blog/<slug>.html pages work without DB and admin.html has NO blog options', () => {
+  const adminHtml = fs.readFileSync(path.join(process.cwd(), 'admin.html'), 'utf8');
+  assert.equal(adminHtml.includes('data-tab="blogManager"'), false, 'Admin must not have Blog Manager tab');
+  assert.equal(adminHtml.includes('assets/admin-blog.js'), false, 'Admin must not load admin-blog.js');
+
+  const vercelJson = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8'));
+  assert.equal(vercelJson.cleanUrls, true);
+  assert.equal((vercelJson.rewrites || []).some((r) => r.source === '/blog' || r.source === '/blog/:slug'), false);
+
+  const blogListHtml = fs.readFileSync(path.join(process.cwd(), 'blog.html'), 'utf8');
+  assert.ok(blogListHtml.includes('How Multi-Sector Businesses Are Transforming Local Economies'));
+  assert.ok(blogListHtml.includes('The Future of Local Businesses in Kerala'));
+  assert.ok(blogListHtml.includes('How Digital Services Make Everyday Life Easier'));
+  assert.ok(blogListHtml.includes('EFAZONE: Building Better Opportunities Through Multiple Services'));
+  assert.ok(blogListHtml.includes('data-blog-card="true"'));
+  assert.equal((blogListHtml.match(/<article\s+data-blog-card="true"/g) || []).length, 4, 'Static blog.html must tag strictly 4 grid cards');
+
+  const navPart = blogListHtml.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)[0];
+  assert.equal(/\/blog/i.test(navPart), false, 'Blog must NOT appear in main nav');
+
+  const slugs = [
+    'how-multi-sector-businesses-are-transforming-local-economies',
+    'the-future-of-local-businesses-in-kerala',
+    'how-digital-services-make-everyday-life-easier',
+    'efazone-building-better-opportunities-through-multiple-services',
+  ];
+  for (const slug of slugs) {
+    const filePath = path.join(process.cwd(), 'blog', `${slug}.html`);
+    assert.ok(fs.existsSync(filePath), `Missing static article HTML: ${slug}.html`);
+    const html = fs.readFileSync(filePath, 'utf8');
+    const h1Count = (html.match(/<h1\b/gi) || []).length;
+    assert.equal(h1Count, 1, `${slug}.html must have strictly 1 H1`);
+    assert.ok(html.includes('Frequently Asked Questions'));
+    assert.ok(html.includes('data-brand-autolink="true"'));
+    assert.ok(html.includes('"@type": "BlogPosting"'));
   }
 });

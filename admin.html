@@ -158,7 +158,6 @@
           <button type="button" data-tab="founderBenefits" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">5. Founder &amp; Benefits</button>
           <button type="button" data-tab="faqLocationFooter" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#4B5563] hover:bg-[#E0F2FE]">6. FAQ, Location &amp; Footer</button>
           <button type="button" data-tab="customSections" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#0369A1] hover:bg-[#E0F2FE]">+ Custom Sections &amp; Photos</button>
-          <button type="button" data-tab="blogManager" class="admin-tab shrink-0 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-[#009845] hover:bg-[#E0F2FE]">7. Blog Manager</button>
         </nav>
 
         <div class="mt-4 hidden rounded-2xl border border-sky-200 bg-[#E0F2FE]/70 p-4 text-[12.5px] leading-relaxed text-[#1F2937] lg:block">
@@ -1230,12 +1229,6 @@
             renderCurrentTab();
             await saveAllChanges();
           }));
-        } else if (activeTab === 'blogManager') {
-          if (window.EFAZONE_BLOG_ADMIN) {
-            window.EFAZONE_BLOG_ADMIN.render(root, { processImageFile, setStatus, esc });
-          } else {
-            root.innerHTML = '<div class="rounded-2xl border border-slate-200 bg-white p-6 text-sm font-bold text-red-700">Blog Manager script failed to load.</div>';
-          }
         }
       }
 
@@ -1359,7 +1352,7 @@
       });
 
       document.getElementById('download-json-btn').addEventListener('click', () => {
-        saveToLocal();
+        saveAllChanges();
         const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -1377,7 +1370,7 @@
             const imported = JSON.parse(r.result);
             if (!imported || !imported.brand) throw new Error('Invalid format');
             siteData = imported;
-            saveToLocal();
+            saveAllChanges();
             renderCurrentTab();
             pubModal.classList.add('hidden');
             pubModal.classList.remove('flex');
@@ -1474,6 +1467,5 @@
       })();
     })();
   </script>
-  <script src="assets/admin-blog.js"></script>
 </body>
 </html>

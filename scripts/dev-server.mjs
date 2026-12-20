@@ -45,11 +45,13 @@ export function createAppServer() {
       // Query object compatible with Vercel
       req.query = Object.fromEntries(parsed.searchParams.entries());
 
-      if (pathname === '/blog') return await blogListHandler(req, res);
-      if (pathname.startsWith('/blog/')) {
-        const slug = decodeURIComponent(pathname.slice('/blog/'.length)).split('/')[0];
-        req.query.slug = slug;
-        return await blogPostHandler(req, res);
+      if (process.env.EFAZONE_DYNAMIC_BLOG_TESTS === '1') {
+        if (pathname === '/blog') return await blogListHandler(req, res);
+        if (pathname.startsWith('/blog/')) {
+          const slug = decodeURIComponent(pathname.slice('/blog/'.length)).split('/')[0];
+          req.query.slug = slug;
+          return await blogPostHandler(req, res);
+        }
       }
       if (pathname === '/sitemap.xml') return await sitemapHandler(req, res);
       if (pathname === '/robots.txt') return await robotsHandler(req, res);
