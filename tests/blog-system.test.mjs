@@ -642,6 +642,19 @@ test('9. Static blog.html + 4 blog/<slug>.html pages work without DB and admin.h
   assert.equal(vercelJson.cleanUrls, true);
   assert.equal((vercelJson.rewrites || []).some((r) => r.source === '/blog' || r.source === '/blog/:slug'), false);
 
+  // Enforce Vercel Hobby plan limit (<= 12 Serverless Functions in api/)
+  function countFilesRec(dir) {
+    let n = 0;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) n += countFilesRec(full);
+      else n += 1;
+    }
+    return n;
+  }
+  const apiFnCount = countFilesRec(path.join(process.cwd(), 'api'));
+  assert.ok(apiFnCount <= 12, `api/ has ${apiFnCount} functions, exceeding Vercel Hobby limit of 12`);
+
   const blogListHtml = fs.readFileSync(path.join(process.cwd(), 'blog.html'), 'utf8');
   assert.ok(blogListHtml.includes('How Multi-Sector Businesses Are Transforming Local Economies'));
   assert.ok(blogListHtml.includes('The Future of Local Businesses in Kerala'));
