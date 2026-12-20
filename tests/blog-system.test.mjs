@@ -683,3 +683,87 @@ test('9. Static blog.html + 4 blog/<slug>.html pages work without DB and admin.h
     assert.ok(html.includes('"@type": "BlogPosting"'));
   }
 });
+
+test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicons, OG/Twitter, Schema, WebP logos, HSTS', async () => {
+  const indexHtml = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+
+  // Title === H1 exact text
+  const expectedTitle = 'THE BEST MULTI-SECTOR COMPANY IN INDIA AND GCC';
+  const titleMatch = indexHtml.match(/<title>([\s\S]*?)<\/title>/i);
+  assert.ok(titleMatch, 'Missing <title>');
+  assert.equal(titleMatch[1].trim(), expectedTitle);
+
+  const h1Matches = [...indexHtml.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  assert.equal(h1Matches.length, 1, 'Homepage must have strictly 1 H1');
+  const h1Text = h1Matches[0][1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  assert.equal(h1Text, expectedTitle);
+
+  // Meta description <= 135 chars
+  const descMatch = indexHtml.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+  assert.ok(descMatch, 'Missing meta description');
+  assert.ok(descMatch[1].length > 40 && descMatch[1].length <= 135, `Meta description length ${descMatch[1].length} must be <= 135`);
+
+  // Strictly 1 HTTPS canonical tag
+  const canonMatches = [...indexHtml.matchAll(/<link\s+rel="canonical"\s+href="([^"]*)"/gi)];
+  assert.equal(canonMatches.length, 1, 'Homepage must have strictly 1 canonical tag');
+  assert.ok(canonMatches[0][1].startsWith('https://'), 'Canonical URL must use HTTPS');
+
+  // Language = en, NO hreflang, NO dummy GA4
+  assert.ok(/<html\s+lang="en"/i.test(indexHtml));
+  assert.equal(/hreflang=/i.test(indexHtml), false, 'Must not add unnecessary hreflang');
+  assert.equal(/googletagmanager\.com|G-XXXX/i.test(indexHtml), false, 'Must not add dummy GA4 tracking');
+
+  // Favicons linked & files exist on disk
+  for (const iconPath of ['/favicon.ico', '/assets/favicon-32x32.png', '/assets/favicon-16x16.png', '/assets/apple-touch-icon.png']) {
+    assert.ok(indexHtml.includes(iconPath), `Missing favicon link ${iconPath}`);
+    assert.ok(fs.existsSync(path.join(process.cwd(), iconPath.slice(1))), `Missing favicon file ${iconPath}`);
+  }
+
+  // Open Graph & Twitter Cards
+  for (const prop of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:width', 'og:image:height']) {
+    assert.ok(indexHtml.includes(`property="${prop}"`), `Missing OG tag ${prop}`);
+  }
+  for (const tw of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
+    assert.ok(indexHtml.includes(`name="${tw}"`), `Missing Twitter tag ${tw}`);
+  }
+  assert.ok(fs.existsSync(path.join(process.cwd(), 'assets', 'og-image.png')));
+
+  // JSON-LD Organization + WebSite validation (no fake 2017 foundingDate, no empty fields, no fake sameAs)
+  const ldMatch = indexHtml.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+  assert.ok(ldMatch, 'Missing JSON-LD structured data');
+  const schema = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(schema['@graph']) && schema['@graph'].length === 2);
+  const org = schema['@graph'].find((n) => n['@type'] === 'Organization');
+  const site = schema['@graph'].find((n) => n['@type'] === 'WebSite');
+  assert.ok(org && site, 'Must contain linked Organization & WebSite nodes');
+  assert.equal(org.name, 'EFAZONE India Pvt Ltd');
+  assert.equal(org.foundingDate, undefined, 'Must not set unverified 2017 as legal foundingDate');
+  assert.equal(org.email, undefined, 'Must not fabricate unverified email');
+  assert.equal(org.sameAs, undefined, 'Must not publish empty/fake sameAs URLs');
+  assert.equal(site.publisher['@id'], org['@id']);
+
+  // Optimized WebP + PNG logo usages (< 70 KB each, explicit width & height)
+  assert.equal(indexHtml.includes('src="assets/efazone-logo.png"'), false, 'Homepage must not download oversized 681 KB logo PNG');
+  assert.ok(fs.statSync(path.join(process.cwd(), 'assets', 'efazone-logo-sm.webp')).size < 20000);
+  assert.ok(fs.statSync(path.join(process.cwd(), 'assets', 'efazone-logo-hero.webp')).size < 40000);
+  assert.ok((indexHtml.match(/width="96"\s+height="130"/g) || []).length === 2);
+  assert.ok((indexHtml.match(/width="192"\s+height="261"/g) || []).length === 1);
+
+  // HSTS in vercel.json without includeSubDomains or preload
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8'));
+  const globalHdr = (vercelCfg.headers || []).find((h) => h.source === '/(.*)');
+  assert.ok(globalHdr, 'Missing global Vercel headers');
+  const hsts = (globalHdr.headers || []).find((x) => x.key === 'Strict-Transport-Security');
+  assert.ok(hsts && hsts.value === 'max-age=31536000', 'HSTS must be configured cleanly with max-age=31536000');
+
+  // Verify all unique internal page routes respond HTTP 200 cleanly on app server
+  for (const route of ['/', '/contact.html', '/blog', '/admin.html', '/favicon.ico', '/assets/efazone-logo-sm.webp', '/assets/efazone-logo-hero.webp', '/assets/og-image.png']) {
+    const r = await req(route, { auth: false });
+    assert.equal(r.status, 200, `Internal route/asset ${route} failed with HTTP ${r.status}`);
+  }
+
+  // Centralized config check
+  const { SITE_SEO_CONFIG, getVerifiedSameAsUrls } = await import('../config/seo-config.js');
+  assert.equal(SITE_SEO_CONFIG.organization.legalName, 'EFAZONE India Pvt Ltd');
+  assert.deepEqual(getVerifiedSameAsUrls(), []);
+});

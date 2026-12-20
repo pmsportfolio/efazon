@@ -58,8 +58,18 @@
     });
 
     document.querySelectorAll('[data-cms-img]').forEach((el) => {
-      const val = getByPath(data, el.getAttribute('data-cms-img'));
-      if (val) el.setAttribute('src', safeUrl(val));
+      const attr = el.getAttribute('data-cms-img');
+      const val = getByPath(data, attr);
+      if (!val) return;
+      if (attr === 'brand.logo' && val === 'assets/efazone-logo.png' && el.getAttribute('src') !== 'assets/efazone-logo.png') {
+        return;
+      }
+      const clean = safeUrl(val);
+      const pic = el.parentElement && el.parentElement.tagName === 'PICTURE' ? el.parentElement : null;
+      if (pic) {
+        pic.querySelectorAll('source').forEach((s) => s.setAttribute('srcset', clean));
+      }
+      el.setAttribute('src', clean);
     });
 
     document.querySelectorAll('[data-cms-href]').forEach((el) => {
