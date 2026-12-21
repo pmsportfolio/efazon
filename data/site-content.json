@@ -145,17 +145,17 @@
         "letter": "E",
         "rest": "mpower",
         "desc": "Encouraging young talent and local communities to reach their full potential.",
-        "letterColor": "#0369A1",
-        "wordColor": "#1F2937",
+        "letterColor": "#009845",
+        "wordColor": "#4B5563",
         "descColor": "#374151",
-        "boxColor": "#E0F2FE"
+        "boxColor": "#ECFDF5"
       },
       {
         "letter": "F",
         "rest": "ocused",
         "desc": "Directing effort and resources toward clear organizational and community goals.",
-        "letterColor": "#0284C7",
-        "wordColor": "#1F2937",
+        "letterColor": "#2A2929",
+        "wordColor": "#4B5563",
         "descColor": "#4B5563",
         "boxColor": "#F8FAFC"
       },
@@ -163,46 +163,46 @@
         "letter": "A",
         "rest": "mbitious",
         "desc": "Setting bold goals, embracing innovation, and creating lasting positive impact.",
-        "letterColor": "#0369A1",
-        "wordColor": "#1F2937",
+        "letterColor": "#2A2929",
+        "wordColor": "#4B5563",
         "descColor": "#374151",
-        "boxColor": "#EFF6FF"
+        "boxColor": "#F0F9FF"
       },
       {
         "letter": "Z",
         "rest": "eal",
         "desc": "Delivering high-quality results with energy and commitment on every opportunity.",
-        "letterColor": "#0284C7",
-        "wordColor": "#1F2937",
-        "descColor": "#4B5563",
-        "boxColor": "#F8FAFC"
+        "letterColor": "#009845",
+        "wordColor": "#4B5563",
+        "descColor": "#374151",
+        "boxColor": "#ECFDF5"
       },
       {
         "letter": "O",
         "rest": "ptimistic",
         "desc": "Proactive problem-solving with a practical can-do attitude across every challenge.",
-        "letterColor": "#B8432B",
-        "wordColor": "#1F2937",
+        "letterColor": "#2A2929",
+        "wordColor": "#4B5563",
         "descColor": "#4B5563",
-        "boxColor": "#FFEAE4"
+        "boxColor": "#F8FAFC"
       },
       {
         "letter": "N",
         "rest": "urture",
         "desc": "Building long-term trust and credibility with customers, partners, and families.",
-        "letterColor": "#4B358A",
-        "wordColor": "#1F2937",
-        "descColor": "#4B5563",
-        "boxColor": "#EEF2FF"
+        "letterColor": "#2A2929",
+        "wordColor": "#4B5563",
+        "descColor": "#374151",
+        "boxColor": "#F0F9FF"
       },
       {
         "letter": "E",
         "rest": "nthusiastic",
         "desc": "Actively listening to client needs, offering tailored solutions, and going the extra mile to exceed expectations.",
-        "letterColor": "#E0F2FE",
-        "wordColor": "#FFFFFF",
-        "descColor": "#E5E7EB",
-        "boxColor": "#1F2937"
+        "letterColor": "#2A2929",
+        "wordColor": "#4B5563",
+        "descColor": "#4B5563",
+        "boxColor": "#F8FAFC"
       }
     ]
   },

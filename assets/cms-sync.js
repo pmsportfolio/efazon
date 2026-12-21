@@ -1,13 +1,13 @@
 (function () {
   const STORAGE_KEY = 'efazone_cms_content_v1';
   const REV_KEY = 'efazone_cms_rev';
-  const CURRENT_REV = '2026-12-19-gcc-caps';
+  const CURRENT_REV = '2026-12-21-efazone-values';
 
   function migrateCachedData(parsed) {
     try {
       if (localStorage.getItem(REV_KEY) !== CURRENT_REV) {
+        let changed = false;
         if (parsed && parsed.hero) {
-          let changed = false;
           if (typeof parsed.hero.h1Prefix === 'string' && parsed.hero.h1Prefix.trim().toLowerCase() === 'the best') {
             parsed.hero.h1Prefix = 'THE BEST ';
             changed = true;
@@ -21,8 +21,25 @@
             parsed.hero.h1Suffix = ' IN INDIA AND GCC';
             changed = true;
           }
-          if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
         }
+        // Upgrade legacy multi-colored E-F-A-Z-O-N-E defaults to EFAZONE green (#009845) & charcoal (#2A2929)
+        if (parsed && parsed.values && Array.isArray(parsed.values.items) && parsed.values.items.length === 7) {
+          const vItems = parsed.values.items;
+          if (vItems[4] && String(vItems[4].letterColor || '').toUpperCase() === '#B8432B') {
+            const efazoneColors = [
+              { letterColor: '#009845', wordColor: '#4B5563', descColor: '#374151', boxColor: '#ECFDF5' },
+              { letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#4B5563', boxColor: '#F8FAFC' },
+              { letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#374151', boxColor: '#F0F9FF' },
+              { letterColor: '#009845', wordColor: '#4B5563', descColor: '#374151', boxColor: '#ECFDF5' },
+              { letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#4B5563', boxColor: '#F8FAFC' },
+              { letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#374151', boxColor: '#F0F9FF' },
+              { letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#4B5563', boxColor: '#F8FAFC' },
+            ];
+            vItems.forEach((it, idx) => Object.assign(it, efazoneColors[idx]));
+            changed = true;
+          }
+        }
+        if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
         localStorage.setItem(REV_KEY, CURRENT_REV);
       }
     } catch (_) {}
@@ -53,8 +70,15 @@
 
   function applySimpleBindings(data) {
     document.querySelectorAll('[data-cms-text]').forEach((el) => {
-      const val = getByPath(data, el.getAttribute('data-cms-text'));
-      if (val !== undefined) el.textContent = String(val);
+      const key = el.getAttribute('data-cms-text');
+      const val = getByPath(data, key);
+      if (val === undefined) return;
+      if (key === 'values.headingBrand' && /^efa\s*zone$/i.test(String(val).trim())) {
+        el.className = 'text-[#2A2929]';
+        el.innerHTML = '<span class="text-[#009845]">E</span>FA<span class="text-[#009845]">Z</span>ONE';
+        return;
+      }
+      el.textContent = String(val);
     });
 
     document.querySelectorAll('[data-cms-img]').forEach((el) => {
@@ -192,13 +216,13 @@
     if (!grid || !data.values || !Array.isArray(data.values.items)) return;
 
     const fallbackColors = [
-      { boxColor: '#E0F2FE', letterColor: '#0369A1', wordColor: '#1F2937', descColor: '#374151' },
-      { boxColor: '#F8FAFC', letterColor: '#0284C7', wordColor: '#1F2937', descColor: '#4B5563' },
-      { boxColor: '#EFF6FF', letterColor: '#0369A1', wordColor: '#1F2937', descColor: '#374151' },
-      { boxColor: '#F8FAFC', letterColor: '#0284C7', wordColor: '#1F2937', descColor: '#4B5563' },
-      { boxColor: '#FFEAE4', letterColor: '#B8432B', wordColor: '#1F2937', descColor: '#4B5563' },
-      { boxColor: '#EEF2FF', letterColor: '#4B358A', wordColor: '#1F2937', descColor: '#4B5563' },
-      { boxColor: '#1F2937', letterColor: '#E0F2FE', wordColor: '#FFFFFF', descColor: '#E5E7EB' },
+      { boxColor: '#ECFDF5', letterColor: '#009845', wordColor: '#4B5563', descColor: '#374151' },
+      { boxColor: '#F8FAFC', letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#4B5563' },
+      { boxColor: '#F0F9FF', letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#374151' },
+      { boxColor: '#ECFDF5', letterColor: '#009845', wordColor: '#4B5563', descColor: '#374151' },
+      { boxColor: '#F8FAFC', letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#4B5563' },
+      { boxColor: '#F0F9FF', letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#374151' },
+      { boxColor: '#F8FAFC', letterColor: '#2A2929', wordColor: '#4B5563', descColor: '#4B5563' },
     ];
 
     const safeHex = (c, def) => (/^#[0-9a-f]{3,8}$/i.test(String(c || '').trim()) ? String(c).trim() : def);
@@ -209,14 +233,16 @@
       const letCol = safeHex(v.letterColor, fb.letterColor);
       const wrdCol = safeHex(v.wordColor, fb.wordColor);
       const dscCol = safeHex(v.descColor, fb.descColor);
+      const isGreenLetter = letCol.toUpperCase() === '#009845';
+      const borderStyle = isGreenLetter ? 'rgba(0,152,69,0.25)' : 'rgba(15,23,42,0.10)';
       const spanWide = i === data.values.items.length - 1 && data.values.items.length % 4 === 3
         ? 'sm:col-span-2 lg:col-span-2 flex flex-col justify-between'
         : '';
 
       return `
-        <div class="rounded-[20px] border border-slate-900/10 p-5 ${spanWide}" style="background-color:${esc(boxCol)}">
-          <p class="text-2xl font-extrabold" style="color:${esc(wrdCol)}"><span class="text-3xl" style="color:${esc(letCol)}">${esc(v.letter)}</span>${esc(v.rest)}</p>
-          <p class="mt-2 text-[13.5px] leading-[1.55]" style="color:${esc(dscCol)}">${esc(v.desc)}</p>
+        <div class="rounded-[20px] border p-5 ${spanWide}" style="background-color:${esc(boxCol)};border-color:${borderStyle}">
+          <p class="text-[20px] font-bold leading-none" style="color:${esc(wrdCol)}"><span class="text-[38px] font-extrabold tracking-tight" style="color:${esc(letCol)}">${esc(v.letter)}</span>${esc(v.rest)}</p>
+          <p class="mt-2.5 text-[13.5px] leading-[1.55]" style="color:${esc(dscCol)}">${esc(v.desc)}</p>
         </div>`;
     }).join('');
   }
