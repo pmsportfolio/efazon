@@ -773,4 +773,10 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   assert.ok(fs.readFileSync(path.join(process.cwd(), 'contact.html'), 'utf8').includes(expectedMapUrl), 'Contact page missing updated Google Maps link');
   const siteContentJson = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'site-content.json'), 'utf8'));
   assert.equal(siteContentJson.location.mapDirectUrl, expectedMapUrl);
+
+  // Google Search Console meta verification tag check
+  assert.ok(
+    indexHtml.includes('<meta name="google-site-verification" content="sSgukvBmGL5xVs1TD4uM9pMgCdUpY2hpoSx66qjmylc" />'),
+    'Homepage missing Google site verification meta tag'
+  );
 });
