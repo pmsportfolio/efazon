@@ -776,6 +776,10 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
 
   // Google Search Console meta verification tag check
   assert.ok(
+    indexHtml.includes('<meta name="google-site-verification" content="zpD-axCdDX0eQ3KhqWlDRSgxypDMXTb3-ciHBS_TobM" />'),
+    'Homepage missing primary Google site verification meta tag'
+  );
+  assert.ok(
     indexHtml.includes('<meta name="google-site-verification" content="sSgukvBmGL5xVs1TD4uM9pMgCdUpY2hpoSx66qjmylc" />'),
     'Homepage missing Google site verification meta tag'
   );
