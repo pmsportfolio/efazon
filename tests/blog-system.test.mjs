@@ -766,4 +766,11 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   const { SITE_SEO_CONFIG, getVerifiedSameAsUrls } = await import('../config/seo-config.js');
   assert.equal(SITE_SEO_CONFIG.organization.legalName, 'EFAZONE India Pvt Ltd');
   assert.deepEqual(getVerifiedSameAsUrls(), []);
+
+  // Verified Google Maps direct link check across homepage, contact page, and CMS defaults
+  const expectedMapUrl = 'https://maps.app.goo.gl/PqSDWaQ57tMu5piq6?g_st=aw';
+  assert.ok(indexHtml.includes(expectedMapUrl), 'Homepage missing updated Google Maps link');
+  assert.ok(fs.readFileSync(path.join(process.cwd(), 'contact.html'), 'utf8').includes(expectedMapUrl), 'Contact page missing updated Google Maps link');
+  const siteContentJson = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'site-content.json'), 'utf8'));
+  assert.equal(siteContentJson.location.mapDirectUrl, expectedMapUrl);
 });

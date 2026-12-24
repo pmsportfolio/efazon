@@ -1,12 +1,23 @@
 (function () {
   const STORAGE_KEY = 'efazone_cms_content_v1';
   const REV_KEY = 'efazone_cms_rev';
-  const CURRENT_REV = '2026-12-21-efazone-values';
+  const CURRENT_REV = '2026-12-24-map-embed-efazone';
 
   function migrateCachedData(parsed) {
     try {
+      let changed = false;
+      // Always upgrade legacy default map URLs to the verified EfaZone India Pvt Ltd pin & short link
+      if (parsed && parsed.location) {
+        if (typeof parsed.location.mapDirectUrl === 'string' && parsed.location.mapDirectUrl.includes('google.com/maps/search/')) {
+          parsed.location.mapDirectUrl = 'https://maps.app.goo.gl/PqSDWaQ57tMu5piq6?g_st=aw';
+          changed = true;
+        }
+        if (typeof parsed.location.mapEmbedUrl === 'string' && parsed.location.mapEmbedUrl.includes('q=Triprangode,+Cheriyaparappur')) {
+          parsed.location.mapEmbedUrl = 'https://maps.google.com/maps?q=EfaZone+India+Pvt+Ltd,+Ward+No+6,+Cheriyaparappur,+Triprangode,+Malappuram,+Kerala&t=&z=17&ie=UTF8&iwloc=&output=embed';
+          changed = true;
+        }
+      }
       if (localStorage.getItem(REV_KEY) !== CURRENT_REV) {
-        let changed = false;
         if (parsed && parsed.hero) {
           if (typeof parsed.hero.h1Prefix === 'string' && parsed.hero.h1Prefix.trim().toLowerCase() === 'the best') {
             parsed.hero.h1Prefix = 'THE BEST ';
@@ -39,9 +50,9 @@
             changed = true;
           }
         }
-        if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
         localStorage.setItem(REV_KEY, CURRENT_REV);
       }
+      if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
     } catch (_) {}
     return parsed;
   }
