@@ -11,9 +11,29 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     const session = authenticateAdminRequest(req);
     if (!session) {
-      return sendJson(res, 401, { authenticated: false });
+      const hasCookie = Boolean(req.headers?.cookie && req.headers.cookie.includes('efazon_admin_session='));
+      return sendJson(
+        res,
+        401,
+        { authenticated: false },
+        hasCookie ? { 'Set-Cookie': clearSessionCookieHeader(req) } : {}
+      );
     }
-    return sendJson(res, 200, { authenticated: true, username: session.sub });
+    if (session.remember) {
+      const renewed = issueAdminSession(session.sub, { remember: true });
+      return sendJson(
+        res,
+        200,
+        {
+          authenticated: true,
+          username: session.sub,
+          remembered: true,
+          token: renewed.token,
+        },
+        { 'Set-Cookie': makeSessionCookieHeader(req, renewed.token, renewed.maxAge) }
+      );
+    }
+    return sendJson(res, 200, { authenticated: true, username: session.sub, remembered: false });
   }
 
   if (req.method === 'DELETE') {
@@ -27,18 +47,39 @@ export default async function handler(req, res) {
 
   try {
     const body = await readJsonBody(req);
+    if (body.action === 'remember' || body.action === 'forget') {
+      const session = authenticateAdminRequest(req);
+      if (!session) {
+        return sendJson(res, 401, { error: 'Not authenticated' });
+      }
+      const remember = body.action === 'remember';
+      const updated = issueAdminSession(session.sub, { remember });
+      return sendJson(
+        res,
+        200,
+        {
+          authenticated: true,
+          username: session.sub,
+          remembered: remember,
+          token: updated.token,
+        },
+        { 'Set-Cookie': makeSessionCookieHeader(req, updated.token, updated.maxAge) }
+      );
+    }
+
     const username = String(body.username || '').trim();
     const password = String(body.password || '');
+    const remember = Boolean(body.remember);
 
     if (!verifyCredentials(username, password)) {
       return sendJson(res, 401, { error: 'Invalid username or password.' });
     }
 
-    const { token, maxAge } = issueAdminSession(username);
+    const { token, maxAge } = issueAdminSession(username, { remember });
     return sendJson(
       res,
       200,
-      { authenticated: true, username, token },
+      { authenticated: true, username, remembered: remember, token },
       { 'Set-Cookie': makeSessionCookieHeader(req, token, maxAge) }
     );
   } catch (err) {

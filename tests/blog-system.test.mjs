@@ -812,3 +812,98 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
     'Homepage missing Google site verification meta tag'
   );
 });
+
+test('11. Admin Save This System persistent auto-login & credential-version invalidation', async () => {
+  const adminHtml = fs.readFileSync(path.join(process.cwd(), 'admin.html'), 'utf8');
+  assert.ok(adminHtml.includes('id="save-device-modal"'));
+  assert.ok(adminHtml.includes('id="save-device-confirm-btn"'));
+  assert.ok(adminHtml.includes('id="profile-device-action-btn"'));
+  assert.ok(adminHtml.includes('id="auth-checking-view"'));
+
+  // 1. Normal login starts unremembered (no persistent Max-Age)
+  const loginRes = await req('/api/admin/login', {
+    auth: false,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'SHEMEER', password: 'SHEMEER@2026' }),
+  });
+  assert.equal(loginRes.status, 200);
+  assert.equal(loginRes.json.remembered, false);
+  assert.ok(loginRes.json.token);
+
+  // 2. Confirm "Save This System" upgrades session to 365-day persistent token & cookie
+  const rememberRes = await req('/api/admin/login', {
+    auth: false,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${loginRes.json.token}`,
+    },
+    body: JSON.stringify({ action: 'remember' }),
+  });
+  assert.equal(rememberRes.status, 200);
+  assert.equal(rememberRes.json.remembered, true);
+  assert.ok(rememberRes.json.token);
+  const rememberCookie = rememberRes.headers.get('set-cookie') || '';
+  assert.ok(/Max-Age=31536000/i.test(rememberCookie), 'Saved system cookie must have 365-day Max-Age');
+
+  // 3. Re-opening Admin link using saved Bearer token (even without cookies) auto-authenticates and renews cookie
+  const savedToken = rememberRes.json.token;
+  const autoLoginRes = await req('/api/admin/login', {
+    auth: false,
+    headers: { Authorization: `Bearer ${savedToken}` },
+  });
+  assert.equal(autoLoginRes.status, 200);
+  assert.equal(autoLoginRes.json.authenticated, true);
+  assert.equal(autoLoginRes.json.username, 'SHEMEER');
+  assert.equal(autoLoginRes.json.remembered, true);
+  assert.ok(autoLoginRes.json.token);
+  assert.ok(/Max-Age=31536000/i.test(autoLoginRes.headers.get('set-cookie') || ''));
+
+  // 4. Saved token works on protected admin CMS API
+  const cmsRes = await req('/api/admin/site-content', {
+    auth: false,
+    headers: { Authorization: `Bearer ${autoLoginRes.json.token}` },
+  });
+  assert.equal(cmsRes.status, 200);
+
+  // 5. "Forget This System" downgrades back to non-remembered
+  const forgetRes = await req('/api/admin/login', {
+    auth: false,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${autoLoginRes.json.token}`,
+    },
+    body: JSON.stringify({ action: 'forget' }),
+  });
+  assert.equal(forgetRes.status, 200);
+  assert.equal(forgetRes.json.remembered, false);
+
+  // 6. Changing ADMIN_PASSWORD or ADMIN_USERNAME automatically invalidates previously saved device tokens
+  const prevPass = process.env.ADMIN_PASSWORD;
+  const prevUser = process.env.ADMIN_USERNAME;
+  try {
+    process.env.ADMIN_PASSWORD = 'TEMP_CHANGED_PASS_999';
+    const invalidatedPassRes = await req('/api/admin/login', {
+      auth: false,
+      headers: { Authorization: `Bearer ${savedToken}` },
+    });
+    assert.equal(invalidatedPassRes.status, 401);
+
+    if (prevPass === undefined) delete process.env.ADMIN_PASSWORD;
+    else process.env.ADMIN_PASSWORD = prevPass;
+
+    process.env.ADMIN_USERNAME = 'OTHER_ADMIN';
+    const invalidatedUserRes = await req('/api/admin/login', {
+      auth: false,
+      headers: { Authorization: `Bearer ${savedToken}` },
+    });
+    assert.equal(invalidatedUserRes.status, 401);
+  } finally {
+    if (prevPass === undefined) delete process.env.ADMIN_PASSWORD;
+    else process.env.ADMIN_PASSWORD = prevPass;
+    if (prevUser === undefined) delete process.env.ADMIN_USERNAME;
+    else process.env.ADMIN_USERNAME = prevUser;
+  }
+});

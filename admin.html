@@ -36,8 +36,17 @@
 </head>
 <body class="min-h-screen bg-[#F8FAFC] text-[#1F2937] antialiased">
 
+  <!-- AUTH CHECKING VIEW -->
+  <section id="auth-checking-view" class="flex min-h-screen items-center justify-center bg-[#E0F2FE] px-4 py-12">
+    <div class="w-full max-w-[360px] rounded-[24px] border border-sky-200 bg-white p-7 text-center shadow-lg">
+      <img src="assets/efazone-logo.png" alt="EFAZONE Logo" class="mx-auto h-14 w-auto" />
+      <p class="mt-4 text-sm font-bold text-[#1F2937]">Opening Admin Portal…</p>
+      <p class="mt-1 text-xs font-medium text-[#4B5563]">Verifying saved system access</p>
+    </div>
+  </section>
+
   <!-- LOGIN VIEW -->
-  <section id="login-view" class="flex min-h-screen items-center justify-center bg-[#E0F2FE] px-4 py-12">
+  <section id="login-view" class="hidden min-h-screen items-center justify-center bg-[#E0F2FE] px-4 py-12">
     <div class="w-full max-w-[420px] rounded-[26px] border border-sky-200 bg-white p-7 shadow-xl sm:p-9">
       <div class="flex flex-col items-center text-center">
         <img src="assets/efazone-logo.png" alt="EFAZONE Logo" class="h-16 w-auto" />
@@ -194,12 +203,55 @@
         <button id="close-profile-modal" type="button" class="rounded-xl px-2.5 py-1.5 text-sm font-bold text-[#4B5563] hover:bg-slate-100">✕</button>
       </div>
 
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+      <div id="profile-device-box" class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p id="profile-device-title" class="text-xs font-extrabold text-[#1F2937]">Saved System Auto-Login</p>
+            <p id="profile-device-desc" class="mt-0.5 text-[11.5px] leading-snug text-[#4B5563]">Checking device status…</p>
+          </div>
+          <button id="profile-device-action-btn" type="button" class="shrink-0 rounded-xl border border-sky-200 bg-[#E0F2FE] px-3 py-1.5 text-[11.5px] font-bold text-[#0369A1] hover:bg-sky-200/70">
+            Save This System
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
         <button id="reset-defaults-btn" type="button" class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100">
           Reset Site to Live Defaults
         </button>
         <button id="logout-btn" type="button" class="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-xs font-bold text-red-700 hover:bg-red-100">
-          Logout
+          Logout &amp; Forget System
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVE THIS SYSTEM PROMPT MODAL -->
+  <div id="save-device-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-[430px] rounded-[24px] border border-sky-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start gap-3">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E0F2FE] text-[#0284C7]">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2.5" />
+            <path d="M8 20h8M12 16v4" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-base font-extrabold text-[#1F2937]">Save Login on This System?</h2>
+          <p class="mt-1 text-xs leading-relaxed text-[#4B5563]">
+            Save admin access on this device so clicking the Admin link next time opens your dashboard automatically without asking for your username and password again.
+          </p>
+        </div>
+      </div>
+
+      <p id="save-device-error" class="mt-3 hidden rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"></p>
+
+      <div class="mt-5 flex flex-wrap items-center justify-end gap-2.5">
+        <button id="save-device-cancel-btn" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-[#4B5563] hover:bg-slate-50">
+          Not Now
+        </button>
+        <button id="save-device-confirm-btn" type="button" class="rounded-xl bg-[#0284C7] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#0369A1]">
+          Save This System
         </button>
       </div>
     </div>
@@ -250,6 +302,10 @@
     (function () {
       const STORAGE_KEY = 'efazone_cms_content_v1';
       const SESSION_KEY = 'efazone_admin_session_v1';
+      const SESSION_TOKEN_KEY = 'efazone_admin_token_v1';
+      const SAVED_DEVICE_TOKEN_KEY = 'efazone_saved_device_token_v1';
+      const SAVED_DEVICE_USER_KEY = 'efazone_saved_device_user_v1';
+      const SAVED_STATIC_VER_KEY = 'efazone_saved_static_ver_v1';
       const GH_TOKEN_KEY = 'efazone_gh_token_v1';
 
       // Default credentials hash computed dynamically (SHEMEER / SHEMEER@2026)
@@ -313,9 +369,124 @@
 
       function getAdminHeaders(extra = {}) {
         const headers = { ...extra };
-        const token = sessionStorage.getItem('efazone_admin_token_v1');
+        const token =
+          sessionStorage.getItem(SESSION_TOKEN_KEY) ||
+          localStorage.getItem(SAVED_DEVICE_TOKEN_KEY);
         if (token) headers['Authorization'] = 'Bearer ' + token;
         return headers;
+      }
+
+      async function getStaticSaveVerifier() {
+        const auth = await getAuthRecord();
+        return sha256('device-saved:' + auth.username + ':' + auth.passHash);
+      }
+
+      function isDeviceSaved() {
+        return Boolean(
+          localStorage.getItem(SAVED_DEVICE_TOKEN_KEY) ||
+          localStorage.getItem(SAVED_STATIC_VER_KEY)
+        );
+      }
+
+      function clearSavedDevice() {
+        localStorage.removeItem(SAVED_DEVICE_TOKEN_KEY);
+        localStorage.removeItem(SAVED_DEVICE_USER_KEY);
+        localStorage.removeItem(SAVED_STATIC_VER_KEY);
+        updateSavedDeviceUI();
+      }
+
+      function updateSavedDeviceUI() {
+        const box = document.getElementById('profile-device-box');
+        const titleEl = document.getElementById('profile-device-title');
+        const descEl = document.getElementById('profile-device-desc');
+        const btnEl = document.getElementById('profile-device-action-btn');
+        if (!box || !titleEl || !descEl || !btnEl) return;
+
+        if (isDeviceSaved()) {
+          box.className = 'mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5';
+          titleEl.textContent = 'Auto-Login Active on This System';
+          descEl.textContent = 'Opening the Admin link on this browser logs in automatically without re-entering credentials.';
+          btnEl.textContent = 'Forget This System';
+          btnEl.className = 'shrink-0 rounded-xl border border-red-200 bg-white px-3 py-1.5 text-[11.5px] font-bold text-red-700 hover:bg-red-50';
+        } else {
+          box.className = 'mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-3.5';
+          titleEl.textContent = 'This System Is Not Saved';
+          descEl.textContent = 'Save this device to open Admin automatically next time without signing in again.';
+          btnEl.textContent = 'Save This System';
+          btnEl.className = 'shrink-0 rounded-xl border border-sky-200 bg-[#E0F2FE] px-3 py-1.5 text-[11.5px] font-bold text-[#0369A1] hover:bg-sky-200/70';
+        }
+      }
+
+      async function saveThisDevice(usernameHint) {
+        const currentUser =
+          usernameHint ||
+          sessionStorage.getItem(SESSION_KEY) ||
+          localStorage.getItem(SAVED_DEVICE_USER_KEY) ||
+          'SHEMEER';
+
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ action: 'remember' }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.token) {
+              sessionStorage.setItem(SESSION_TOKEN_KEY, data.token);
+              localStorage.setItem(SAVED_DEVICE_TOKEN_KEY, data.token);
+              localStorage.setItem(SAVED_DEVICE_USER_KEY, data.username || currentUser);
+              localStorage.setItem(SAVED_STATIC_VER_KEY, await getStaticSaveVerifier());
+              updateSavedDeviceUI();
+              return true;
+            }
+          }
+          if (res.status === 401) {
+            throw new Error('Your session expired. Please sign in once more and save this system.');
+          }
+        } catch (err) {
+          if (err && /session expired/i.test(err.message)) throw err;
+          // Static/offline fallback when API route is not present
+          localStorage.setItem(SAVED_DEVICE_USER_KEY, currentUser);
+          localStorage.setItem(SAVED_STATIC_VER_KEY, await getStaticSaveVerifier());
+          updateSavedDeviceUI();
+          return true;
+        }
+
+        // Non-401 API fallback
+        localStorage.setItem(SAVED_DEVICE_USER_KEY, currentUser);
+        localStorage.setItem(SAVED_STATIC_VER_KEY, await getStaticSaveVerifier());
+        updateSavedDeviceUI();
+        return true;
+      }
+
+      async function forgetThisDevice() {
+        clearSavedDevice();
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ action: 'forget' }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.token) {
+              sessionStorage.setItem(SESSION_TOKEN_KEY, data.token);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function showLoginView() {
+        const checking = document.getElementById('auth-checking-view');
+        const loginView = document.getElementById('login-view');
+        if (checking) checking.classList.add('hidden');
+        if (loginView) {
+          loginView.classList.remove('hidden');
+          loginView.classList.add('flex');
+        }
       }
 
       async function uploadCmsImage(file, preservePng) {
@@ -1234,14 +1405,48 @@
         }
       }
 
-      async function enterDashboard(username) {
+      const saveDeviceModal = document.getElementById('save-device-modal');
+      const saveDeviceErr = document.getElementById('save-device-error');
+
+      function closeSaveDeviceModal() {
+        saveDeviceModal.classList.add('hidden');
+        saveDeviceModal.classList.remove('flex');
+        saveDeviceErr.classList.add('hidden');
+      }
+
+      function openSaveDeviceModal() {
+        saveDeviceErr.classList.add('hidden');
+        saveDeviceModal.classList.remove('hidden');
+        saveDeviceModal.classList.add('flex');
+      }
+
+      document.getElementById('save-device-cancel-btn').addEventListener('click', closeSaveDeviceModal);
+      document.getElementById('save-device-confirm-btn').addEventListener('click', async () => {
+        try {
+          await saveThisDevice();
+          closeSaveDeviceModal();
+          setStatus('System saved for automatic login', true);
+        } catch (err) {
+          saveDeviceErr.textContent = err.message || 'Could not save this system.';
+          saveDeviceErr.classList.remove('hidden');
+        }
+      });
+
+      async function enterDashboard(username, options = {}) {
+        const checking = document.getElementById('auth-checking-view');
+        if (checking) checking.classList.add('hidden');
         document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('login-view').classList.remove('flex');
         document.getElementById('dashboard-view').classList.remove('hidden');
         document.getElementById('dashboard-view').classList.add('flex');
         document.getElementById('profile-username-badge').textContent = username;
         document.getElementById('profile-modal-username').textContent = username;
+        updateSavedDeviceUI();
         await loadSiteData();
         renderCurrentTab();
+        if (options && options.promptSaveIfUnremembered && !isDeviceSaved()) {
+          openSaveDeviceModal();
+        }
       }
 
       // Login handler
@@ -1272,8 +1477,8 @@
             handledByApi = true;
             err.classList.add('hidden');
             sessionStorage.setItem(SESSION_KEY, data.username || user);
-            if (data.token) sessionStorage.setItem('efazone_admin_token_v1', data.token);
-            await enterDashboard(data.username || user);
+            if (data.token) sessionStorage.setItem(SESSION_TOKEN_KEY, data.token);
+            await enterDashboard(data.username || user, { promptSaveIfUnremembered: true });
             return;
           }
           if (res.status === 401) {
@@ -1291,7 +1496,7 @@
           if (user === auth.username && enteredHash === auth.passHash) {
             err.classList.add('hidden');
             sessionStorage.setItem(SESSION_KEY, user);
-            await enterDashboard(user);
+            await enterDashboard(user, { promptSaveIfUnremembered: true });
           } else {
             err.classList.remove('hidden');
           }
@@ -1314,12 +1519,22 @@
       // Profile / Account Modal
       const profileModal = document.getElementById('profile-modal');
       document.getElementById('profile-btn').addEventListener('click', () => {
+        updateSavedDeviceUI();
         profileModal.classList.remove('hidden');
         profileModal.classList.add('flex');
       });
       document.getElementById('close-profile-modal').addEventListener('click', () => {
         profileModal.classList.add('hidden');
         profileModal.classList.remove('flex');
+      });
+      document.getElementById('profile-device-action-btn').addEventListener('click', async () => {
+        if (isDeviceSaved()) {
+          await forgetThisDevice();
+          setStatus('Saved system removed', true);
+        } else {
+          await saveThisDevice();
+          setStatus('System saved for automatic login', true);
+        }
       });
 
       document.getElementById('reset-defaults-btn').addEventListener('click', async () => {
@@ -1337,7 +1552,8 @@
           await fetch('/api/admin/login', { method: 'DELETE', credentials: 'same-origin' });
         } catch (_) {}
         sessionStorage.removeItem(SESSION_KEY);
-        sessionStorage.removeItem('efazone_admin_token_v1');
+        sessionStorage.removeItem(SESSION_TOKEN_KEY);
+        clearSavedDevice();
         location.reload();
       });
 
@@ -1443,29 +1659,58 @@
         }
       });
 
-      // Restore active session on refresh
+      // Restore active or saved-device session on page open
       (async function init() {
         await getAuthRecord();
+        let apiReachable = false;
         try {
-          const res = await fetch('/api/admin/login', { credentials: 'same-origin' });
+          const res = await fetch('/api/admin/login', {
+            credentials: 'same-origin',
+            headers: getAdminHeaders(),
+            cache: 'no-store',
+          });
           if (res.ok) {
+            apiReachable = true;
             const data = await res.json();
             if (data && data.authenticated && data.username) {
               sessionStorage.setItem(SESSION_KEY, data.username);
-              await enterDashboard(data.username);
+              if (data.token) {
+                sessionStorage.setItem(SESSION_TOKEN_KEY, data.token);
+                if (data.remembered) {
+                  localStorage.setItem(SAVED_DEVICE_TOKEN_KEY, data.token);
+                  localStorage.setItem(SAVED_DEVICE_USER_KEY, data.username);
+                }
+              }
+              await enterDashboard(data.username, { promptSaveIfUnremembered: false });
               return;
             }
           } else if (res.status === 401) {
+            apiReachable = true;
             sessionStorage.removeItem(SESSION_KEY);
-            sessionStorage.removeItem('efazone_admin_token_v1');
+            sessionStorage.removeItem(SESSION_TOKEN_KEY);
+            clearSavedDevice();
+            showLoginView();
             return;
           }
         } catch (_) {}
 
-        const activeUser = sessionStorage.getItem(SESSION_KEY);
-        if (activeUser) {
-          await enterDashboard(activeUser);
+        if (!apiReachable) {
+          const savedVer = localStorage.getItem(SAVED_STATIC_VER_KEY);
+          const expectedVer = await getStaticSaveVerifier();
+          const savedUser = localStorage.getItem(SAVED_DEVICE_USER_KEY);
+          if (savedVer && savedVer === expectedVer && savedUser) {
+            sessionStorage.setItem(SESSION_KEY, savedUser);
+            await enterDashboard(savedUser, { promptSaveIfUnremembered: false });
+            return;
+          }
+          const activeUser = sessionStorage.getItem(SESSION_KEY);
+          if (activeUser) {
+            await enterDashboard(activeUser, { promptSaveIfUnremembered: false });
+            return;
+          }
         }
+
+        showLoginView();
       })();
     })();
   </script>
