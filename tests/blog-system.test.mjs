@@ -739,7 +739,11 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   assert.equal(org.name, 'EFAZONE India Pvt Ltd');
   assert.equal(org.foundingDate, undefined, 'Must not set unverified 2017 as legal foundingDate');
   assert.equal(org.email, undefined, 'Must not fabricate unverified email');
-  assert.equal(org.sameAs, undefined, 'Must not publish empty/fake sameAs URLs');
+  assert.deepEqual(
+    org.sameAs,
+    ['https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj'],
+    'sameAs must contain strictly verified official social URLs only'
+  );
   assert.equal(site.publisher['@id'], org['@id']);
 
   // Optimized WebP + PNG logo usages (< 70 KB each, explicit width & height)
@@ -765,7 +769,15 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   // Centralized config check
   const { SITE_SEO_CONFIG, getVerifiedSameAsUrls } = await import('../config/seo-config.js');
   assert.equal(SITE_SEO_CONFIG.organization.legalName, 'EFAZONE India Pvt Ltd');
-  assert.deepEqual(getVerifiedSameAsUrls(), []);
+  assert.deepEqual(getVerifiedSameAsUrls(), ['https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj']);
+
+  // Verified 18px social icons in Header (after CONTACT + separator), Mobile menu & Footer (no fake Facebook href="#")
+  assert.ok(indexHtml.includes('id="cms-header-social-icons"'));
+  assert.ok(indexHtml.includes('id="cms-mobile-social-icons"'));
+  assert.ok(indexHtml.includes('id="cms-footer-social-icons"'));
+  assert.equal(indexHtml.includes('id="cms-hero-social-icons"'), false, 'Hero must stay clean without floating social icons');
+  assert.ok(indexHtml.includes('https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj'));
+  assert.equal(indexHtml.includes('href="#"'), false, 'Must never render placeholder href="#" social icons');
 
   // Verified Google Maps direct link check across homepage, contact page, and CMS defaults
   const expectedMapUrl = 'https://maps.app.goo.gl/PqSDWaQ57tMu5piq6?g_st=aw';

@@ -30,7 +30,7 @@ export const SITE_SEO_CONFIG = {
   // Add ONLY verified official profile URLs; helper below builds Organization.sameAs
   socialProfiles: {
     facebook: '',
-    instagram: '',
+    instagram: 'https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj',
     linkedin: '',
     youtube: '',
   },

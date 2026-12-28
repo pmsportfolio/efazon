@@ -31,8 +31,8 @@
    - **Still needed (if applicable):** Dedicated UAE / corporate landline number if any.
 3. **Official Company Email Address:**  
    - **Not present anywhere on site.** Supply verified corporate email (e.g., `info@...`) to add to `config/seo-config.js` -> `organization.email` and `Organization` JSON-LD.
-4. **Official Facebook Page URL:** Add to `config/seo-config.js` -> `socialProfiles.facebook` (omitted from `sameAs` until verified).
-5. **Official Instagram Profile URL:** Add to `config/seo-config.js` -> `socialProfiles.instagram` (omitted from `sameAs` until verified).
+4. **Official Facebook Page URL:** Add to `config/seo-config.js` -> `socialProfiles.facebook` (omitted from `sameAs` and UI icons until verified).
+5. **Official Instagram Profile URL:** Supplied & active (`https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj`) in `config/seo-config.js` (`socialProfiles.instagram`), `Organization.sameAs`, Hero, and Footer.
 6. **Official LinkedIn Company URL:** Add to `config/seo-config.js` -> `socialProfiles.linkedin` (omitted from `sameAs` until verified).
 7. **Official YouTube Channel URL:** Add to `config/seo-config.js` -> `socialProfiles.youtube` (omitted from `sameAs` until verified).
 8. **Verified Legal Incorporation Date / Establishment Year:** Homepage roadmap marks `2017` as *Idea of Business Venture* and `2022+` as *EFAZONE Pvt Ltd Established*. Supply exact MCA/legal registration date (`YYYY-MM-DD` or `YYYY`) to populate `Organization.foundingDate`.
