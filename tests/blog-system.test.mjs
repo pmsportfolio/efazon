@@ -73,11 +73,19 @@ test('2. Admin endpoints reject unauthenticated access and authenticate valid ad
   });
   assert.equal(badLogin.status, 401);
 
-  const okLogin = await req('/api/admin/login', {
+  const oldLogin = await req('/api/admin/login', {
     auth: false,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username: 'SHEMEER', password: 'CPR99999' }),
+  });
+  assert.equal(oldLogin.status, 401);
+
+  const okLogin = await req('/api/admin/login', {
+    auth: false,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'SHEMEER', password: 'SHEMEER@2026' }),
   });
   assert.equal(okLogin.status, 200);
   assert.equal(okLogin.json.authenticated, true);
@@ -455,7 +463,7 @@ test('6. Missing Vercel/Supabase env vars degrade cleanly with clear setup statu
         auth: false,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: 'SHEMEER', password: 'CPR99999' }),
+        body: JSON.stringify({ username: 'SHEMEER', password: 'SHEMEER@2026' }),
       });
       const testCookie = relogin.headers.get('set-cookie').split(';')[0];
 
@@ -741,7 +749,10 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   assert.equal(org.email, undefined, 'Must not fabricate unverified email');
   assert.deepEqual(
     org.sameAs,
-    ['https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj'],
+    [
+      'https://www.facebook.com/p/Efazone-India-Pvt-Ltd-100089327104304/',
+      'https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj',
+    ],
     'sameAs must contain strictly verified official social URLs only'
   );
   assert.equal(site.publisher['@id'], org['@id']);
@@ -769,14 +780,19 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   // Centralized config check
   const { SITE_SEO_CONFIG, getVerifiedSameAsUrls } = await import('../config/seo-config.js');
   assert.equal(SITE_SEO_CONFIG.organization.legalName, 'EFAZONE India Pvt Ltd');
-  assert.deepEqual(getVerifiedSameAsUrls(), ['https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj']);
+  assert.deepEqual(getVerifiedSameAsUrls(), [
+    'https://www.facebook.com/p/Efazone-India-Pvt-Ltd-100089327104304/',
+    'https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj',
+  ]);
 
-  // Verified 18px social icons in Header (after CONTACT + separator), Mobile menu & Footer (no fake Facebook href="#")
+  // Verified 18px social & Call icons in Header (after CONTACT + separator), Mobile menu & Footer
   assert.ok(indexHtml.includes('id="cms-header-social-icons"'));
   assert.ok(indexHtml.includes('id="cms-mobile-social-icons"'));
   assert.ok(indexHtml.includes('id="cms-footer-social-icons"'));
   assert.equal(indexHtml.includes('id="cms-hero-social-icons"'), false, 'Hero must stay clean without floating social icons');
+  assert.ok(indexHtml.includes('https://www.facebook.com/p/Efazone-India-Pvt-Ltd-100089327104304/'));
   assert.ok(indexHtml.includes('https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj'));
+  assert.ok((indexHtml.match(/aria-label="Call"\s+title="Call \+91 9856 668 822"/g) || []).length === 3);
   assert.equal(indexHtml.includes('href="#"'), false, 'Must never render placeholder href="#" social icons');
 
   // Verified Google Maps direct link check across homepage, contact page, and CMS defaults

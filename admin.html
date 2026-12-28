@@ -252,7 +252,7 @@
       const SESSION_KEY = 'efazone_admin_session_v1';
       const GH_TOKEN_KEY = 'efazone_gh_token_v1';
 
-      // Default credentials hash computed dynamically (SHEMEER / CPR99999)
+      // Default credentials hash computed dynamically (SHEMEER / SHEMEER@2026)
       async function sha256(str) {
         if (window.crypto && window.crypto.subtle) {
           const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
@@ -268,7 +268,7 @@
       }
 
       async function getAuthRecord() {
-        const passHash = await sha256('CPR99999');
+        const passHash = await sha256('SHEMEER@2026');
         return { username: 'SHEMEER', passHash };
       }
 

@@ -31,7 +31,7 @@
    - **Still needed (if applicable):** Dedicated UAE / corporate landline number if any.
 3. **Official Company Email Address:**  
    - **Not present anywhere on site.** Supply verified corporate email (e.g., `info@...`) to add to `config/seo-config.js` -> `organization.email` and `Organization` JSON-LD.
-4. **Official Facebook Page URL:** Add to `config/seo-config.js` -> `socialProfiles.facebook` (omitted from `sameAs` and UI icons until verified).
+4. **Official Facebook Page URL:** Supplied & active (`https://www.facebook.com/p/Efazone-India-Pvt-Ltd-100089327104304/`) in `config/seo-config.js` (`socialProfiles.facebook`), `Organization.sameAs`, Header, Mobile Menu, and Footer.
 5. **Official Instagram Profile URL:** Supplied & active (`https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj`) in `config/seo-config.js` (`socialProfiles.instagram`), `Organization.sameAs`, Hero, and Footer.
 6. **Official LinkedIn Company URL:** Add to `config/seo-config.js` -> `socialProfiles.linkedin` (omitted from `sameAs` until verified).
 7. **Official YouTube Channel URL:** Add to `config/seo-config.js` -> `socialProfiles.youtube` (omitted from `sameAs` until verified).

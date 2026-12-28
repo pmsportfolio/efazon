@@ -29,7 +29,7 @@ export const SITE_SEO_CONFIG = {
 
   // Add ONLY verified official profile URLs; helper below builds Organization.sameAs
   socialProfiles: {
-    facebook: '',
+    facebook: 'https://www.facebook.com/p/Efazone-India-Pvt-Ltd-100089327104304/',
     instagram: 'https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj',
     linkedin: '',
     youtube: '',
