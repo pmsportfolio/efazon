@@ -111,28 +111,26 @@
   <div id="dashboard-view" class="hidden min-h-screen flex-col">
     <!-- TOP BAR -->
     <header class="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6">
-        <div class="flex items-center gap-3">
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
+      <div class="mx-auto flex h-14 md:h-16 max-w-[1360px] items-center justify-between gap-2 px-3.5 sm:px-6">
+        <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200 sm:h-10 sm:w-10">
             <img src="assets/efazone-logo.png" alt="EFAZONE Logo" class="h-full w-full object-contain" />
           </span>
-          <div class="leading-tight">
-            <span class="block text-[16px] font-extrabold text-[#2A2929]">
-              <span class="text-[#009845]">E</span>FA <span class="text-[#009845]">Z</span>ONE <span class="font-bold text-[#0369A1]">Admin CMS</span>
-            </span>
-            <span id="save-status" class="block text-[11px] font-semibold text-[#4B5563]">Ready</span>
-          </div>
+          <span class="truncate text-[15px] font-extrabold tracking-tight text-[#2A2929] sm:text-[17px]">
+            <span class="text-[#009845]">E</span>FA <span class="text-[#009845]">Z</span>ONE Admin
+          </span>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-2.5">
-          <a href="index.html" target="_blank" rel="noopener noreferrer" class="hidden h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-[#1F2937] transition hover:bg-[#E0F2FE] sm:inline-flex">
+        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="hidden h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-[#1F2937] transition hover:bg-[#E0F2FE] lg:inline-flex whitespace-nowrap">
             Preview Site
           </a>
-          <button id="save-all-btn" type="button" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#0369A1]">
+          <button id="save-all-btn" type="button" disabled class="hidden md:inline-flex h-10 items-center justify-center rounded-xl bg-[#0284C7] px-4 text-xs font-bold text-white shadow-sm transition opacity-40 cursor-not-allowed whitespace-nowrap">
             Save Changes
           </button>
-          <button id="publish-modal-btn" type="button" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#1F2937] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#374151]">
-            Publish / Export
+          <button id="publish-modal-btn" type="button" disabled class="inline-flex h-9 md:h-10 items-center justify-center rounded-xl bg-[#1F2937] px-3.5 md:px-4 text-xs font-bold text-white shadow-sm transition opacity-40 cursor-not-allowed whitespace-nowrap">
+            <span class="md:hidden">Publish</span>
+            <span class="hidden md:inline">Publish / Export</span>
           </button>
 
           <!-- ADMIN PROFILE ICON BUTTON -->
@@ -141,7 +139,7 @@
             type="button"
             title="Admin Account"
             aria-label="Open Admin Account Menu"
-            class="inline-flex h-10 items-center gap-2 rounded-full border border-sky-200 bg-[#E0F2FE] pl-2 pr-3.5 text-xs font-extrabold text-[#1F2937] transition hover:bg-sky-200/70"
+            class="inline-flex h-9 md:h-10 items-center gap-2 rounded-full border border-sky-200 bg-[#E0F2FE] p-1 md:pl-2 md:pr-3.5 text-xs font-extrabold text-[#1F2937] transition hover:bg-sky-200/70"
           >
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#1F2937] text-white">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -172,8 +170,9 @@
         <div class="mt-4 hidden rounded-2xl border border-sky-200 bg-[#E0F2FE]/70 p-4 text-[12.5px] leading-relaxed text-[#1F2937] lg:block">
           <p class="font-extrabold text-[#0369A1]">How Saving Works</p>
           <p class="mt-1 text-[#4B5563]">
-            <strong>Save Changes</strong> updates your browser preview immediately. To publish globally for all visitors on Vercel, click <strong>Publish / Export</strong>.
+            <strong>Save Changes</strong> activates when you edit anything. After saving, <strong>Publish</strong> activates to push updates live.
           </p>
+          <span id="save-status" class="mt-2 block text-[11px] font-bold text-[#009845]">Ready</span>
         </div>
       </aside>
 
@@ -181,6 +180,16 @@
       <main id="editor-root" class="lg:col-span-9">
         <div id="tab-content" class="space-y-6"></div>
       </main>
+    </div>
+
+    <!-- MOBILE BOTTOM SAVE BAR (Mobile Only) -->
+    <div id="mobile-save-bar" class="sticky bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-6px_20px_rgba(15,23,42,0.06)] backdrop-blur md:hidden">
+      <div class="mx-auto flex max-w-[1360px] items-center justify-between gap-3">
+        <span id="mobile-save-status" class="min-w-0 truncate text-[11.5px] font-bold text-[#4B5563]">Ready</span>
+        <button id="mobile-save-all-btn" type="button" disabled class="inline-flex h-10 shrink-0 items-center justify-center rounded-xl bg-[#0284C7] px-5 text-xs font-extrabold text-white shadow-sm transition opacity-40 cursor-not-allowed whitespace-nowrap">
+          Save Changes
+        </button>
+      </div>
     </div>
   </div>
 
@@ -301,6 +310,7 @@
   <script>
     (function () {
       const STORAGE_KEY = 'efazone_cms_content_v1';
+      const PENDING_PUBLISH_KEY = 'efazone_pending_publish_v1';
       const SESSION_KEY = 'efazone_admin_session_v1';
       const SESSION_TOKEN_KEY = 'efazone_admin_token_v1';
       const SAVED_DEVICE_TOKEN_KEY = 'efazone_saved_device_token_v1';
@@ -572,11 +582,69 @@
         siteData = await res.json();
       }
 
+      let savedSnapshot = '';
+      let hasUnsavedChanges = false;
+      let hasPendingPublish = localStorage.getItem(PENDING_PUBLISH_KEY) === '1';
+
+      function syncActionButtons() {
+        const saveBtns = [
+          document.getElementById('save-all-btn'),
+          document.getElementById('mobile-save-all-btn'),
+        ];
+        saveBtns.forEach((btn) => {
+          if (!btn) return;
+          const isMobile = btn.id === 'mobile-save-all-btn';
+          const baseVis = isMobile ? 'inline-flex h-10 shrink-0' : 'hidden md:inline-flex h-10';
+          btn.disabled = !hasUnsavedChanges;
+          btn.className = hasUnsavedChanges
+            ? `${baseVis} items-center justify-center rounded-xl bg-[#0284C7] ${isMobile ? 'px-5 font-extrabold' : 'px-4 font-bold'} text-xs text-white shadow-sm ring-2 ring-[#0284C7]/25 transition hover:bg-[#0369A1] cursor-pointer whitespace-nowrap`
+            : `${baseVis} items-center justify-center rounded-xl bg-[#0284C7] ${isMobile ? 'px-5 font-extrabold' : 'px-4 font-bold'} text-xs text-white shadow-sm transition opacity-40 cursor-not-allowed whitespace-nowrap`;
+        });
+
+        const pubBtn = document.getElementById('publish-modal-btn');
+        if (pubBtn) {
+          const canPublish = hasPendingPublish && !hasUnsavedChanges;
+          pubBtn.disabled = !canPublish;
+          pubBtn.className = canPublish
+            ? 'inline-flex h-9 md:h-10 items-center justify-center rounded-xl bg-[#1F2937] px-3.5 md:px-4 text-xs font-bold text-white shadow-sm ring-2 ring-[#1F2937]/20 transition hover:bg-[#374151] cursor-pointer whitespace-nowrap'
+            : 'inline-flex h-9 md:h-10 items-center justify-center rounded-xl bg-[#1F2937] px-3.5 md:px-4 text-xs font-bold text-white shadow-sm transition opacity-40 cursor-not-allowed whitespace-nowrap';
+        }
+      }
+
+      function refreshDirtyState() {
+        if (!siteData) return;
+        const current = JSON.stringify(siteData);
+        const dirty = Boolean(savedSnapshot && current !== savedSnapshot);
+        if (dirty !== hasUnsavedChanges) {
+          hasUnsavedChanges = dirty;
+          if (dirty) {
+            setStatus('Unsaved edits…', false);
+          } else {
+            setStatus(hasPendingPublish ? 'Saved — ready to Publish' : 'Ready', true);
+          }
+        }
+        syncActionButtons();
+      }
+
       function setStatus(text, ok) {
-        const el = document.getElementById('save-status');
-        if (!el) return;
-        el.textContent = text;
-        el.className = ok ? 'block text-[11px] font-bold text-[#009845]' : 'block text-[11px] font-bold text-amber-700';
+        if (ok === false && /unsaved|click save changes/i.test(String(text || ''))) {
+          hasUnsavedChanges = true;
+          syncActionButtons();
+        }
+        const desktopEl = document.getElementById('save-status');
+        if (desktopEl) {
+          desktopEl.textContent = text;
+          desktopEl.className = ok
+            ? 'mt-2 block text-[11px] font-bold text-[#009845]'
+            : 'mt-2 block text-[11px] font-bold text-amber-700';
+        }
+        const mobileEl = document.getElementById('mobile-save-status');
+        if (mobileEl) {
+          mobileEl.textContent = text;
+          mobileEl.className = ok
+            ? 'min-w-0 truncate text-[11.5px] font-bold text-[#009845]'
+            : 'min-w-0 truncate text-[11.5px] font-bold text-amber-700';
+        }
       }
 
       async function saveAllChanges() {
@@ -587,6 +655,16 @@
         } catch (err) {
           setStatus('Local cache full; saving to database…', false);
         }
+
+        const markSavedState = () => {
+          savedSnapshot = JSON.stringify(siteData);
+          hasUnsavedChanges = false;
+          hasPendingPublish = true;
+          try {
+            localStorage.setItem(PENDING_PUBLISH_KEY, '1');
+          } catch (_) {}
+          syncActionButtons();
+        };
 
         try {
           const res = await fetch('/api/admin/site-content', {
@@ -603,6 +681,7 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
               } catch (_) {}
             }
+            markSavedState();
             setStatus('Saved to Supabase & Admin at ' + new Date().toLocaleTimeString(), true);
             return true;
           }
@@ -612,10 +691,12 @@
           }
           const errPayload = await res.json().catch(() => ({}));
           const errMsg = errPayload && errPayload.error ? errPayload.error : 'Database save failed';
+          if (savedLocal) markSavedState();
           setStatus(savedLocal ? `Saved locally (${errMsg})` : errMsg, false);
           return false;
         } catch (_) {
           if (savedLocal) {
+            markSavedState();
             setStatus('Saved locally at ' + new Date().toLocaleTimeString(), true);
             return true;
           }
@@ -1443,6 +1524,10 @@
         document.getElementById('profile-modal-username').textContent = username;
         updateSavedDeviceUI();
         await loadSiteData();
+        savedSnapshot = JSON.stringify(siteData || {});
+        hasUnsavedChanges = false;
+        syncActionButtons();
+        setStatus(hasPendingPublish ? 'Saved — ready to Publish' : 'Ready', true);
         renderCurrentTab();
         if (options && options.promptSaveIfUnremembered && !isDeviceSaved()) {
           openSaveDeviceModal();
@@ -1511,10 +1596,25 @@
         });
       });
 
-      // Save Changes
+      // Save Changes (Desktop Header + Mobile Bottom Bar)
       document.getElementById('save-all-btn').addEventListener('click', () => {
+        if (!hasUnsavedChanges) return;
         saveAllChanges();
       });
+      document.getElementById('mobile-save-all-btn').addEventListener('click', () => {
+        if (!hasUnsavedChanges) return;
+        saveAllChanges();
+      });
+
+      // Automatically detect any edit inside #tab-content to activate Save Changes
+      const tabContentEl = document.getElementById('tab-content');
+      if (tabContentEl) {
+        tabContentEl.addEventListener('input', refreshDirtyState);
+        tabContentEl.addEventListener('change', refreshDirtyState);
+        tabContentEl.addEventListener('click', () => {
+          setTimeout(refreshDirtyState, 0);
+        });
+      }
 
       // Profile / Account Modal
       const profileModal = document.getElementById('profile-modal');
@@ -1540,7 +1640,12 @@
       document.getElementById('reset-defaults-btn').addEventListener('click', async () => {
         if (!confirm('Discard local unpublished browser edits and reload from data/site-content.json?')) return;
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(PENDING_PUBLISH_KEY);
         await loadSiteData();
+        savedSnapshot = JSON.stringify(siteData || {});
+        hasUnsavedChanges = false;
+        hasPendingPublish = false;
+        syncActionButtons();
         renderCurrentTab();
         setStatus('Reset to published defaults', true);
         profileModal.classList.add('hidden');
@@ -1560,6 +1665,7 @@
       // Publish / Export Modal
       const pubModal = document.getElementById('publish-modal');
       document.getElementById('publish-modal-btn').addEventListener('click', () => {
+        if (!hasPendingPublish || hasUnsavedChanges) return;
         document.getElementById('gh-token-input').value = localStorage.getItem(GH_TOKEN_KEY) || '';
         pubModal.classList.remove('hidden');
         pubModal.classList.add('flex');
@@ -1650,6 +1756,11 @@
             throw new Error(errJson.message || 'GitHub publish failed (' + putRes.status + ')');
           }
 
+          hasPendingPublish = false;
+          try {
+            localStorage.removeItem(PENDING_PUBLISH_KEY);
+          } catch (_) {}
+          syncActionButtons();
           msgEl.textContent = 'Published to GitHub! Vercel will update live site in ~30 seconds.';
           msgEl.className = 'mt-2 block rounded-xl bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700';
           setStatus('Published live to GitHub', true);

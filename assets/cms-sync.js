@@ -606,8 +606,8 @@
         ? 'inline-flex items-center justify-center p-0.5 text-white/70 transition-colors '
         : 'inline-flex items-center justify-center p-0.5 text-[#4B5563] transition-colors ';
       const out = [];
-      if (fbUrl) {
-        out.push(`<a href="${esc(fbUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="${base}hover:text-[#1877F2]">${fbSvg}</a>`);
+      if (telHref) {
+        out.push(`<a href="tel:${esc(telHref)}" aria-label="Call" title="Call ${esc(telDisp)}" class="${base}${isDark ? 'hover:text-[#38BDF8]' : 'hover:text-[#0284C7]'}">${callSvg}</a>`);
       }
       if (igUrl) {
         out.push(`<a href="${esc(igUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="${base}hover:text-[#E1306C]">${igSvg}</a>`);
@@ -615,8 +615,8 @@
       if (waNum) {
         out.push(`<a href="https://wa.me/${encodeURIComponent(waNum)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="${base}hover:text-[#25D366]">${waSvg}</a>`);
       }
-      if (telHref) {
-        out.push(`<a href="tel:${esc(telHref)}" aria-label="Call" title="Call ${esc(telDisp)}" class="${base}${isDark ? 'hover:text-[#38BDF8]' : 'hover:text-[#0284C7]'}">${callSvg}</a>`);
+      if (fbUrl) {
+        out.push(`<a href="${esc(fbUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="${base}hover:text-[#1877F2]">${fbSvg}</a>`);
       }
       return out.join('');
     };

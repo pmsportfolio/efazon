@@ -795,6 +795,19 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   assert.ok((indexHtml.match(/aria-label="Call"\s+title="Call \+91 9856 668 822"/g) || []).length === 3);
   assert.equal(indexHtml.includes('href="#"'), false, 'Must never render placeholder href="#" social icons');
 
+  const contactHtml = fs.readFileSync(path.join(process.cwd(), 'contact.html'), 'utf8');
+  for (const [label, html] of [
+    ['index.html', indexHtml],
+    ['contact.html', contactHtml],
+  ]) {
+    for (const id of ['cms-header-social-icons', 'cms-mobile-social-icons', 'cms-footer-social-icons']) {
+      const m = html.match(new RegExp(`id="${id}"[\\s\\S]*?<\\/div>`));
+      assert.ok(m, `${label} missing ${id}`);
+      const labels = [...m[0].matchAll(/aria-label="(Call|Instagram|WhatsApp|Facebook)"/g)].map((x) => x[1]);
+      assert.deepEqual(labels, ['Call', 'Instagram', 'WhatsApp', 'Facebook'], `${label} #${id} order mismatch`);
+    }
+  }
+
   // Verified Google Maps direct link check across homepage, contact page, and CMS defaults
   const expectedMapUrl = 'https://maps.app.goo.gl/PqSDWaQ57tMu5piq6?g_st=aw';
   assert.ok(indexHtml.includes(expectedMapUrl), 'Homepage missing updated Google Maps link');
@@ -819,6 +832,9 @@ test('11. Admin Save This System persistent auto-login & credential-version inva
   assert.ok(adminHtml.includes('id="save-device-confirm-btn"'));
   assert.ok(adminHtml.includes('id="profile-device-action-btn"'));
   assert.ok(adminHtml.includes('id="auth-checking-view"'));
+  assert.ok(adminHtml.includes('id="mobile-save-bar"'));
+  assert.ok(adminHtml.includes('id="mobile-save-all-btn"'));
+  assert.equal(adminHtml.includes('Admin CMS'), false, 'Top header must only show EFA ZONE Admin (not Admin CMS)');
 
   // 1. Normal login starts unremembered (no persistent Max-Age)
   const loginRes = await req('/api/admin/login', {
