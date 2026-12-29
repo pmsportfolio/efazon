@@ -841,6 +841,10 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
     indexHtml.includes('<meta name="google-site-verification" content="sSgukvBmGL5xVs1TD4uM9pMgCdUpY2hpoSx66qjmylc" />'),
     'Homepage missing Google site verification meta tag'
   );
+  assert.ok(
+    indexHtml.includes('<meta name="google-site-verification" content="MQS6VKbhQ8dAajoccCS_vqlEpdE22GZj41biKlLpxww" />'),
+    'Homepage missing Google site verification meta tag MQS6VKbhQ8dAajoccCS_vqlEpdE22GZj41biKlLpxww'
+  );
 });
 
 test('11. Admin Save This System persistent auto-login & credential-version invalidation', async () => {
