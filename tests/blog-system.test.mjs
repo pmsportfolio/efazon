@@ -805,7 +805,7 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   assert.equal(indexHtml.includes('id="cms-hero-social-icons"'), false, 'Hero must stay clean without floating social icons');
   assert.ok(indexHtml.includes('https://www.facebook.com/p/Efazone-India-Pvt-Ltd-100089327104304/'));
   assert.ok(indexHtml.includes('https://www.instagram.com/efazoneofficial?cnvx=d2tuNjF6eHc2bWhj'));
-  assert.ok((indexHtml.match(/aria-label="Call"\s+title="Call \+91 9856 668 822"/g) || []).length === 3);
+  assert.ok((indexHtml.match(/aria-label="Call"\s+title="Call \+91 9856 668 822"/g) || []).length === 1, 'Call icon should appear in footer only');
   assert.equal(indexHtml.includes('href="#"'), false, 'Must never render placeholder href="#" social icons');
 
   const contactHtml = fs.readFileSync(path.join(process.cwd(), 'contact.html'), 'utf8');
@@ -813,12 +813,16 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
     ['index.html', indexHtml],
     ['contact.html', contactHtml],
   ]) {
-    for (const id of ['cms-header-social-icons', 'cms-mobile-social-icons', 'cms-footer-social-icons']) {
+    for (const id of ['cms-header-social-icons', 'cms-mobile-social-icons']) {
       const m = html.match(new RegExp(`id="${id}"[\\s\\S]*?<\\/div>`));
       assert.ok(m, `${label} missing ${id}`);
       const labels = [...m[0].matchAll(/aria-label="(Call|Instagram|WhatsApp|Facebook)"/g)].map((x) => x[1]);
-      assert.deepEqual(labels, ['Call', 'Instagram', 'WhatsApp', 'Facebook'], `${label} #${id} order mismatch`);
+      assert.deepEqual(labels, ['Instagram', 'WhatsApp', 'Facebook'], `${label} #${id} must show 3 icons (no Call in header)`);
     }
+    const footerMatch = html.match(/id="cms-footer-social-icons"[\s\S]*?<\/div>/);
+    assert.ok(footerMatch, `${label} missing cms-footer-social-icons`);
+    const footerLabels = [...footerMatch[0].matchAll(/aria-label="(Call|Instagram|WhatsApp|Facebook)"/g)].map((x) => x[1]);
+    assert.deepEqual(footerLabels, ['Call', 'Instagram', 'WhatsApp', 'Facebook'], `${label} footer icon order mismatch`);
   }
 
   // Verified Google Maps direct link check across homepage, contact page, and CMS defaults
