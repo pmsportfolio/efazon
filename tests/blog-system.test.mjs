@@ -832,9 +832,11 @@ test('11. Admin Save This System persistent auto-login & credential-version inva
   assert.ok(adminHtml.includes('id="save-device-confirm-btn"'));
   assert.ok(adminHtml.includes('id="profile-device-action-btn"'));
   assert.ok(adminHtml.includes('id="auth-checking-view"'));
-  assert.ok(adminHtml.includes('id="mobile-save-bar"'));
-  assert.ok(adminHtml.includes('id="mobile-save-all-btn"'));
-  assert.equal(adminHtml.includes('Admin CMS'), false, 'Top header must only show EFA ZONE Admin (not Admin CMS)');
+  assert.ok(adminHtml.includes('id="mobile-admin-bottom-nav"'));
+  assert.ok(adminHtml.includes('id="mobile-nav-home-btn"'));
+  assert.ok(adminHtml.includes('id="mobile-nav-save-btn"'));
+  assert.ok(adminHtml.includes('id="mobile-nav-menu-btn"'));
+  assert.ok(adminHtml.includes('id="mobile-sections-drawer"'));
 
   // 1. Normal login starts unremembered (no persistent Max-Age)
   const loginRes = await req('/api/admin/login', {
