@@ -772,10 +772,23 @@ test('10. Homepage SEO audit validation: Title=H1, Meta<=135, Canonical, Favicon
   assert.ok(hsts && hsts.value === 'max-age=31536000', 'HSTS must be configured cleanly with max-age=31536000');
 
   // Verify all unique internal page routes respond HTTP 200 cleanly on app server
-  for (const route of ['/', '/contact.html', '/blog', '/admin.html', '/favicon.ico', '/assets/efazone-logo-sm.webp', '/assets/efazone-logo-hero.webp', '/assets/og-image.png']) {
+  for (const route of ['/', '/contact.html', '/blog', '/admin', '/admin.html', '/favicon.ico', '/assets/site.css', '/assets/blog.css', '/assets/admin.css', '/assets/efazone-logo-sm.webp', '/assets/efazone-logo-hero.webp', '/assets/og-image.png']) {
     const r = await req(route, { auth: false });
     assert.equal(r.status, 200, `Internal route/asset ${route} failed with HTTP ${r.status}`);
   }
+
+  // Root routing & customer-view isolation checks
+  const rootRes = await req('/', { auth: false });
+  assert.ok(rootRes.text.includes('href="assets/site.css"'), 'Homepage must use local bundled site.css');
+  assert.equal(rootRes.text.includes('cdn.tailwindcss.com'), false, 'Homepage must not rely on external Tailwind CDN');
+  assert.equal(rootRes.text.includes('assets/cms-sync.js'), false, 'Customer root view must isolate/omit cms-sync.js');
+  assert.equal(rootRes.text.includes('admin.html'), false, 'Customer root view must not expose admin.html hooks');
+  assert.equal(rootRes.text.includes('id="login-form"'), false, 'Root route must never serve Admin login view');
+
+  const contactPageRes = await req('/contact.html', { auth: false });
+  assert.ok(contactPageRes.text.includes('href="assets/site.css"'));
+  assert.equal(contactPageRes.text.includes('assets/cms-sync.js'), false);
+  assert.equal(contactPageRes.text.includes('admin.html'), false);
 
   // Centralized config check
   const { SITE_SEO_CONFIG, getVerifiedSameAsUrls } = await import('../config/seo-config.js');

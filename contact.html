@@ -11,46 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            efa: {
-              ground: '#E0F2FE',
-              deep: '#1F2937',
-              night: '#111827',
-              brand: '#0284C7',
-              action: '#0369A1',
-              sun: '#38BDF8',
-              sunSoft: '#E0F2FE',
-              mint: '#E0F2FE',
-              peach: '#FFEAE4',
-              sky: '#E0F2FE',
-              lavender: '#EEF2FF',
-              soft: '#F8FAFC',
-              ink: '#1F2937',
-              muted: '#4B5563',
-              line: '#E2E8F0',
-              lineStrong: '#CBD5E1',
-            },
-          },
-          boxShadow: {
-            sm: '0 6px 18px -8px rgba(31, 41, 55, 0.10)',
-            card: '0 22px 44px -22px rgba(31, 41, 55, 0.16)',
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Bundled Site CSS (zero CDN dependency) -->
+  <link rel="stylesheet" href="assets/site.css" />
 
   <style>
+    img, svg { max-width: 100%; }
+    .efa-logo-badge { width: 2.5rem; height: 2.5rem; max-width: 2.5rem; max-height: 2.5rem; overflow: hidden; flex-shrink: 0; }
+    .efa-logo-badge img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
     :root {
       --efa-ground: #E0F2FE;
       --efa-deep: #1F2937;
@@ -163,8 +130,11 @@
     <div class="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-5 px-5 sm:h-[72px] sm:px-8">
       <!-- Brand Mark -->
       <a href="index.html#top" class="flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-efa-brand">
-        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
-          <img data-cms-img="brand.logo" src="assets/efazone-logo.png" alt="EFAZONE Logo" class="h-full w-full object-contain" />
+        <span class="efa-logo-badge flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
+          <picture class="contents">
+            <source srcset="assets/efazone-logo-sm.webp" type="image/webp" />
+            <img src="assets/efazone-logo-sm.png" alt="EFAZONE Logo" width="96" height="130" decoding="async" class="h-full w-full max-h-full max-w-full object-contain" />
+          </picture>
         </span>
         <span class="leading-none">
           <span class="block text-[18px] font-extrabold tracking-tight text-[#2A2929]"><span class="text-[#009845]" data-cms-text="brand.shortNameLeft">E</span><span data-cms-text="brand.shortNameMid">FA </span><span class="text-[#009845]" data-cms-text="brand.shortNameRight1">Z</span><span data-cms-text="brand.shortNameRight2">ONE</span></span>
@@ -210,7 +180,7 @@
 
       <!-- Mobile Menu Toggle -->
       <button id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" class="flex h-10 w-10 items-center justify-center rounded-xl text-[#1F2937] hover:bg-[#E0F2FE] lg:hidden">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="20" height="20" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
         </svg>
       </button>
@@ -406,7 +376,7 @@
                 class="inline-flex items-center gap-1.5 rounded-xl bg-efa-mint px-4 py-2 text-[13px] font-extrabold text-efa-action transition hover:bg-efa-action hover:text-white"
               >
                 Open in Google Maps
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <svg width="16" height="16" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
@@ -420,10 +390,13 @@
   <!-- FOOTER -->
   <footer class="border-t border-slate-800 bg-[#1F2937] text-white">
     <div data-reveal="up" class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-16">
-      <div class="lg:col-span-5">
+      <div class="min-w-0 lg:col-span-5">
         <div class="flex items-center gap-2.5">
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
-            <img data-cms-img="brand.logo" src="assets/efazone-logo.png" alt="EFAZONE Logo" class="h-full w-full object-contain" />
+          <span class="efa-logo-badge flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
+            <picture class="contents">
+              <source srcset="assets/efazone-logo-sm.webp" type="image/webp" />
+              <img src="assets/efazone-logo-sm.png" alt="EFAZONE Logo" width="96" height="130" loading="lazy" decoding="async" class="h-full w-full max-h-full max-w-full object-contain" />
+            </picture>
           </span>
           <span class="text-[19px] font-extrabold tracking-tight text-white"><span class="text-[#22C55E]" data-cms-text="brand.shortNameLeft">E</span><span data-cms-text="brand.shortNameMid">FA </span><span class="text-[#22C55E]" data-cms-text="brand.shortNameRight1">Z</span><span data-cms-text="brand.shortNameRight2">ONE</span> <span data-cms-text="brand.subName">India Pvt Ltd</span></span>
         </div>
@@ -485,7 +458,6 @@
             <li><a data-cms-tel data-cms-text="brand.phoneDisplay" href="tel:+919856668822" class="font-semibold text-white transition hover:text-efa-sun">+91 9856 668 822</a></li>
             <li><a data-cms-wa href="https://wa.me/919856668822" target="_blank" rel="noopener noreferrer" class="transition hover:text-efa-sun">WhatsApp Desk</a></li>
             <li><a href="index.html#top" class="transition hover:text-efa-sun">Back to Home</a></li>
-            <li><a href="admin.html" class="text-white/60 transition hover:text-efa-sun">Admin Portal</a></li>
             <li data-cms-text="footer.hoursNote" class="text-xs text-white/60">Open daily · Closes 12 AM</li>
           </ul>
         </div>
@@ -532,6 +504,5 @@
       window.open(`https://wa.me/919856668822?text=${text}`, '_blank', 'noopener,noreferrer');
     });
   </script>
-  <script src="assets/cms-sync.js"></script>
 </body>
 </html>

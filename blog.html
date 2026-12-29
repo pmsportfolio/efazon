@@ -7,39 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
-          colors: {
-            efa: {
-              ground: '#E0F2FE',
-              deep: '#1F2937',
-              night: '#111827',
-              brand: '#0284C7',
-              action: '#0369A1',
-              sun: '#FACC15',
-              sunSoft: '#FEF9C3',
-              mint: '#E0F2FE',
-              peach: '#FFEAE4',
-              soft: '#F8FAFC',
-              ink: '#1F2937',
-              muted: '#4B5563',
-              line: '#E2E8F0',
-              lineStrong: '#CBD5E1',
-            },
-          },
-          boxShadow: {
-            sm: '0 6px 18px -8px rgba(31, 41, 55, 0.12)',
-            card: '0 20px 42px -20px rgba(31, 41, 55, 0.22)',
-          },
-        },
-      },
-    };
-  </script>
+  <link rel="stylesheet" href="/assets/blog.css" />
   <style>
+    img, svg { max-width: 100%; }
+    .efa-logo-badge { width: 2.5rem; height: 2.5rem; max-width: 2.5rem; max-height: 2.5rem; overflow: hidden; flex-shrink: 0; }
+    .efa-logo-badge img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
     :root {
       --efa-ground: #E0F2FE;
       --efa-deep: #1F2937;
@@ -166,8 +138,8 @@
   <header class="sticky top-0 z-[60] border-b border-slate-200 bg-white text-[#1F2937] shadow-sm">
     <div class="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-5 px-5 sm:h-[72px] sm:px-8">
       <a href="/#top" class="flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0284C7]">
-        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
-          <img src="/assets/efazone-logo.png" alt="EFAZONE Logo" class="h-full w-full object-contain" />
+        <span class="efa-logo-badge flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
+          <img src="/assets/efazone-logo-sm.png" alt="EFAZONE Logo" width="96" height="130" class="h-full w-full max-h-full max-w-full object-contain" />
         </span>
         <span class="leading-none">
           <span class="block text-[18px] font-extrabold tracking-tight text-[#2A2929]"><span class="text-[#009845]">E</span>FA <span class="text-[#009845]">Z</span>ONE</span>
@@ -184,7 +156,7 @@
       </nav>
 
       <button id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" class="flex h-10 w-10 items-center justify-center rounded-xl text-[#1F2937] hover:bg-[#E0F2FE] lg:hidden">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="20" height="20" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
         </svg>
       </button>
@@ -464,8 +436,8 @@
     <div class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-16">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-2.5">
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
-            <img src="/assets/efazone-logo.png" alt="EFAZONE Logo" class="h-full w-full object-contain" />
+          <span class="efa-logo-badge flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
+            <img src="/assets/efazone-logo-sm.png" alt="EFAZONE Logo" width="96" height="130" class="h-full w-full max-h-full max-w-full object-contain" />
           </span>
           <span class="text-[19px] font-extrabold tracking-tight text-white"><span class="text-[#22C55E]">E</span>FA <span class="text-[#22C55E]">Z</span>ONE India Pvt Ltd</span>
         </div>
@@ -505,7 +477,6 @@
             <li><a href="tel:+919856668822" class="font-semibold text-white transition hover:text-efa-sun">+91 9856 668 822</a></li>
             <li><a href="https://wa.me/919856668822" target="_blank" rel="noopener noreferrer" class="transition hover:text-efa-sun">WhatsApp Desk</a></li>
             <li><a href="/contact" class="transition hover:text-efa-sun">Contact Form</a></li>
-            <li><a href="/admin.html" class="text-white/60 transition hover:text-efa-sun">Admin Portal</a></li>
             <li class="text-xs text-white/60">Open daily · Closes 12 AM</li>
           </ul>
         </div>
@@ -661,7 +632,7 @@
               var catName = (b.category && b.category.name) ? b.category.name : 'Insights';
               var imgHtml = b.featured_image_url
                 ? '<img src="' + esc(b.featured_image_url) + '" alt="' + esc(b.featured_image_alt || b.title) + '" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />'
-                : '<div class="flex h-full min-h-[190px] w-full items-center justify-center bg-gradient-to-br from-[#E0F2FE] to-[#BAE6FD] p-6"><img src="/assets/efazone-logo.png" alt="' + esc(b.title) + '" class="h-16 w-auto opacity-80" /></div>';
+                : '<div class="flex h-full min-h-[190px] w-full items-center justify-center bg-gradient-to-br from-[#E0F2FE] to-[#BAE6FD] p-6"><img src="/assets/efazone-logo-sm.png" alt="' + esc(b.title) + '" width="96" height="130" class="h-16 max-h-16 w-auto max-w-full opacity-80" /></div>';
               card.innerHTML =
                 '<a href="' + slugUrl + '" class="block shrink-0 overflow-hidden bg-[#E0F2FE] aspect-[16/10]">' + imgHtml + '</a>' +
                 '<div class="flex flex-1 flex-col justify-between p-6"><div>' +
